@@ -206,13 +206,30 @@ input[type="text"], input[type="tel"], select {
 }
 
 .rekap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.rekap-tile { background: var(--cream); border-radius: 10px; padding: 12px; text-align: center; }
+.rekap-tile { background: var(--cream); border-radius: 10px; padding: 12px; text-align: center; min-width: 0; }
 .rekap-tile .num { font-size: 18px; font-weight: 700; color: var(--gold-deep); }
 .rekap-tile .lbl { font-size: 10px; color: #8a7a50; margin-top: 2px; }
+@media (max-width: 600px) {
+  .rekap-grid { grid-template-columns: repeat(2, 1fr); }
+}
 
 table.tx-table { width: 100%; border-collapse: collapse; font-size: 12px; }
 table.tx-table th, table.tx-table td { padding: 7px 8px; text-align: left; border-bottom: 1px solid #f1e8cc; }
 table.tx-table th { color: var(--gold-deep); }
+
+.tx-cards { display: none; flex-direction: column; gap: 8px; margin-top: 12px; }
+.tx-card { background: var(--cream); border-radius: 10px; padding: 10px 12px; font-size: 13px; }
+.tx-card-top { display: flex; justify-content: space-between; align-items: center; }
+.tx-badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 20px; background: var(--gold-light); color: var(--gold-deep); }
+.tx-badge.buyback { background: #e4d4ff; color: #4a2e8a; }
+.tx-card-nilai { font-weight: 700; color: var(--gold-deep); }
+.tx-card-kode { margin-top: 6px; }
+.tx-card-row { display: flex; justify-content: space-between; color: #6b5c33; margin-top: 2px; }
+
+@media (max-width: 600px) {
+  .tx-table-wrap { display: none; }
+  .tx-cards { display: flex; }
+}
 
 @media print {
   .no-print { display: none !important; }

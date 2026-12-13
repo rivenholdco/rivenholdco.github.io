@@ -37,7 +37,7 @@ const ITEMS = [
 const TRANSAKSI_AWAL = [
   { tipe: "jual", kode: "EMS-1004", nama: "Siti Aminah", harga: hargaJualItem(ITEMS.find((i) => i.kode === "EMS-1004"), HARGA_EMAS_DEFAULT), berat: 10.0 },
   { tipe: "jual", kode: "EMS-1007", nama: "Budi Santoso", harga: hargaJualItem(ITEMS.find((i) => i.kode === "EMS-1007"), HARGA_EMAS_DEFAULT), berat: 3.5 },
-  { tipe: "buyback", kode: "-", nama: "Rina Wulandari", jenis: "Kalung Lama Pelanggan", kadar: "18K", berat: 6.0, harga: Math.round(6.0 * HARGA_EMAS_DEFAULT["18K"] * (1 - POTONGAN_BUYBACK)) },
+  { tipe: "buyback", kode: "-", nama: "Rina Wulandari", jenis: "Kalung lama pelanggan", kadar: "18K", berat: 6.0, harga: Math.round(6.0 * HARGA_EMAS_DEFAULT["18K"] * (1 - POTONGAN_BUYBACK)) },
 ];
 
 const NOMOR_WA_TOKO = "6281200000000";

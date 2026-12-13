@@ -26,8 +26,20 @@
     document.getElementById("tbodyTx").innerHTML = transaksi.map((t) => {
       const jenisTx = t.tipe === "jual" ? "Jual" : "Buyback";
       const jenisItem = t.jenis || (itemByKode(t.kode) ? itemByKode(t.kode).jenis + " " + itemByKode(t.kode).kadar : "-");
+      const kodeLabel = t.kode && t.kode !== "-" ? t.kode + " &middot; " + jenisItem : jenisTx + " &middot; " + jenisItem;
       return (
-        "<tr><td>" + jenisTx + "</td><td>" + t.kode + " &middot; " + jenisItem + "</td><td>" + t.nama + "</td><td>" + t.berat + " g</td><td>" + rupiah(t.harga) + "</td></tr>"
+        "<tr><td>" + jenisTx + "</td><td>" + kodeLabel + "</td><td>" + t.nama + "</td><td>" + t.berat + " g</td><td>" + rupiah(t.harga) + "</td></tr>"
+      );
+    }).join("");
+
+    document.getElementById("txCards").innerHTML = transaksi.map((t) => {
+      const jenisTx = t.tipe === "jual" ? "Jual" : "Buyback";
+      const jenisItem = t.jenis || (itemByKode(t.kode) ? itemByKode(t.kode).jenis + " " + itemByKode(t.kode).kadar : "-");
+      const kodeLabel = t.kode && t.kode !== "-" ? t.kode + " &middot; " + jenisItem : jenisTx + " &middot; " + jenisItem;
+      return (
+        '<div class="tx-card"><div class="tx-card-top"><span class="tx-badge ' + t.tipe + '">' + jenisTx + '</span><span class="tx-card-nilai">' + rupiah(t.harga) + '</span></div>' +
+        '<div class="tx-card-kode">' + kodeLabel + '</div>' +
+        '<div class="tx-card-row"><span>' + t.nama + '</span><span>' + t.berat + ' g</span></div></div>'
       );
     }).join("");
   }
