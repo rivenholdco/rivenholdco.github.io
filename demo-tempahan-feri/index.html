@@ -3,21 +3,37 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Feri Kita — Tempahan Tiket Feri (DEMO)</title>
+<title>Bahtera — Tempahan Tiket Feri (DEMO)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="app">
-  <div class="demo-banner">DEMO — DATA CONTOH, BUKAN SYARIKAT SEBENAR</div>
+<div class="demo-strip">DEMO — Data contoh, bukan syarikat sebenar</div>
 
-  <header class="brand">
-    <div class="logo">⛴️</div>
-    <div>
-      <h1>Feri Kita</h1>
-      <span class="tag">Tempahan Tiket Feri Online</span>
+<header class="site-head">
+  <div class="wrap">
+    <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="18" fill="none" stroke="#C9742E" stroke-width="1.4"/><path d="M11 23c2 2 4 2 6 0s4-2 6 0 4 2 5 0" fill="none" stroke="#C9742E" stroke-width="1.5" stroke-linecap="round"/><text x="19" y="18" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="13" fill="#0E2240">B</text></svg>
+    <span><b>Bahtera</b><small>Tempahan Tiket Feri Online</small></span>
+  </div>
+</header>
+
+<section class="hero">
+  <img class="hero-photo" src="https://images.unsplash.com/photo-1753869285458-94c8f5001626?w=1400&q=70&auto=format" alt="Feri belayar di laut">
+  <div class="hero-shade"></div>
+  <div class="wrap hero-inner">
+    <h1>Tempahan tiket feri dalam talian, tanpa beratur di kaunter.</h1>
+    <p>Pilih laluan, tarikh dan bilangan penumpang, bayar dalam talian, e-tiket terus di tangan.</p>
+    <div class="hero-stats">
+      <div><b>2</b><small>laluan harian</small></div>
+      <div><b>7</b><small>trip setiap hari</small></div>
+      <div><b>&lt;3 min</b><small>siap tempahan</small></div>
     </div>
-  </header>
+  </div>
+</section>
 
+<div class="app">
   <div class="progress">
     <div class="bar on" data-step="1"></div>
     <div class="bar" data-step="2"></div>
@@ -121,7 +137,7 @@
     <button class="btn" id="btnReset">Buat Tempahan Baharu</button>
   </section>
 
-  <div class="footer-note on-dark" id="footNote">
+  <div class="footer-note" id="footNote">
     Demo dibina oleh Rivenhold · <a href="admin.html">Lihat Panel Admin →</a>
   </div>
 </div>

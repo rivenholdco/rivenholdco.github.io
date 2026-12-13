@@ -1,4 +1,4 @@
-// Data contoh "Feri Kita" (DEMO). Semua laluan, kapal, harga dan tempahan adalah fiktif.
+// Data contoh "Bahtera" (DEMO). Semua laluan, kapal, harga dan tempahan adalah fiktif.
 
 const ROUTES = [
   { id: "ab", label: "Jeti A → Pulau B", from: "Jeti A", to: "Pulau B" },
