@@ -44,7 +44,7 @@
         const st = statusLabel(o.status);
         return (
           '<div class="tx-card">' +
-            '<div class="tx-card-top"><span class="tx-badge ' + o.status + '">' + st.text + '</span><span class="tx-card-nilai">' + rupiah(o.jumlah * menu.harga) + '</span></div>' +
+            '<div class="tx-card-top"><span class="badge ' + st.cls + '">' + st.text + '</span><span class="tx-card-nilai">' + rupiah(o.jumlah * menu.harga) + '</span></div>' +
             '<div class="tx-card-kode">' + o.kode + ' &middot; ' + menu.nama + '</div>' +
             '<div class="tx-card-row"><span>' + o.nama + '</span><span>' + o.jumlah + ' ' + menu.satuan + '</span></div>' +
             '<button type="button" class="btn-mini" data-kode="' + o.kode + '" style="margin-top:8px;width:100%;">Buat Invoice</button>' +
@@ -79,7 +79,7 @@
     const sisa = o.status === "dp" ? total - dp : 0;
 
     const text =
-      "INVOICE " + o.kode + " — Dapur Kita (DEMO)\n" +
+      "INVOICE " + o.kode + " - Seruni (DEMO)\n" +
       "Pemesan: " + o.nama + " (" + o.telp + ")\n" +
       "Menu: " + menu.nama + "\n" +
       "Jumlah: " + o.jumlah + " " + menu.satuan + "\n" +

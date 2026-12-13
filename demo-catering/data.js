@@ -1,4 +1,4 @@
-// Data contoh untuk DEMO "Dapur Kita". Semua nama usaha, menu, harga, dan pelanggan fiktif.
+// Data contoh untuk DEMO "Seruni". Semua nama usaha, menu, harga, dan pelanggan fiktif.
 // Tanggal dihitung relatif terhadap hari ini (offset hari) supaya demo selalu terlihat "hidup"
 // kapan pun dibuka, bukan hardcode tanggal tetap.
 
@@ -19,7 +19,7 @@ const MENU = [
     id: "nb-hemat",
     nama: "Nasi Box Hemat",
     kategori: "Nasi Box",
-    icon: "🍱",
+    icon: "box",
     deskripsi: "Nasi, ayam goreng, tumis sayur, kerupuk, buah potong.",
     harga: 22000,
     satuan: "porsi",
@@ -29,7 +29,7 @@ const MENU = [
     id: "nb-komplit",
     nama: "Nasi Box Komplit",
     kategori: "Nasi Box",
-    icon: "🍗",
+    icon: "box",
     deskripsi: "Nasi, ayam bakar madu, sate telur puyuh, sayur lodeh, kerupuk, buah, es teh manis.",
     harga: 32000,
     satuan: "porsi",
@@ -39,7 +39,7 @@ const MENU = [
     id: "nb-premium",
     nama: "Nasi Box Premium",
     kategori: "Nasi Box",
-    icon: "🥘",
+    icon: "box",
     deskripsi: "Nasi, rendang sapi, ayam bakar, sayur asem, kerupuk, puding, buah potong.",
     harga: 45000,
     satuan: "porsi",
@@ -49,7 +49,7 @@ const MENU = [
     id: "nb-vegetarian",
     nama: "Nasi Box Vegetarian",
     kategori: "Nasi Box",
-    icon: "🥗",
+    icon: "box",
     deskripsi: "Nasi, tahu tempe bacem, tumis sayur, orak-arik telur, kerupuk, buah potong.",
     harga: 25000,
     satuan: "porsi",
@@ -59,7 +59,7 @@ const MENU = [
     id: "tp-mini",
     nama: "Tumpeng Mini",
     kategori: "Tumpeng",
-    icon: "🍚",
+    icon: "tumpeng",
     deskripsi: "Untuk 10-15 orang: nasi kuning, ayam goreng, telur balado, perkedel, sambal goreng kentang.",
     harga: 350000,
     satuan: "paket",
@@ -69,7 +69,7 @@ const MENU = [
     id: "tp-syukuran",
     nama: "Tumpeng Syukuran",
     kategori: "Tumpeng",
-    icon: "🎉",
+    icon: "tumpeng",
     deskripsi: "Untuk 25-30 orang: nasi kuning, ayam ingkung, urap sayur, telur pindang, kering tempe, kerupuk.",
     harga: 650000,
     satuan: "paket",
@@ -79,7 +79,7 @@ const MENU = [
     id: "tp-modern",
     nama: "Tumpeng Modern",
     kategori: "Tumpeng",
-    icon: "🎂",
+    icon: "tumpeng",
     deskripsi: "Untuk 20-25 orang: nasi kuning cetak modern, ayam goreng lengkuas, sosis saus, salad buah, acar.",
     harga: 550000,
     satuan: "paket",

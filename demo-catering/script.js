@@ -2,6 +2,11 @@
   const BULAN = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
   const state = { menu: null, jumlah: 0, tanggal: null };
 
+  const ICON_SVG = {
+    box: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16l16-8 16 8-16 8-16-8z"/><path d="M8 16v16l16 8V24"/><path d="M40 16v16l-16 8"/></svg>',
+    tumpeng: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8l9 28H15l9-28z"/><ellipse cx="24" cy="38" rx="16" ry="4"/></svg>',
+  };
+
   function rupiah(n) {
     return "Rp" + n.toLocaleString("id-ID");
   }
@@ -34,13 +39,16 @@
       const el = document.createElement("div");
       el.className = "cat-item";
       el.innerHTML =
-        '<div class="cat-photo">' + m.icon + '</div>' +
+        '<div class="cat-photo">' + ICON_SVG[m.icon] + '</div>' +
         '<div class="cat-info">' +
           '<div class="cat-name">' + m.nama + '</div>' +
           '<div class="cat-kat">' + m.kategori + ' &middot; min. ' + m.minOrder + ' ' + m.satuan + '</div>' +
           '<div class="cat-varian">' + m.deskripsi + '</div>' +
-        '</div>' +
-        '<div class="cat-harga">' + rupiah(m.harga) + '<br>/' + m.satuan + '</div>';
+          '<div class="cat-foot">' +
+            '<span class="cat-harga">' + rupiah(m.harga) + '<span> /' + m.satuan + '</span></span>' +
+            '<span class="cat-cta">Pesan &rarr;</span>' +
+          '</div>' +
+        '</div>';
       el.addEventListener("click", () => openDetail(m));
       box.appendChild(el);
     });
@@ -53,7 +61,7 @@
 
     document.getElementById("itemDetailBox").innerHTML =
       '<div class="item-detail-head">' +
-        '<div class="cat-photo">' + menu.icon + '</div>' +
+        '<div class="cat-photo">' + ICON_SVG[menu.icon] + '</div>' +
         '<div>' +
           '<h2>' + menu.nama + '</h2>' +
           '<div class="cat-kat">' + menu.kategori + ' &middot; ' + rupiah(menu.harga) + '/' + menu.satuan + '</div>' +
@@ -124,7 +132,7 @@
     const alamat = document.getElementById("inAlamat").value.trim();
 
     return (
-      "Halo Dapur Kita, saya mau pesan catering:\n" +
+      "Halo Seruni, saya mau pesan catering:\n" +
       "Menu: " + menu.nama + "\n" +
       "Jumlah: " + state.jumlah + " " + menu.satuan + "\n" +
       "Tanggal kirim: " + fmtTanggal(state.tanggal) + "\n" +
