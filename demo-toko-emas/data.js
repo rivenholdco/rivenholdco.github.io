@@ -1,4 +1,4 @@
-// Data contoh untuk DEMO "Toko Emas Kita". Semua nama toko, barang, harga, dan pelanggan fiktif.
+// Data contoh untuk DEMO "Swarna Perhiasan". Semua nama toko, barang, harga, dan pelanggan fiktif.
 
 const KADAR_LIST = ["24K", "22K", "18K", "17K"];
 
@@ -20,7 +20,11 @@ function hargaBuybackItem(item, hargaEmas) {
   return Math.round(item.berat * hargaEmas[item.kadar] * (1 - POTONGAN_BUYBACK));
 }
 
-const ICON = { Cincin: "💍", Kalung: "🔗", Gelang: "⭕" };
+const ICON = {
+  Cincin: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="28" r="12"/><path d="M18 16l6-8 6 8"/></svg>',
+  Kalung: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10c0 10 6 18 14 18s14-8 14-18"/><circle cx="24" cy="32" r="4"/></svg>',
+  Gelang: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="24" cy="24" rx="16" ry="10"/></svg>',
+};
 
 const ITEMS = [
   { kode: "EMS-1001", jenis: "Cincin", kadar: "22K", berat: 3.2, ongkosBikin: 95000, status: "ada" },

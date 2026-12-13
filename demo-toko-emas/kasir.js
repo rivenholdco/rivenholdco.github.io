@@ -82,7 +82,7 @@
     const noNota = "NOTA-" + String(notaCounter++).padStart(4, "0");
 
     const text =
-      noNota + " - Toko Emas Kita (DEMO)\n" +
+      noNota + " - Swarna Perhiasan (DEMO)\n" +
       "Pembeli: " + nama + " (" + tel + ")\n" +
       "Item: " + it.jenis + " " + it.kadar + " - " + it.kode + "\n" +
       "Berat: " + it.berat + " gram\n" +
@@ -135,7 +135,7 @@
       const tel = document.getElementById("inTelBack").value.trim();
       const noNota = "BUY-" + String(notaCounter++).padStart(4, "0");
       const text =
-        noNota + " - Toko Emas Kita (DEMO)\n" +
+        noNota + " - Swarna Perhiasan (DEMO)\n" +
         "Penjual: " + nama + (tel ? " (" + tel + ")" : "") + "\n" +
         "Item: " + it.jenis + " " + it.kadar + " - " + it.kode + "\n" +
         "Berat: " + it.berat + " gram\n" +

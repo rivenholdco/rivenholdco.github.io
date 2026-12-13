@@ -78,7 +78,7 @@
     const harga = hargaJualItem(it, hargaEmas);
     document.getElementById("detailNama").textContent = it.jenis + " " + it.kadar + " (" + it.kode + ")";
     document.getElementById("detailBody").innerHTML =
-      '<div class="photo" style="width:72px;height:72px;font-size:36px;margin-bottom:10px;">' + ICON[it.jenis] + '</div>' +
+      '<div class="photo" style="width:72px;height:72px;margin-bottom:10px;">' + ICON[it.jenis] + '</div>' +
       row("Status", '<span class="badge ' + it.status + '">' + (it.status === "ada" ? "Tersedia" : "Terjual") + '</span>') +
       row("Berat", it.berat + " gram") +
       row("Kadar", it.kadar) +
