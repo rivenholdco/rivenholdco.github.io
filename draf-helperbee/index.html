@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HelperBee &mdash; Preview oleh Rivenhold</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="header"></div>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="hero-tag">⭐ Tepercaya &middot; Profesional &middot; Se-Indonesia</span>
+    <h1>Your Trusted <span class="accent">Helper</span>,<br>Anytime, Anywhere</h1>
+    <p class="sub">Cari nanny, pembantu, PA, pendamping travel &amp; umroh, bride assistant, sampai jastip &mdash; mudah, aman, dan profesional. 🐝</p>
+    <form class="search-box" id="searchForm">
+      <span>🔍</span>
+      <input type="text" id="searchInput" placeholder="Cari layanan, kota, atau nama helper...">
+      <button type="submit" class="btn btn-primary">Cari</button>
+    </form>
+    <div class="chip-row">
+      <a class="chip" href="kategori.html?cat=nanny-harian">Nanny Harian</a>
+      <a class="chip" href="kategori.html?cat=pembantu-tetap">Pembantu Tetap</a>
+      <a class="chip" href="kategori.html?cat=travel-umroh">Travel &amp; Umroh</a>
+      <a class="chip" href="kategori.html?cat=pa-harian">PA Profesional</a>
+      <a class="chip" href="kategori.html?cat=jastip">Jastip</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>Layanan Kami</h2>
+        <p>Apapun kebutuhanmu, kami siapkan helpernya!</p>
+      </div>
+    </div>
+    <div class="cat-grid" id="catGrid"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap" style="display:grid;grid-template-columns:1fr;gap:16px;">
+    <div class="why-card">
+      <h2 style="margin-top:0;">🏆 Kenapa Pilih HelperBee?</h2>
+      <ul>
+        <li>Helper Terverifikasi &amp; Profesional</li>
+        <li>Sistem Pembayaran Aman</li>
+        <li>Booking Real-Time</li>
+        <li>Ulasan Tepercaya dari Pengguna</li>
+        <li>Dukungan Pelanggan 24/7</li>
+      </ul>
+      <a href="keamanan.html" class="btn btn-outline" style="margin-top:6px;">Pelajari Keamanan &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>Apa Kata Mereka</h2></div>
+    <div id="testiList"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sos-banner">
+      <div>
+        <h2 style="margin:0 0 6px;">Siap Jadi Bagian dari HelperBee?</h2>
+        <p style="margin:0;">Daftar sebagai helper atau mitra travel &amp; umroh, mulai dapatkan klien hari ini.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="jadi-helper.html" class="btn">Jadi Helper</a>
+        <a href="mitra-travel.html" class="btn">Jadi Mitra Travel</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer"></div>
+
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+  renderChrome("home");
+
+  document.getElementById("catGrid").innerHTML = CATEGORIES.map(c => `
+    <a class="cat-card" href="kategori.html?cat=${c.id}">
+      <div class="ic">${c.icon}</div>
+      <div class="name">${c.name}</div>
+    </a>
+  `).join("");
+
+  document.getElementById("testiList").innerHTML = TESTIMONIALS.map(t => `
+    <div class="testi-card">
+      <div>"${t.text}"</div>
+      <div class="stars">${"★".repeat(Math.round(t.rating))}</div>
+      <div class="who">${t.name}<span>${t.city}</span></div>
+    </div>
+  `).join("");
+
+  document.getElementById("searchForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const q = document.getElementById("searchInput").value.trim();
+    window.location.href = "kategori.html" + (q ? "?q=" + encodeURIComponent(q) : "");
+  });
+</script>
+</body>
+</html>

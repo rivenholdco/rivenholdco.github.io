@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daftar Mitra Travel/Umroh &mdash; HelperBee Preview</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="header"></div>
+
+<div class="wrap page-head">
+  <h1>Daftar Mitra Travel &amp; Umroh 🕋</h1>
+  <p>Untuk biro travel/umroh yang ingin menyediakan pendamping lewat HelperBee. Formulir ini simulasi preview.</p>
+</div>
+
+<div class="wrap section">
+  <div class="form-card" id="formWrap">
+    <form id="mitraForm">
+      <div class="form-row">
+        <label>Nama Perusahaan/Biro</label>
+        <input type="text" required placeholder="PT/CV Travel Anda">
+      </div>
+      <div class="form-row">
+        <label>Nama PIC (Penanggung Jawab)</label>
+        <input type="text" required placeholder="Nama lengkap PIC">
+      </div>
+      <div class="form-row">
+        <label>Nomor WhatsApp PIC</label>
+        <input type="tel" required placeholder="08xx-xxxx-xxxx">
+      </div>
+      <div class="form-row">
+        <label>Email Perusahaan</label>
+        <input type="email" required placeholder="nama@perusahaan.com">
+      </div>
+      <div class="form-row">
+        <label>Kota Kantor</label>
+        <select id="fKota" required>
+          <option value="">Pilih kota</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Nomor Izin Usaha (mis. SIUP/Izin PPIU)</label>
+        <input type="text" required placeholder="Nomor izin resmi">
+      </div>
+      <div class="form-row">
+        <label>Layanan yang Ditawarkan</label>
+        <div class="checkbox-grid">
+          <label><input type="checkbox" value="umroh"> 🕋 Umroh</label>
+          <label><input type="checkbox" value="wisata"> ✈️ Wisata/Travel</label>
+          <label><input type="checkbox" value="keduanya"> 🧳 Keduanya</label>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Upload Dokumen Legalitas (SIUP/Izin PPIU)</label>
+        <div class="upload-box" id="uploadDoc">📑 Klik untuk upload dokumen (simulasi)</div>
+        <input type="file" id="fileDoc" accept="image/*,.pdf" style="display:none;">
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Kirim Pendaftaran Mitra</button>
+    </form>
+  </div>
+
+  <div class="form-card success-box" id="successWrap" style="display:none;">
+    <div class="emoji">🕋✅</div>
+    <h2>Pendaftaran Mitra Diterima!</h2>
+    <p style="color:var(--ink-soft);">Simulasi preview: tim HelperBee akan meninjau dokumen dan menghubungi PIC dalam 2x24 jam.</p>
+    <a href="index.html" class="btn btn-primary">Kembali ke Beranda</a>
+  </div>
+</div>
+
+<div id="footer"></div>
+
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+  renderChrome("mitra");
+
+  const fKota = document.getElementById("fKota");
+  CITIES.forEach(c => {
+    const opt = document.createElement("option");
+    opt.value = c;
+    opt.textContent = c;
+    fKota.appendChild(opt);
+  });
+
+  const box = document.getElementById("uploadDoc");
+  const input = document.getElementById("fileDoc");
+  box.addEventListener("click", () => input.click());
+  input.addEventListener("change", () => {
+    if (input.files.length) {
+      box.textContent = "✅ " + input.files[0].name + " terpilih";
+      box.classList.add("filled");
+    }
+  });
+
+  document.getElementById("mitraForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("formWrap").style.display = "none";
+    document.getElementById("successWrap").style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+</script>
+</body>
+</html>

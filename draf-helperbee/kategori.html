@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cari Helper &mdash; HelperBee Preview</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="header"></div>
+
+<div class="wrap page-head">
+  <h1 id="pageTitle">Semua Helper</h1>
+  <p id="pageSub">Pilih kategori, kota, atau cari nama helper yang kamu butuhkan.</p>
+</div>
+
+<div class="wrap section" style="padding-top:10px;">
+  <div class="filters">
+    <select id="fCategory">
+      <option value="">Semua Kategori</option>
+    </select>
+    <select id="fCity">
+      <option value="">Semua Kota</option>
+    </select>
+    <select id="fSort">
+      <option value="rating">Urutkan: Rating Tertinggi</option>
+      <option value="rate-asc">Urutkan: Tarif Termurah</option>
+      <option value="rate-desc">Urutkan: Tarif Tertinggi</option>
+    </select>
+  </div>
+
+  <div class="helper-grid" id="helperGrid"></div>
+  <div class="empty-state" id="emptyState" style="display:none;">
+    <p>😕 Tidak ada helper yang cocok dengan filter ini.</p>
+  </div>
+</div>
+
+<div id="footer"></div>
+
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+  renderChrome("layanan");
+
+  const params = new URLSearchParams(window.location.search);
+  const fCategory = document.getElementById("fCategory");
+  const fCity = document.getElementById("fCity");
+  const fSort = document.getElementById("fSort");
+
+  CATEGORIES.forEach(c => {
+    const opt = document.createElement("option");
+    opt.value = c.id;
+    opt.textContent = c.icon + " " + c.name;
+    fCategory.appendChild(opt);
+  });
+  CITIES.forEach(city => {
+    const opt = document.createElement("option");
+    opt.value = city;
+    opt.textContent = city;
+    fCity.appendChild(opt);
+  });
+
+  const initialCat = params.get("cat") || "";
+  const initialQ = (params.get("q") || "").toLowerCase();
+  fCategory.value = initialCat;
+
+  function updateTitle() {
+    const cat = categoryById(fCategory.value);
+    document.getElementById("pageTitle").textContent = cat ? `${cat.icon} ${cat.name}` : "Semua Helper";
+    document.getElementById("pageSub").textContent = cat ? cat.desc : "Pilih kategori, kota, atau cari nama helper yang kamu butuhkan.";
+  }
+
+  function render() {
+    updateTitle();
+    let list = HELPERS.slice();
+    if (fCategory.value) list = list.filter(h => h.category === fCategory.value);
+    if (fCity.value) list = list.filter(h => h.city === fCity.value);
+    if (initialQ) {
+      list = list.filter(h =>
+        h.name.toLowerCase().includes(initialQ) ||
+        h.city.toLowerCase().includes(initialQ) ||
+        categoryById(h.category).name.toLowerCase().includes(initialQ)
+      );
+    }
+    if (fSort.value === "rating") list.sort((a, b) => b.rating - a.rating);
+    if (fSort.value === "rate-asc") list.sort((a, b) => a.rate - b.rate);
+    if (fSort.value === "rate-desc") list.sort((a, b) => b.rate - a.rate);
+
+    const grid = document.getElementById("helperGrid");
+    const empty = document.getElementById("emptyState");
+    if (list.length === 0) {
+      grid.innerHTML = "";
+      empty.style.display = "block";
+    } else {
+      empty.style.display = "none";
+      grid.innerHTML = list.map(helperCardHtml).join("");
+    }
+  }
+
+  fCategory.addEventListener("change", render);
+  fCity.addEventListener("change", render);
+  fSort.addEventListener("change", render);
+  render();
+</script>
+</body>
+</html>

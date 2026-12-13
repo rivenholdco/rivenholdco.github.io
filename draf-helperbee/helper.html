@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profil Helper &mdash; HelperBee Preview</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="header"></div>
+
+<div class="wrap section">
+  <a href="kategori.html" class="back-link">&larr; Kembali ke daftar helper</a>
+  <div id="content"></div>
+</div>
+
+<div id="footer"></div>
+
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+  renderChrome("layanan");
+
+  const params = new URLSearchParams(window.location.search);
+  const h = helperById(params.get("id"));
+  const content = document.getElementById("content");
+
+  if (!h) {
+    content.innerHTML = `<div class="empty-state"><p>Helper tidak ditemukan. <a href="kategori.html">Lihat semua helper</a></p></div>`;
+  } else {
+    const cat = categoryById(h.category);
+    content.innerHTML = `
+      <div class="profile-head">
+        ${avatarHtml(h, 80)}
+        <div>
+          <h1>${h.name} ${h.verified ? '<span class="badge-verified">✔ Terverifikasi</span>' : ""}</h1>
+          <div class="meta">${cat.icon} ${cat.name} &middot; ${h.city} &middot; ${h.exp} tahun pengalaman</div>
+          <div class="stars-row" style="margin-top:6px;">★ ${h.rating.toFixed(1)} <span>(${h.reviews} ulasan)</span> &middot; <span class="${h.online ? "badge-online" : "badge-offline"}">${h.online ? "● Online" : "Offline"}</span></div>
+        </div>
+      </div>
+
+      <div class="profile-grid">
+        <div>
+          <div class="card">
+            <h3>Tentang</h3>
+            <p style="color:var(--ink-soft);margin:0;">${h.bio}</p>
+          </div>
+          <div class="card" style="margin-top:14px;">
+            <h3>Keahlian</h3>
+            <div class="skills">${h.skills.map(s => `<span class="tag">${s}</span>`).join("")}</div>
+          </div>
+          <div class="card" style="margin-top:14px;">
+            <h3>Bahasa</h3>
+            <div class="skills">${h.languages.map(s => `<span class="tag">${s}</span>`).join("")}</div>
+          </div>
+          <div class="card" style="margin-top:14px;">
+            <h3>Ulasan Pengguna</h3>
+            ${TESTIMONIALS.slice(0, 2).map(t => `
+              <div style="padding:8px 0;border-bottom:1px solid #f1e9db;">
+                <div class="stars">${"★".repeat(Math.round(t.rating))}</div>
+                <div style="font-size:0.88rem;margin:4px 0;">"${t.text}"</div>
+                <div style="font-size:0.78rem;color:var(--ink-soft);">${t.name} &middot; ${t.city}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="book-side">
+          <div class="card">
+            <div class="price-line">${formatRupiah(h.rate)} <small>/ jam</small></div>
+            <p style="color:var(--ink-soft);font-size:0.82rem;margin:4px 0 14px;">+ biaya layanan &amp; biaya platform dihitung otomatis saat booking</p>
+            <a href="booking.html?helper=${h.id}" class="btn btn-primary btn-block">📅 Book Now</a>
+            <button class="btn btn-outline btn-block" style="margin-top:10px;" onclick="showToast('Simulasi: fitur chat belum aktif di preview ini')">💬 Chat Helper</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+</script>
+</body>
+</html>

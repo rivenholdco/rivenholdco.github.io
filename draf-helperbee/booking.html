@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking &mdash; HelperBee Preview</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="header"></div>
+
+<div class="wrap section">
+  <div class="steps-bar" id="stepsBar"></div>
+
+  <!-- Step 1: Layanan -->
+  <div class="step-panel active" id="step1">
+    <div class="card">
+      <h3>1. Pilih Layanan</h3>
+      <div id="helperPick"></div>
+    </div>
+    <div class="booking-actions">
+      <button class="btn btn-primary btn-block" id="toStep2">Lanjut &rarr;</button>
+    </div>
+  </div>
+
+  <!-- Step 2: Jadwal + Durasi -->
+  <div class="step-panel" id="step2">
+    <div class="card">
+      <h3>2. Jadwal &amp; Durasi</h3>
+      <div class="form-row">
+        <label>Tanggal</label>
+        <input type="date" id="inDate">
+      </div>
+      <div class="form-row">
+        <label>Jam Mulai</label>
+        <div class="slot-grid" id="slotGrid"></div>
+      </div>
+      <div class="form-row">
+        <label>Durasi</label>
+        <div class="dur-grid" id="durGrid"></div>
+      </div>
+    </div>
+    <div class="booking-actions">
+      <button class="btn btn-outline btn-block" data-back="step1">&larr; Kembali</button>
+      <button class="btn btn-primary btn-block" id="toStep3">Lanjut &rarr;</button>
+    </div>
+  </div>
+
+  <!-- Step 3: Detail -->
+  <div class="step-panel" id="step3">
+    <div class="card">
+      <h3>3. Detail Pemesan</h3>
+      <div class="form-row">
+        <label>Nama Lengkap</label>
+        <input type="text" id="inNama" placeholder="Nama kamu">
+      </div>
+      <div class="form-row">
+        <label>Nomor WhatsApp</label>
+        <input type="tel" id="inTelp" placeholder="08xx-xxxx-xxxx">
+      </div>
+      <div class="form-row">
+        <label>Alamat</label>
+        <input type="text" id="inAlamat" placeholder="Alamat lengkap tujuan">
+      </div>
+      <div class="form-row">
+        <label>Catatan (opsional)</label>
+        <textarea id="inCatatan" placeholder="mis. perlu yang bisa bahasa Inggris"></textarea>
+      </div>
+    </div>
+    <div class="booking-actions">
+      <button class="btn btn-outline btn-block" data-back="step2">&larr; Kembali</button>
+      <button class="btn btn-primary btn-block" id="toStep4">Lanjut &rarr;</button>
+    </div>
+  </div>
+
+  <!-- Step 4: Bayar -->
+  <div class="step-panel" id="step4">
+    <div class="card">
+      <h3>4. Ringkasan &amp; Pembayaran</h3>
+      <div class="summary-box" id="summaryBox"></div>
+      <div class="form-row" style="margin-top:16px;">
+        <label>Metode Pembayaran (simulasi)</label>
+        <div class="pay-grid" id="payGrid">
+          <div class="pay-btn" data-pay="Transfer Bank">🏦 Transfer Bank</div>
+          <div class="pay-btn" data-pay="QRIS">🔳 QRIS</div>
+          <div class="pay-btn" data-pay="E-Wallet">📱 E-Wallet</div>
+        </div>
+      </div>
+    </div>
+    <div class="booking-actions">
+      <button class="btn btn-outline btn-block" data-back="step3">&larr; Kembali</button>
+      <button class="btn btn-primary btn-block" id="btnBayar" disabled>Bayar Sekarang (Simulasi)</button>
+    </div>
+  </div>
+
+  <!-- Step 5: Sukses -->
+  <div class="step-panel" id="stepSukses">
+    <div class="card success-box">
+      <div class="emoji">🐝✅</div>
+      <h2>Booking Berhasil (Simulasi)!</h2>
+      <p style="color:var(--ink-soft);">Ini adalah simulasi preview, tidak ada pembayaran sungguhan yang diproses.</p>
+      <div class="code" id="bookingCode"></div>
+      <div id="sukSesRingkasan" style="text-align:left;max-width:360px;margin:0 auto 18px;"></div>
+      <a href="index.html" class="btn btn-primary">Kembali ke Beranda</a>
+    </div>
+  </div>
+</div>
+
+<div id="footer"></div>
+
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+  renderChrome("layanan");
+
+  const STEP_IDS = ["step1", "step2", "step3", "step4"];
+  const STEP_LABELS = ["Layanan", "Jadwal", "Detail", "Bayar"];
+  let currentStep = 0;
+
+  const state = {
+    helper: null,
+    date: "",
+    slot: "",
+    duration: 0,
+    pay: "",
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  state.helper = helperById(params.get("helper")) || HELPERS[0];
+
+  function renderStepsBar() {
+    document.getElementById("stepsBar").innerHTML = STEP_LABELS.map((label, i) => `
+      <div class="step-dot ${i === currentStep ? "active" : ""} ${i < currentStep ? "done" : ""}">
+        <div class="num">${i < currentStep ? "✓" : i + 1}</div>
+        ${label}
+      </div>
+    `).join("");
+  }
+
+  function goTo(idx) {
+    STEP_IDS.forEach((id, i) => document.getElementById(id).classList.toggle("active", i === idx));
+    currentStep = idx;
+    renderStepsBar();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  document.querySelectorAll("[data-back]").forEach(btn => {
+    btn.addEventListener("click", () => goTo(STEP_IDS.indexOf(btn.dataset.back)));
+  });
+
+  // --- Step 1 ---
+  function renderHelperPick() {
+    const h = state.helper;
+    const cat = categoryById(h.category);
+    document.getElementById("helperPick").innerHTML = `
+      <div class="helper-card" style="box-shadow:none;border:1.5px solid #f1e9db;">
+        <div class="top">
+          ${avatarHtml(h)}
+          <div>
+            <div class="name-row"><strong>${h.name}</strong> ${h.verified ? '<span class="badge-verified">✔ Terverifikasi</span>' : ""}</div>
+            <div class="meta">${cat.icon} ${cat.name} &middot; ${h.city}</div>
+          </div>
+        </div>
+        <div class="rate">${formatRupiah(h.rate)}/jam</div>
+      </div>
+      <a href="kategori.html" style="font-size:0.82rem;font-weight:700;color:var(--orange-dark);display:inline-block;margin-top:8px;">Ganti helper &rarr;</a>
+    `;
+  }
+  renderHelperPick();
+
+  document.getElementById("toStep2").addEventListener("click", () => goTo(1));
+
+  // --- Step 2 ---
+  const today = new Date();
+  document.getElementById("inDate").value = today.toISOString().slice(0, 10);
+  document.getElementById("inDate").min = today.toISOString().slice(0, 10);
+  state.date = document.getElementById("inDate").value;
+  document.getElementById("inDate").addEventListener("change", e => state.date = e.target.value);
+
+  const SLOTS = ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00"];
+  document.getElementById("slotGrid").innerHTML = SLOTS.map(s => `<div class="slot-btn" data-slot="${s}">${s}</div>`).join("");
+  document.querySelectorAll(".slot-btn").forEach(btn => btn.addEventListener("click", () => {
+    document.querySelectorAll(".slot-btn").forEach(b => b.classList.remove("sel"));
+    btn.classList.add("sel");
+    state.slot = btn.dataset.slot;
+  }));
+
+  const DURATIONS = [1, 2, 3, 4];
+  document.getElementById("durGrid").innerHTML = DURATIONS.map(d => `<div class="dur-btn" data-dur="${d}">${d} jam</div>`).join("");
+  document.querySelectorAll(".dur-btn").forEach(btn => btn.addEventListener("click", () => {
+    document.querySelectorAll(".dur-btn").forEach(b => b.classList.remove("sel"));
+    btn.classList.add("sel");
+    state.duration = Number(btn.dataset.dur);
+  }));
+
+  document.getElementById("toStep3").addEventListener("click", () => {
+    if (!state.date || !state.slot || !state.duration) {
+      showToast("Lengkapi tanggal, jam, dan durasi dulu ya");
+      return;
+    }
+    goTo(2);
+  });
+
+  // --- Step 3 ---
+  document.getElementById("toStep4").addEventListener("click", () => {
+    const nama = document.getElementById("inNama").value.trim();
+    const telp = document.getElementById("inTelp").value.trim();
+    const alamat = document.getElementById("inAlamat").value.trim();
+    if (!nama || !telp || !alamat) {
+      showToast("Lengkapi nama, WhatsApp, dan alamat dulu ya");
+      return;
+    }
+    state.nama = nama;
+    state.telp = telp;
+    state.alamat = alamat;
+    state.catatan = document.getElementById("inCatatan").value.trim();
+    renderSummary();
+    goTo(3);
+  });
+
+  // --- Step 4 ---
+  function renderSummary() {
+    const base = state.helper.rate * state.duration;
+    const serviceFee = 15000;
+    const platformFee = 15000;
+    const total = base + serviceFee + platformFee;
+    state.total = total;
+    document.getElementById("summaryBox").innerHTML = `
+      <div class="summary-row"><span>${state.helper.name} &middot; ${state.duration} jam</span><span>${formatRupiah(base)}</span></div>
+      <div class="summary-row"><span>Biaya Layanan</span><span>${formatRupiah(serviceFee)}</span></div>
+      <div class="summary-row"><span>Biaya Platform</span><span>${formatRupiah(platformFee)}</span></div>
+      <div class="summary-row"><span>Jadwal</span><span>${state.date}, ${state.slot}</span></div>
+      <div class="summary-row total"><span>Total</span><span>${formatRupiah(total)}</span></div>
+    `;
+  }
+
+  document.querySelectorAll(".pay-btn").forEach(btn => btn.addEventListener("click", () => {
+    document.querySelectorAll(".pay-btn").forEach(b => b.classList.remove("sel"));
+    btn.classList.add("sel");
+    state.pay = btn.dataset.pay;
+    document.getElementById("btnBayar").disabled = false;
+  }));
+
+  document.getElementById("btnBayar").addEventListener("click", () => {
+    const code = "HB-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+    document.getElementById("bookingCode").textContent = code;
+    document.getElementById("sukSesRingkasan").innerHTML = `
+      <div class="summary-box">
+        <div class="summary-row"><span>Helper</span><span>${state.helper.name}</span></div>
+        <div class="summary-row"><span>Jadwal</span><span>${state.date}, ${state.slot} (${state.duration} jam)</span></div>
+        <div class="summary-row"><span>Metode Bayar</span><span>${state.pay}</span></div>
+        <div class="summary-row total"><span>Total Dibayar</span><span>${formatRupiah(state.total)}</span></div>
+      </div>
+    `;
+    STEP_IDS.forEach(id => document.getElementById(id).classList.remove("active"));
+    document.getElementById("stepSukses").classList.add("active");
+    document.getElementById("stepsBar").style.display = "none";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  renderStepsBar();
+</script>
+</body>
+</html>

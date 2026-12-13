@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daftar Jadi Helper &mdash; HelperBee Preview</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="header"></div>
+
+<div class="wrap page-head">
+  <h1>Daftar Jadi Helper 🐝</h1>
+  <p>Gabung jadi nanny, pembantu, PA, atau helper serba bisa bersama HelperBee. Formulir ini simulasi preview.</p>
+</div>
+
+<div class="wrap section">
+  <div class="form-card" id="formWrap">
+    <form id="helperForm">
+      <div class="form-row">
+        <label>Nama Lengkap</label>
+        <input type="text" required placeholder="Sesuai KTP">
+      </div>
+      <div class="form-row">
+        <label>Nomor KTP (NIK)</label>
+        <input type="text" required placeholder="16 digit NIK" maxlength="16" pattern="[0-9]{16}">
+      </div>
+      <div class="form-row">
+        <label>Nomor WhatsApp</label>
+        <input type="tel" required placeholder="08xx-xxxx-xxxx">
+      </div>
+      <div class="form-row">
+        <label>Kota Domisili</label>
+        <select id="fKota" required>
+          <option value="">Pilih kota</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Lama Pengalaman</label>
+        <input type="number" min="0" placeholder="dalam tahun">
+      </div>
+      <div class="form-row">
+        <label>Kategori Layanan yang Diminati</label>
+        <div class="checkbox-grid" id="catCheckbox"></div>
+      </div>
+      <div class="form-row">
+        <label>Upload Foto KTP</label>
+        <div class="upload-box" id="uploadKtp">📄 Klik untuk upload foto KTP (simulasi)</div>
+        <input type="file" id="fileKtp" accept="image/*" style="display:none;">
+      </div>
+      <div class="form-row">
+        <label>Upload Foto Selfie</label>
+        <div class="upload-box" id="uploadSelfie">🤳 Klik untuk upload foto selfie (simulasi)</div>
+        <input type="file" id="fileSelfie" accept="image/*" style="display:none;">
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Kirim Pendaftaran</button>
+    </form>
+  </div>
+
+  <div class="form-card success-box" id="successWrap" style="display:none;">
+    <div class="emoji">🐝✅</div>
+    <h2>Pendaftaran Diterima!</h2>
+    <p style="color:var(--ink-soft);">Simulasi preview: tim HelperBee akan meninjau data dan menghubungimu dalam 1x24 jam.</p>
+    <a href="index.html" class="btn btn-primary">Kembali ke Beranda</a>
+  </div>
+</div>
+
+<div id="footer"></div>
+
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+  renderChrome("helper");
+
+  const fKota = document.getElementById("fKota");
+  CITIES.forEach(c => {
+    const opt = document.createElement("option");
+    opt.value = c;
+    opt.textContent = c;
+    fKota.appendChild(opt);
+  });
+
+  document.getElementById("catCheckbox").innerHTML = CATEGORIES.map(c => `
+    <label><input type="checkbox" value="${c.id}"> ${c.icon} ${c.name}</label>
+  `).join("");
+
+  function wireUpload(boxId, inputId, label) {
+    const box = document.getElementById(boxId);
+    const input = document.getElementById(inputId);
+    box.addEventListener("click", () => input.click());
+    input.addEventListener("change", () => {
+      if (input.files.length) {
+        box.textContent = "✅ " + input.files[0].name + " terpilih";
+        box.classList.add("filled");
+      }
+    });
+  }
+  wireUpload("uploadKtp", "fileKtp", "KTP");
+  wireUpload("uploadSelfie", "fileSelfie", "Selfie");
+
+  document.getElementById("helperForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("formWrap").style.display = "none";
+    document.getElementById("successWrap").style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+</script>
+</body>
+</html>
