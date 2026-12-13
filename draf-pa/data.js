@@ -1,9 +1,20 @@
 const LAYANAN = [
-  { id: "pa-trip", nama: "PA Trip Luar Negeri", emoji: "✈️", desc: "Teman jalan yang urus itinerary, tiket, dan dokumen." },
-  { id: "bride", nama: "Bride Assistant", emoji: "👰", desc: "Bantu hari pernikahan, dari persiapan sampai acara selesai." },
-  { id: "jastip", nama: "Jastip", emoji: "🛍️", desc: "Titip beli apa saja saat kami jalan ke kota atau negara tujuan." },
-  { id: "babysitter", nama: "Babysitter Saat Trip", emoji: "🧸", desc: "Jaga anak selama orang tua liburan atau ada acara." },
+  { id: "pa-trip", nama: "PA Trip Luar Negeri", icon: "plane", desc: "Teman jalan yang urus itinerary, tiket, dan dokumen." },
+  { id: "bride", nama: "Bride Assistant", icon: "ring", desc: "Bantu hari pernikahan, dari persiapan sampai acara selesai." },
+  { id: "jastip", nama: "Jastip", icon: "bag", desc: "Titip beli apa saja saat kami jalan ke kota atau negara tujuan." },
+  { id: "babysitter", nama: "Babysitter Saat Trip", icon: "heart", desc: "Jaga anak selama orang tua liburan atau ada acara." },
 ];
+
+const ICONS = {
+  plane: '<path d="M10 21l2-7-8-3 2-2 9 1 5-5c1-1 3-1 3 1s-4 4-5 5l1 9-2 2-3-7-7 8z"/>',
+  ring: '<circle cx="12" cy="15" r="6"/><path d="M12 9V5m-3 2l3-4 3 4"/>',
+  bag: '<path d="M6 8h12l1 12H5z"/><path d="M9 8a3 3 0 0 1 6 0"/>',
+  heart: '<path d="M12 20s-7-4.4-9.3-8.8C1.3 8 3 5 6.2 5c2 0 3.3 1 3.8 2 .5-1 1.8-2 3.8-2 3.2 0 4.9 3 3.5 6.2C19 15.6 12 20 12 20z"/>',
+};
+function iconSvg(name, size) {
+  size = size || 24;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[name] || ""}</svg>`;
+}
 
 function layananNama(id) {
   const l = LAYANAN.find((x) => x.id === id);
