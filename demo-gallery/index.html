@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Example Studio: Furniture &amp; Interior Gallery</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="demo-badge">Demo &middot; sample content</div>
+
+<header class="nav">
+  <a class="logo" href="#top">Example Studio</a>
+  <nav class="nav-links">
+    <a href="#collection">Collection</a>
+    <a href="#about">About</a>
+    <a href="#inquiry">Inquiry</a>
+  </nav>
+</header>
+
+<section id="top" class="hero">
+  <img src="images/hero.jpg" alt="Living room furnished with a minimal sofa and natural light" loading="eager">
+  <div class="hero-text">
+    <p class="eyebrow">Est. sample brand</p>
+    <h1>Furniture, considered.</h1>
+    <p class="hero-sub">A quiet collection of sofas, tables, chairs and lighting, photographed the way they are lived with.</p>
+    <a class="btn" href="#collection">View the collection</a>
+  </div>
+</section>
+
+<section id="collection" class="collection">
+  <div class="section-head">
+    <p class="eyebrow">Collection</p>
+    <h2>Pieces for a considered room</h2>
+  </div>
+
+  <div class="filters" role="tablist" aria-label="Filter by category">
+    <button class="filter active" data-filter="all">All</button>
+    <button class="filter" data-filter="sofas">Sofas</button>
+    <button class="filter" data-filter="tables">Tables</button>
+    <button class="filter" data-filter="chairs">Chairs</button>
+    <button class="filter" data-filter="lighting">Lighting</button>
+  </div>
+
+  <div class="masonry" id="masonry">
+    <figure class="item" data-category="sofas"><img src="images/sofa-2.jpg" alt="Deep grey sectional sofa in a loft living room" loading="lazy"><figcaption>Dunmore Sectional</figcaption></figure>
+    <figure class="item" data-category="tables"><img src="images/table-4.jpg" alt="Black dining table with two chairs" loading="lazy"><figcaption>Wren Dining Table</figcaption></figure>
+    <figure class="item" data-category="chairs"><img src="images/sofa-1.jpg" alt="Yellow lounge chair beside a floor lamp" loading="lazy"><figcaption>Wyn Lounge Chair</figcaption></figure>
+    <figure class="item" data-category="lighting"><img src="images/light-4.jpg" alt="Woven pendant lights over a living room" loading="lazy"><figcaption>Aren Pendant Cluster</figcaption></figure>
+    <figure class="item" data-category="sofas"><img src="images/sofa-3.jpg" alt="Grey tufted sofa in a living room" loading="lazy"><figcaption>Harlow Sofa</figcaption></figure>
+    <figure class="item" data-category="chairs"><img src="images/chair-3.jpg" alt="Rattan outdoor chairs beside a pool" loading="lazy"><figcaption>Fen Outdoor Chair</figcaption></figure>
+    <figure class="item" data-category="tables"><img src="images/table-2.jpg" alt="Dining table in an open kitchen" loading="lazy"><figcaption>Aldern Dining Table</figcaption></figure>
+    <figure class="item" data-category="lighting"><img src="images/light-2.jpg" alt="Pendant lights over a kitchen island" loading="lazy"><figcaption>Nyra Pendant</figcaption></figure>
+    <figure class="item" data-category="sofas"><img src="images/chair-1.jpg" alt="Green velvet sofa in a bright room" loading="lazy"><figcaption>Camber Sofa</figcaption></figure>
+    <figure class="item" data-category="sofas"><img src="images/chair-2.jpg" alt="Rust orange loveseat with cushions" loading="lazy"><figcaption>Linden Loveseat</figcaption></figure>
+    <figure class="item" data-category="tables"><img src="images/light-1.jpg" alt="Round side table with a plant in a bright corner" loading="lazy"><figcaption>Isla Side Table</figcaption></figure>
+    <figure class="item" data-category="lighting"><img src="images/table-3.jpg" alt="Adjustable wall-mounted reading lamp" loading="lazy"><figcaption>Soren Wall Lamp</figcaption></figure>
+    <figure class="item" data-category="chairs"><img src="images/light-3.jpg" alt="Upholstered accent chair with pattern fabric" loading="lazy"><figcaption>Mira Accent Chair</figcaption></figure>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <img src="images/about.jpg" alt="Studio interior with natural light">
+  <div class="about-text">
+    <p class="eyebrow">About</p>
+    <h2>A small studio, a steady hand</h2>
+    <p>Example Studio designs furniture meant to be lived with, not around. Every piece in this gallery is a sample shown for a prospective client, chosen for material, proportion, and the way light sits on it through the day.</p>
+    <p>This page is a demo built to show what a redesigned gallery and inquiry flow could look like for a furniture or interior brand.</p>
+  </div>
+</section>
+
+<section id="inquiry" class="inquiry">
+  <div class="section-head">
+    <p class="eyebrow">Inquiry</p>
+    <h2>Ask about a piece</h2>
+    <p class="hero-sub">Tell us what you're looking for and we'll get back to you.</p>
+  </div>
+
+  <form id="inquiry-form">
+    <div class="field">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" required>
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required>
+    </div>
+    <div class="field">
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="4" required></textarea>
+    </div>
+    <button type="submit" class="btn">Send Inquiry</button>
+  </form>
+
+  <p id="form-success" class="form-success" hidden>Thank you. Your message has been received, we'll be in touch shortly.</p>
+
+  <a class="btn btn-outline" href="mailto:hello@example-studio.test?subject=Inquiry%20from%20gallery%20site">Or email us directly</a>
+</section>
+
+<footer class="site-footer">
+  <p>Example Studio. Sample content for demo purposes only.</p>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+  <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous">&#8249;</button>
+  <img id="lightbox-img" src="" alt="">
+  <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next">&#8250;</button>
+  <p class="lightbox-caption" id="lightbox-caption"></p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

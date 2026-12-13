@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contoh Auto - Katalog Mobil Bekas (Demo)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-strip">Demo, data contoh &middot; Dibuat oleh Rivenhold</div>
+  <nav class="nav">
+    <div class="wrap">
+      <a class="brand" href="index.html">Contoh Auto <span class="dot">.</span></a>
+      <div class="nav-links">
+        <a href="index.html" class="cat">Katalog</a>
+        <a href="admin.html">Admin</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <h1>Cari mobil bekas terbaik, cek langsung di sini.</h1>
+      <p>Unit sudah diperiksa, siap pakai. Klik untuk lihat detail dan tanya ketersediaan via WhatsApp.</p>
+      <div class="search-box">
+        <input id="q" type="text" placeholder="Cari merek atau model, mis. Avanza">
+        <button onclick="renderGrid()">Cari</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="filters wrap">
+    <select id="f-merek"><option value="">Semua merek</option></select>
+    <select id="f-tahun"><option value="">Semua tahun</option></select>
+    <select id="f-transmisi"><option value="">Semua transmisi</option><option value="Manual">Manual</option><option value="Automatic">Automatic</option></select>
+    <select id="f-harga">
+      <option value="">Semua harga</option>
+      <option value="0-150000000">Di bawah 150 juta</option>
+      <option value="150000000-250000000">150-250 juta</option>
+      <option value="250000000-99999999999">Di atas 250 juta</option>
+    </select>
+  </div>
+
+  <main id="grid" class="grid"></main>
+
+  <footer class="footer">Contoh Auto &middot; Demo katalog mobil bekas oleh Rivenhold &middot; Data dan foto hanya contoh</footer>
+
+<script src="data.js"></script>
+<script>
+let UNITS = loadUnits();
+
+function fillFilterOptions() {
+  const merekSel = document.getElementById("f-merek");
+  const tahunSel = document.getElementById("f-tahun");
+  const merekSet = [...new Set(UNITS.map(u => u.merek))].sort();
+  const tahunSet = [...new Set(UNITS.map(u => u.tahun))].sort((a, b) => b - a);
+  merekSet.forEach(m => merekSel.insertAdjacentHTML("beforeend", `<option value="${m}">${m}</option>`));
+  tahunSet.forEach(t => tahunSel.insertAdjacentHTML("beforeend", `<option value="${t}">${t}</option>`));
+}
+
+function renderGrid() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const merek = document.getElementById("f-merek").value;
+  const tahun = document.getElementById("f-tahun").value;
+  const transmisi = document.getElementById("f-transmisi").value;
+  const hargaRange = document.getElementById("f-harga").value;
+
+  let list = UNITS.filter(u => {
+    if (q && !(`${u.merek} ${u.model}`.toLowerCase().includes(q))) return false;
+    if (merek && u.merek !== merek) return false;
+    if (tahun && String(u.tahun) !== tahun) return false;
+    if (transmisi && u.transmisi !== transmisi) return false;
+    if (hargaRange) {
+      const [min, max] = hargaRange.split("-").map(Number);
+      if (u.harga < min || u.harga > max) return false;
+    }
+    return true;
+  });
+
+  const grid = document.getElementById("grid");
+  if (!list.length) { grid.innerHTML = '<p class="empty">Tidak ada unit yang cocok dengan pencarian.</p>'; return; }
+
+  grid.innerHTML = list.map(u => `
+    <div class="card">
+      <a href="detail.html?id=${u.id}"><img src="${u.foto[0]}" alt="${u.merek} ${u.model}" loading="lazy"></a>
+      <div class="body">
+        <span class="tag">${u.merek}</span>
+        <h3><a href="detail.html?id=${u.id}">${u.model}</a></h3>
+        <div class="meta"><span>${u.tahun}</span><span>${fmtKm(u.km)}</span><span>${u.transmisi}</span></div>
+        <div class="harga">${fmtRupiah(u.harga)}</div>
+      </div>
+      <div class="btn-row">
+        <a class="btn primary" href="detail.html?id=${u.id}">Lihat Detail</a>
+        <a class="btn wa" href="${waLink(u)}" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  `).join("");
+}
+
+fillFilterOptions();
+renderGrid();
+["f-merek", "f-tahun", "f-transmisi", "f-harga"].forEach(id => document.getElementById(id).addEventListener("change", renderGrid));
+document.getElementById("q").addEventListener("keyup", e => { if (e.key === "Enter") renderGrid(); });
+</script>
+</body>
+</html>

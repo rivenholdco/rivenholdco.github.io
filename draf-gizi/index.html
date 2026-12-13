@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GiziKu Contoh - Konsultasi Gizi Online</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="draf-label">Draf, data contoh</div>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <div class="logo">🥗 GiziKu <span>Contoh</span></div>
+    <nav class="nav-links">
+      <a href="#piringku">Isi Piringku</a>
+      <a href="#kalkulator">Kalkulator</a>
+      <a href="#artikel">Artikel</a>
+      <a href="#konsultasi">Konsultasi</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-wrap">
+    <h1>Makan lebih seimbang, mulai dari piring hari ini.</h1>
+    <p>Pantau kebutuhan kalori harianmu dan kenali porsi makan yang pas, dengan pendampingan ahli gizi.</p>
+    <a href="#konsultasi" class="btn btn-primary">Konsultasi Sekarang</a>
+  </div>
+  <div class="hero-blob"></div>
+</section>
+
+<section class="kalkulator" id="kalkulator">
+  <div class="container">
+    <h2>Kalkulator BMI &amp; Kebutuhan Kalori Harian</h2>
+    <p class="section-sub">Pakai rumus Mifflin-St Jeor untuk estimasi kebutuhan kalori harianmu.</p>
+    <form id="kalkulatorForm" class="kalkulator-form">
+      <div class="form-row">
+        <label for="usia">Usia (tahun)</label>
+        <input type="number" id="usia" min="10" max="100" value="28" required>
+      </div>
+      <div class="form-row">
+        <label for="jenisKelamin">Jenis Kelamin</label>
+        <select id="jenisKelamin">
+          <option value="pria">Pria</option>
+          <option value="wanita">Wanita</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="berat">Berat Badan (kg)</label>
+        <input type="number" id="berat" min="20" max="250" value="65" required>
+      </div>
+      <div class="form-row">
+        <label for="tinggi">Tinggi Badan (cm)</label>
+        <input type="number" id="tinggi" min="100" max="230" value="168" required>
+      </div>
+      <div class="form-row">
+        <label for="aktivitas">Tingkat Aktivitas</label>
+        <select id="aktivitas">
+          <option value="1.2">Jarang olahraga (kerja duduk)</option>
+          <option value="1.375">Olahraga ringan, 1-3x/minggu</option>
+          <option value="1.55" selected>Olahraga sedang, 3-5x/minggu</option>
+          <option value="1.725">Olahraga berat, 6-7x/minggu</option>
+          <option value="1.9">Aktivitas sangat berat / atlet</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">Hitung Sekarang</button>
+    </form>
+    <div id="hasilKalkulator" class="hasil-box" hidden>
+      <div class="hasil-item">
+        <span class="hasil-label">BMI Kamu</span>
+        <span class="hasil-value" id="hasilBmi">-</span>
+        <span class="hasil-kategori" id="hasilKategori">-</span>
+      </div>
+      <div class="hasil-item">
+        <span class="hasil-label">Estimasi Kebutuhan Kalori Harian</span>
+        <span class="hasil-value" id="hasilKalori">-</span>
+      </div>
+    </div>
+    <p class="disclaimer">Hasil di atas adalah estimasi umum, bukan pengganti konsultasi ahli gizi.</p>
+  </div>
+</section>
+
+<section class="piringku" id="piringku">
+  <div class="container piringku-wrap">
+    <div class="piringku-text">
+      <h2>Kenalan dengan "Isi Piringku"</h2>
+      <p>Panduan porsi makan sehat dari Kemenkes: separuh piring sayur dan buah, seperempat makanan pokok, seperempat lauk-pauk.</p>
+      <ul class="piringku-legend">
+        <li><span class="dot dot-sayur"></span> Sayur &amp; Buah - 1/2 piring</li>
+        <li><span class="dot dot-pokok"></span> Makanan Pokok - 1/4 piring</li>
+        <li><span class="dot dot-lauk"></span> Lauk-Pauk - 1/4 piring</li>
+      </ul>
+    </div>
+    <div class="piring-ilustrasi" aria-hidden="true">
+      <div class="piring"></div>
+    </div>
+  </div>
+</section>
+
+<section class="artikel" id="artikel">
+  <div class="container">
+    <h2>Artikel Gizi</h2>
+    <div class="artikel-grid">
+      <article class="artikel-card">
+        <div class="artikel-icon">🥦</div>
+        <h3>5 Sayur Mudah Didapat untuk Menu Harian</h3>
+        <p>Contoh ringkasan: pilihan sayur lokal yang murah, mudah diolah, dan kaya serat untuk menu sehari-hari.</p>
+      </article>
+      <article class="artikel-card">
+        <div class="artikel-icon">💧</div>
+        <h3>Berapa Banyak Air yang Sebaiknya Diminum?</h3>
+        <p>Contoh ringkasan: cara sederhana memperkirakan kebutuhan cairan harian sesuai aktivitas dan cuaca.</p>
+      </article>
+      <article class="artikel-card">
+        <div class="artikel-icon">🍚</div>
+        <h3>Mengatur Porsi Nasi Tanpa Takut Lapar</h3>
+        <p>Contoh ringkasan: trik mengatur porsi karbohidrat sambil tetap kenyang lebih lama.</p>
+      </article>
+      <article class="artikel-card">
+        <div class="artikel-icon">🏃</div>
+        <h3>Gizi untuk yang Baru Mulai Olahraga</h3>
+        <p>Contoh ringkasan: pola makan sederhana untuk mendukung kebiasaan olahraga yang baru dimulai.</p>
+      </article>
+      <article class="artikel-card">
+        <div class="artikel-icon">🍱</div>
+        <h3>Bekal Kantor Seimbang, Tanpa Ribet</h3>
+        <p>Contoh ringkasan: ide bekal kerja yang tetap mengikuti porsi Isi Piringku meski waktu terbatas.</p>
+      </article>
+      <article class="artikel-card">
+        <div class="artikel-icon">🌙</div>
+        <h3>Makan Malam yang Tidak Mengganggu Tidur</h3>
+        <p>Contoh ringkasan: jenis makanan dan jam makan malam yang lebih ramah untuk kualitas tidur.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="ahli">
+  <div class="container ahli-wrap">
+    <div class="ahli-avatar">👩‍⚕️</div>
+    <div class="ahli-info">
+      <h2>Didampingi Ahli Gizi</h2>
+      <p class="ahli-nama">Contoh Profil: "Nadia Pratiwi, S.Gz" (ilustrasi, bukan profil nyata)</p>
+      <p>Pendampingan pola makan dibantu ahli gizi yang bisa diajak konsultasi lewat WhatsApp, sesuai kebutuhan masing-masing.</p>
+    </div>
+  </div>
+</section>
+
+<section class="konsultasi" id="konsultasi">
+  <div class="container konsultasi-wrap">
+    <div>
+      <h2>Mau Konsultasi Pola Makan?</h2>
+      <p>Isi formulir berikut atau langsung chat lewat WhatsApp, tim kami akan membalas secepatnya.</p>
+      <a href="https://wa.me/6281234567890" target="_blank" rel="noopener" class="btn btn-wa">Chat via WhatsApp</a>
+    </div>
+    <form id="konsultasiForm" class="konsultasi-form">
+      <div class="form-row">
+        <label for="nama">Nama</label>
+        <input type="text" id="nama" placeholder="Nama kamu" required>
+      </div>
+      <div class="form-row">
+        <label for="hp">No. WhatsApp</label>
+        <input type="tel" id="hp" placeholder="08xxxxxxxxxx" required>
+      </div>
+      <div class="form-row">
+        <label for="keluhan">Ceritakan tujuan atau keluhanmu</label>
+        <textarea id="keluhan" rows="3" placeholder="Contoh: ingin menurunkan berat badan secara sehat"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">Kirim Formulir</button>
+    </form>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="disclaimer">GiziKu Contoh adalah brand contoh untuk keperluan demo. Semua informasi di halaman ini bersifat umum dan bukan pengganti konsultasi ahli gizi atau tenaga medis.</p>
+    <p class="copyright">&copy; 2026 GiziKu Contoh. Dibuat oleh Rivenhold sebagai contoh produk.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

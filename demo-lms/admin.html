@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Akademi Contoh</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo-label">Demo, data contoh</div>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">Akademi Contoh<small>Platform kelas online</small></a>
+    <div class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="admin.html" class="active">Admin</a>
+    </div>
+    <button class="btn" id="btnTambah">+ Tambah Kelas</button>
+  </div>
+</nav>
+
+<main class="admin-wrap wrap">
+  <div class="stat-row" id="statRow"></div>
+
+  <h2 style="font-size:18px; margin-bottom:12px;">Daftar Peserta</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Nama</th><th>Kelas</th><th>Progres</th><th>Nilai Kuis</th></tr></thead>
+      <tbody id="tbodyPeserta"></tbody>
+    </table>
+  </div>
+</main>
+
+<footer>Akademi Contoh &middot; Demo platform LMS oleh Rivenhold &middot; Data contoh, bukan data asli</footer>
+
+<div class="modal-overlay" id="modalTambah">
+  <div class="modal">
+    <h3>Tambah Kelas Baru</h3>
+    <div class="field"><label>Judul Kelas</label><input type="text" placeholder="Contoh: Dasar Akuntansi"></div>
+    <div class="field"><label>Durasi</label><input type="text" placeholder="Contoh: 6 jam"></div>
+    <div class="field"><label>Jumlah Materi</label><input type="number" placeholder="Contoh: 5"></div>
+    <div class="field"><label>Kategori</label><select><option>Teknologi</option><option>Bisnis</option><option>Bahasa</option><option>Keterampilan Umum</option></select></div>
+    <div class="modal-actions">
+      <button class="btn secondary" id="btnBatal">Batal</button>
+      <button class="btn" id="btnSimpan">Simpan Kelas</button>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script>
+  const totalPeserta = PESERTA.length;
+  const rataProgres = Math.round(PESERTA.reduce((a, p) => a + p.progres, 0) / totalPeserta);
+  const nilaiAda = PESERTA.filter(p => p.nilaiKuis !== null);
+  const rataNilai = nilaiAda.length ? Math.round(nilaiAda.reduce((a, p) => a + p.nilaiKuis, 0) / nilaiAda.length) : 0;
+
+  document.getElementById("statRow").innerHTML = `
+    <div class="stat-card"><div class="num">${totalPeserta}</div><div class="lbl">Total Peserta</div></div>
+    <div class="stat-card"><div class="num">${rataProgres}%</div><div class="lbl">Rata-rata Progres Kelas</div></div>
+    <div class="stat-card"><div class="num">${rataNilai}</div><div class="lbl">Rata-rata Nilai Kuis</div></div>
+  `;
+
+  document.getElementById("tbodyPeserta").innerHTML = PESERTA.map(p => `
+    <tr>
+      <td>${p.nama}</td>
+      <td>${p.kelas}</td>
+      <td>${p.progres}%</td>
+      <td>${p.nilaiKuis === null ? "Belum ikut" : p.nilaiKuis}</td>
+    </tr>
+  `).join("");
+
+  const modal = document.getElementById("modalTambah");
+  document.getElementById("btnTambah").addEventListener("click", () => modal.classList.add("open"));
+  document.getElementById("btnBatal").addEventListener("click", () => modal.classList.remove("open"));
+  document.getElementById("btnSimpan").addEventListener("click", () => {
+    alert("Ini tampilan demo. Di versi penuh, kelas baru akan tersimpan ke sistem.");
+    modal.classList.remove("open");
+  });
+</script>
+</body>
+</html>

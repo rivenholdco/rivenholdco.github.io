@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard - Bimbel Contoh Cerdas (Demo Rivenhold)</title>
+<meta name="description" content="Demo sistem admin bimbel: dashboard siswa aktif, kelas hari ini, kehadiran dan SPP, oleh Rivenhold.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#F4B400"/><text x="15" y="20" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#2E1A47" text-anchor="middle">BC</text></svg>
+      <span><b>Bimbel Contoh Cerdas</b><small>Panel Admin</small></span>
+    </div>
+    <nav>
+      <a href="index.html" class="active"><span class="ic">&#9635;</span> Dashboard</a>
+      <a href="siswa.html"><span class="ic">&#128100;</span> Siswa</a>
+      <a href="jadwal.html"><span class="ic">&#128197;</span> Jadwal</a>
+      <a href="absensi.html"><span class="ic">&#9989;</span> Absensi</a>
+      <a href="spp.html"><span class="ic">&#128176;</span> SPP</a>
+      <a href="nilai.html"><span class="ic">&#128202;</span> Nilai</a>
+    </nav>
+  </aside>
+  <main class="main">
+    <div class="pagehead">
+      <h1>Dashboard</h1>
+      <p id="tglHariIni"></p>
+    </div>
+
+    <div class="stats4">
+      <div class="stat-card"><div class="l">Siswa aktif</div><div class="n" id="statSiswa">-</div></div>
+      <div class="stat-card"><div class="l">Kelas hari ini</div><div class="n" id="statKelasHariIni">-</div></div>
+      <div class="stat-card"><div class="l">Kehadiran minggu ini</div><div class="n" id="statKehadiran">-</div></div>
+      <div class="stat-card"><div class="l">SPP belum lunas</div><div class="n" id="statSppBelum">-</div><div class="sub" id="statSppBelumSub"></div></div>
+    </div>
+
+    <div class="panel">
+      <h2>Kehadiran per hari, 7 hari terakhir</h2>
+      <div class="bar-chart" id="barChart"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Kelas yang berjalan hari ini</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Jam</th><th>Kelas</th><th>Level</th><th>Tentor</th><th>Tempat</th></tr></thead>
+          <tbody id="tbodyKelasHariIni"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="demo-badge">Demo, data contoh</div>
+<script src="data.js"></script>
+<script>
+document.getElementById("tglHariIni").textContent = bcFormatTanggal(bcDateIso(new Date()));
+
+const siswa = bcLoad("siswa", BC_SEED_SISWA);
+const spp = bcLoad("spp", bcSeedSpp());
+const absensi = bcLoad("absensi", bcSeedAbsensi());
+
+document.getElementById("statSiswa").textContent = siswa.length;
+
+const hariNamaHariIni = BC_HARI_LIST[new Date().getDay()];
+const kelasHariIni = BC_CLASSES.filter((k) => k.jadwal.some((j) => j.hari === hariNamaHariIni));
+document.getElementById("statKelasHariIni").textContent = kelasHariIni.length;
+document.getElementById("tbodyKelasHariIni").innerHTML = kelasHariIni.length ? kelasHariIni.map((k) => {
+  const jam = k.jadwal.find((j) => j.hari === hariNamaHariIni).jam;
+  return `<tr><td>${jam}</td><td>${bcEsc(k.nama)}</td><td>${k.level}</td><td>${bcEsc(bcTentor(k.tentorId).nama)}</td><td>${bcEsc(k.tempat)}</td></tr>`;
+}).join("") : `<tr><td colspan="5" style="color:var(--muted)">Tidak ada kelas terjadwal hari ini.</td></tr>`;
+
+const today = new Date();
+const seminggu = [];
+for (let i = 6; i >= 0; i--) { const d = new Date(today); d.setDate(d.getDate() - i); seminggu.push(d); }
+const minggu7 = absensi.filter((a) => seminggu.some((d) => bcDateIso(d) === a.tanggal));
+const hadir7 = minggu7.filter((a) => a.status === "Hadir").length;
+document.getElementById("statKehadiran").textContent = minggu7.length ? Math.round((hadir7 / minggu7.length) * 100) + "%" : "-";
+
+document.getElementById("barChart").innerHTML = seminggu.map((d) => {
+  const iso = bcDateIso(d);
+  const list = absensi.filter((a) => a.tanggal === iso);
+  const pct = list.length ? Math.round((list.filter((a) => a.status === "Hadir").length / list.length) * 100) : 0;
+  const lbl = d.toLocaleDateString("id-ID", { weekday: "short" });
+  return `<div class="col"><div class="pct">${list.length ? pct + "%" : "-"}</div><div class="bar" style="height:${Math.max(pct, 3)}%"></div><div class="lbl">${lbl}</div></div>`;
+}).join("");
+
+const bulanIni = bcCurrentMonth();
+const belumLunas = spp.filter((t) => t.bulan === bulanIni && !t.lunas);
+document.getElementById("statSppBelum").textContent = belumLunas.length;
+document.getElementById("statSppBelumSub").textContent = bcMonthLabel(bulanIni);
+</script>
+</body>
+</html>

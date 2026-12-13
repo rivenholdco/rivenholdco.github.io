@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin - Contoh Auto (Demo)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-strip">Demo, data contoh &middot; Dibuat oleh Rivenhold</div>
+  <nav class="nav">
+    <div class="wrap">
+      <a class="brand" href="index.html">Contoh Auto <span class="dot">.</span></a>
+      <div class="nav-links">
+        <a href="index.html" class="cat">Katalog</a>
+        <a href="admin.html">Admin</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="admin-wrap">
+    <div class="form-card">
+      <h2 id="form-title">Tambah Unit Baru</h2>
+      <form id="unit-form">
+        <input type="hidden" id="f-id">
+        <div class="form-grid">
+          <label>Merek <input id="f-merek" required placeholder="Toyota"></label>
+          <label>Model <input id="f-model" required placeholder="Avanza 1.3 G"></label>
+          <label>Tahun <input id="f-tahun" type="number" required placeholder="2020"></label>
+          <label>Kilometer <input id="f-km" type="number" required placeholder="45000"></label>
+          <label>Transmisi
+            <select id="f-transmisi"><option>Manual</option><option>Automatic</option></select>
+          </label>
+          <label>Harga (Rp) <input id="f-harga" type="number" required placeholder="150000000"></label>
+          <label class="full">URL Foto (pisahkan dengan koma, boleh kosong untuk pakai foto contoh)
+            <input id="f-foto" placeholder="images/unit-1.jpg, images/gallery-interior.jpg">
+          </label>
+          <label class="full">Deskripsi
+            <textarea id="f-desc" rows="2" placeholder="Kondisi unit, servis, dll"></textarea>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="save" onclick="saveForm()">Simpan</button>
+          <button type="button" class="cancel" onclick="resetForm()">Batal</button>
+        </div>
+      </form>
+    </div>
+
+    <h2>Daftar Unit (<span id="count">0</span>)</h2>
+    <div id="list"></div>
+  </div>
+
+<script src="data.js"></script>
+<script>
+let UNITS = loadUnits();
+
+function renderList() {
+  document.getElementById("count").textContent = UNITS.length;
+  document.getElementById("list").innerHTML = UNITS.map(u => `
+    <div class="admin-card">
+      <img src="${u.foto[0]}" alt="">
+      <div class="info">
+        <b>${u.merek} ${u.model}</b>
+        <span>${u.tahun} &middot; ${fmtKm(u.km)} &middot; ${fmtRupiah(u.harga)}</span>
+      </div>
+      <div class="actions">
+        <button onclick="editUnit('${u.id}')">Edit</button>
+        <button class="del" onclick="deleteUnit('${u.id}')">Hapus</button>
+      </div>
+    </div>
+  `).join("") || '<p class="empty">Belum ada unit.</p>';
+}
+
+function resetForm() {
+  document.getElementById("form-title").textContent = "Tambah Unit Baru";
+  document.getElementById("f-id").value = "";
+  ["f-merek", "f-model", "f-tahun", "f-km", "f-harga", "f-foto", "f-desc"].forEach(id => document.getElementById(id).value = "");
+  document.getElementById("f-transmisi").value = "Manual";
+}
+
+function editUnit(id) {
+  const u = UNITS.find(x => x.id === id);
+  if (!u) return;
+  document.getElementById("form-title").textContent = "Edit Unit";
+  document.getElementById("f-id").value = u.id;
+  document.getElementById("f-merek").value = u.merek;
+  document.getElementById("f-model").value = u.model;
+  document.getElementById("f-tahun").value = u.tahun;
+  document.getElementById("f-km").value = u.km;
+  document.getElementById("f-transmisi").value = u.transmisi;
+  document.getElementById("f-harga").value = u.harga;
+  document.getElementById("f-foto").value = u.foto.join(", ");
+  document.getElementById("f-desc").value = u.deskripsi || "";
+  window.scrollTo(0, 0);
+}
+
+function deleteUnit(id) {
+  if (!confirm("Hapus unit ini?")) return;
+  UNITS = UNITS.filter(x => x.id !== id);
+  saveUnits(UNITS);
+  renderList();
+}
+
+function saveForm() {
+  const id = document.getElementById("f-id").value;
+  const merek = document.getElementById("f-merek").value.trim();
+  const model = document.getElementById("f-model").value.trim();
+  const tahun = Number(document.getElementById("f-tahun").value);
+  const km = Number(document.getElementById("f-km").value);
+  const transmisi = document.getElementById("f-transmisi").value;
+  const harga = Number(document.getElementById("f-harga").value);
+  const fotoRaw = document.getElementById("f-foto").value.trim();
+  const foto = fotoRaw ? fotoRaw.split(",").map(s => s.trim()).filter(Boolean) : ["images/unit-1.jpg"];
+  const deskripsi = document.getElementById("f-desc").value.trim();
+
+  if (!merek || !model || !tahun || !km || !harga) { alert("Lengkapi merek, model, tahun, km dan harga."); return; }
+
+  if (id) {
+    const u = UNITS.find(x => x.id === id);
+    Object.assign(u, { merek, model, tahun, km, transmisi, harga, foto, deskripsi });
+  } else {
+    UNITS.push({ id: "u" + Date.now(), merek, model, tahun, km, transmisi, harga, foto, deskripsi });
+  }
+  saveUnits(UNITS);
+  renderList();
+  resetForm();
+}
+
+renderList();
+</script>
+</body>
+</html>

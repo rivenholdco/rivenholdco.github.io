@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jadwal - Bimbel Contoh Cerdas (Demo Rivenhold)</title>
+<meta name="description" content="Demo kalender mingguan kelas per tentor, ruang dan online, oleh Rivenhold.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#F4B400"/><text x="15" y="20" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#2E1A47" text-anchor="middle">BC</text></svg>
+      <span><b>Bimbel Contoh Cerdas</b><small>Panel Admin</small></span>
+    </div>
+    <nav>
+      <a href="index.html"><span class="ic">&#9635;</span> Dashboard</a>
+      <a href="siswa.html"><span class="ic">&#128100;</span> Siswa</a>
+      <a href="jadwal.html" class="active"><span class="ic">&#128197;</span> Jadwal</a>
+      <a href="absensi.html"><span class="ic">&#9989;</span> Absensi</a>
+      <a href="spp.html"><span class="ic">&#128176;</span> SPP</a>
+      <a href="nilai.html"><span class="ic">&#128202;</span> Nilai</a>
+    </nav>
+  </aside>
+  <main class="main">
+    <div class="pagehead">
+      <h1>Jadwal mingguan</h1>
+      <p>Kelas per hari, lengkap dengan tentor dan ruang atau online.</p>
+    </div>
+
+    <div class="panel">
+      <div class="calendar" id="calendar"></div>
+    </div>
+  </main>
+</div>
+
+<div class="demo-badge">Demo, data contoh</div>
+<script src="data.js"></script>
+<script>
+const HARI_KERJA = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+document.getElementById("calendar").innerHTML = HARI_KERJA.map((hari) => {
+  const kelas = BC_CLASSES.filter((k) => k.jadwal.some((j) => j.hari === hari))
+    .map((k) => ({ k, jam: k.jadwal.find((j) => j.hari === hari).jam }))
+    .sort((a, b) => a.jam.localeCompare(b.jam));
+  const slots = kelas.length ? kelas.map(({ k, jam }) => `
+    <div class="slot">
+      <b>${jam}</b>
+      <div class="meta">${bcEsc(k.nama)} (${k.level})<br>${bcEsc(bcTentor(k.tentorId).nama)}</div>
+      <span class="tempat">${bcEsc(k.tempat)}</span>
+    </div>`).join("") : `<div class="slot" style="color:var(--muted)">Tidak ada kelas</div>`;
+  return `<div class="day-col"><h3>${hari}</h3>${slots}</div>`;
+}).join("");
+</script>
+</body>
+</html>

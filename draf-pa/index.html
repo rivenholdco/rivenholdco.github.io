@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teman Jalan Contoh - Personal Assistant Jogja</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="navbar">
+  <div class="brand">Teman Jalan Contoh</div>
+  <a href="pesan.html" class="btn small">Pesan</a>
+</div>
+
+<div class="hero">
+  <div class="ill">✈️🧳🛍️</div>
+  <h1 class="serif">Teman Jalan yang Ngerti<br>Kebutuhanmu</h1>
+  <p>Personal assistant untuk trip luar negeri, bride assistant, jastip, sampai jagain anak saat liburan. Berbasis di Jogja, siap ke mana saja.</p>
+  <a href="pesan.html" class="btn">Buat Janji / Pesan Sekarang</a>
+</div>
+
+<div class="section">
+  <h2 class="serif">Layanan Kami</h2>
+  <div class="cards" id="cardsLayanan"></div>
+</div>
+
+<div class="section">
+  <h2 class="serif">Cara Pesan</h2>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><div><h3>Pilih Layanan</h3><p>Isi form sesuai kebutuhanmu, tanggal, dan tujuan.</p></div></div>
+    <div class="step"><div class="num">2</div><div><h3>Kirim ke WhatsApp</h3><p>Ringkasan pesanan langsung terkirim, tim kami balas cepat.</p></div></div>
+    <div class="step"><div class="num">3</div><div><h3>Kami Siap Bantu</h3><p>Jadwal dikonfirmasi, kami dampingi sesuai rencana.</p></div></div>
+  </div>
+</div>
+
+<div class="section">
+  <h2 class="serif">Kata Mereka</h2>
+  <div id="testiList"></div>
+</div>
+
+<div class="section" style="text-align:center">
+  <a href="pesan.html" class="btn sage">Pesan Layanan</a>
+</div>
+
+<footer>Teman Jalan Contoh &middot; Jogja, Indonesia</footer>
+<div class="label-draft">Draf, data contoh</div>
+
+<script src="data.js"></script>
+<script>
+  const cards = document.getElementById("cardsLayanan");
+  LAYANAN.forEach(l => {
+    cards.innerHTML += `<div class="card"><span class="emoji">${l.emoji}</span><h3>${l.nama}</h3><p>${l.desc}</p></div>`;
+  });
+
+  const testi = getTestimoni();
+  const testiList = document.getElementById("testiList");
+  testi.forEach(t => {
+    testiList.innerHTML += `<div class="testi">
+      <div class="stars">★★★★★</div>
+      <p class="quote">"${t.teks}"</p>
+      <div class="who">${t.nama} &middot; ${layananNama(t.layanan)}</div>
+    </div>`;
+  });
+</script>
+</body>
+</html>

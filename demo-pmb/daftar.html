@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulir PMB - SMP Contoh Nusantara (Demo Rivenhold)</title>
+<meta name="description" content="Demo sistem PMB online oleh Rivenhold: halaman informasi, formulir pendaftaran dari HP, dan panel admin panitia. Sekolah dan data fiktif.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
+
+</head>
+<body>
+<div class="demo-strip">Demo oleh Rivenhold &middot; sekolah &amp; data fiktif</div>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="SMP Contoh Nusantara, beranda">
+      <svg width="34" height="38" viewBox="0 0 34 38" aria-hidden="true"><path d="M17 1 32 6v12c0 9.5-6.3 15.8-15 19C8.3 33.8 2 27.5 2 18V6z" fill="#8C1D2C"/><path d="M17 5.5 28 9.3V18c0 7-4.4 11.9-11 14.6C10.4 29.9 6 25 6 18V9.3z" fill="none" stroke="#E9D9B4" stroke-width="1.2"/><text x="17" y="22.5" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#FAF8F3">CN</text></svg>
+      <span><b>SMP Contoh Nusantara</b><small>Tangerang Selatan</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Menu"><a href="index.html#jadwal">Jadwal &amp; Biaya</a><a href="daftar.html" class="active">Formulir</a><a href="admin.html">Panel Admin</a></nav>
+    <a class="btn sm line" href="admin.html">Panel admin</a>
+  </div>
+</header>
+
+
+<section class="pagehead">
+  <div class="wrap">
+    <span class="eyebrow">Formulir PMB 2027/2028</span>
+    <h1 style="font-size:clamp(2rem,4.5vw,3.25rem)">Pendaftaran Murid Baru</h1>
+    <p>Isi data calon murid dan kontak orang tua, lalu unggah foto dokumen. Setelah dikirim, data langsung muncul di panel admin panitia.</p>
+    <div class="success-box" id="successBox" role="status">Pendaftaran berhasil dikirim. Nomor pendaftaran: <b id="successId"></b>. Panitia akan memverifikasi data Anda. <a href="admin.html">Lihat di panel admin &rarr;</a></div>
+  </div>
+</section>
+<div class="wrap form-wrap">
+  <form class="panel" id="pmbForm" novalidate>
+    <h3>Data calon murid</h3>
+    <div class="field" data-field="nama"><label for="nama">Nama lengkap</label><input type="text" id="nama" autocomplete="name" placeholder="Contoh: Ahmad Fajar Ramadhan"><div class="error">Nama wajib diisi (minimal 3 huruf).</div></div>
+    <div class="grid2">
+      <div class="field" data-field="nisn"><label for="nisn">NISN</label><input type="text" id="nisn" inputmode="numeric" placeholder="10 digit angka" maxlength="10"><div class="error">NISN harus 10 digit angka.</div></div>
+      <div class="field" data-field="asalSD"><label for="asalSD">Asal sekolah (SD)</label><input type="text" id="asalSD" placeholder="Contoh: SD Contoh 01"><div class="error">Asal sekolah wajib diisi.</div></div>
+    </div>
+    <div class="grid2">
+      <div class="field" data-field="program"><label for="program">Program</label><select id="program"><option value="">Pilih program</option><option value="Reguler">Reguler</option><option value="Kelas Unggulan">Kelas Unggulan</option></select><div class="error">Pilih salah satu program.</div></div>
+      <div class="field" data-field="gelombang"><label for="gelombang">Gelombang</label><select id="gelombang"><option value="">Pilih gelombang</option><option value="Gelombang 1">Gelombang 1 (1-31 Des 2026)</option><option value="Gelombang 2">Gelombang 2 (1-31 Jan 2027)</option><option value="Gelombang 3">Gelombang 3 (1 Feb-15 Mar 2027)</option></select><div class="error">Pilih salah satu gelombang.</div></div>
+    </div>
+    <h3>Kontak orang tua / wali</h3>
+    <div class="grid2">
+      <div class="field" data-field="noHp"><label for="noHp">No. HP / WhatsApp</label><input type="tel" id="noHp" inputmode="numeric" autocomplete="tel" placeholder="08xxxxxxxxxx"><div class="error">No. HP minimal 10 digit angka.</div></div>
+      <div class="field" data-field="email"><label for="email">Email</label><input type="email" id="email" autocomplete="email" placeholder="nama@email.com"><div class="error">Format email tidak valid.</div></div>
+    </div>
+    <div class="field" data-field="alamat"><label for="alamat">Alamat</label><input type="text" id="alamat" autocomplete="street-address" placeholder="Alamat tempat tinggal"><div class="error">Alamat wajib diisi.</div></div>
+    <h3>Foto dokumen</h3>
+    <div class="field" data-field="dokKk"><span class="flabel">Kartu Keluarga</span><div class="file-row"><input class="sr" type="file" id="dokKk" aria-label="Foto Kartu Keluarga" accept="image/*,.pdf"><label class="btn sm line" for="dokKk">Pilih foto</label><span class="file-status" id="statusKk">Belum diunggah</span></div><div class="error">Foto KK wajib diunggah.</div></div>
+    <div class="field" data-field="dokAkte"><span class="flabel">Akta kelahiran</span><div class="file-row"><input class="sr" type="file" id="dokAkte" aria-label="Foto Akta kelahiran" accept="image/*,.pdf"><label class="btn sm line" for="dokAkte">Pilih foto</label><span class="file-status" id="statusAkte">Belum diunggah</span></div><div class="error">Foto akta kelahiran wajib diunggah.</div></div>
+    <div class="field" data-field="dokRapor"><span class="flabel">Rapor kelas 6</span><div class="file-row"><input class="sr" type="file" id="dokRapor" aria-label="Foto Rapor kelas 6" accept="image/*,.pdf"><label class="btn sm line" for="dokRapor">Pilih foto</label><span class="file-status" id="statusRapor">Belum diunggah</span></div><div class="error">Foto rapor wajib diunggah.</div></div>
+    <button type="submit" class="btn submit">Kirim Pendaftaran <span class="arrow" aria-hidden="true">&rarr;</span></button>
+    <p class="hint">Demo: file tidak dikirim ke server mana pun, hanya nama file yang disimpan di browser Anda.</p>
+  </form>
+  <aside class="aside">
+    <div class="panel">
+      <span class="eyebrow">Setelah formulir dikirim</span>
+      <ol><li>Data masuk ke panel admin panitia.</li><li>Panitia memeriksa dokumen.</li><li>Orang tua dikabari lewat WhatsApp.</li></ol>
+      <p class="hint">Di website sungguhan, tombol WhatsApp di pojok kanan bawah menuju panitia sekolah. Di demo ini tombol itu menuju Rivenhold.</p>
+    </div>
+  </aside>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div><h3>SMP Contoh Nusantara</h3><p>Jl. Contoh Raya No. 10, Tangerang Selatan (alamat fiktif).<br>Senin - Jumat, 07.00 - 15.00 WIB</p></div>
+      <div><h3>Tentang demo ini</h3><p>Contoh sistem PMB online buatan Rivenhold: halaman informasi, formulir dari HP, dan <a href="admin.html">panel admin panitia</a>. Semua nama dan data fiktif.</p></div>
+      <div><h3>Mau sistem seperti ini?</h3><p>Rivenhold membuat website dan sistem untuk sekolah. <a href="https://wa.me/6289678575754?text=Halo%20Rivenhold%2C%20saya%20lihat%20demo%20PMB%20online" target="_blank" rel="noopener">Konsultasi gratis lewat WhatsApp</a>.</p></div>
+    </div>
+    <div class="fine"><span>Demo oleh Rivenhold &middot; sekolah &amp; data fiktif</span><span>Foto ilustrasi: Unsplash</span></div>
+  </div>
+</footer>
+<a class="wa-float" href="https://wa.me/6289678575754?text=Halo%20Rivenhold%2C%20saya%20lihat%20demo%20PMB%20online" target="_blank" rel="noopener" aria-label="Tanya lewat WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg>
+</a>
+<script src="script.js"></script>
+<script>
+function rhFileStatus(inputId, statusId) {
+  const input = document.getElementById(inputId);
+  const status = document.getElementById(statusId);
+  input.addEventListener("change", () => {
+    if (input.files && input.files[0]) {
+      status.textContent = input.files[0].name;
+      status.classList.add("done");
+    } else {
+      status.textContent = "Belum diunggah";
+      status.classList.remove("done");
+    }
+  });
+}
+rhFileStatus("dokKk", "statusKk");
+rhFileStatus("dokAkte", "statusAkte");
+rhFileStatus("dokRapor", "statusRapor");
+
+function setInvalid(field, invalid) {
+  const el = document.querySelector('.field[data-field="' + field + '"]');
+  el.classList.toggle("invalid", invalid);
+}
+
+document.getElementById("pmbForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  const nama = document.getElementById("nama").value.trim();
+  const nisn = document.getElementById("nisn").value.trim();
+  const asalSD = document.getElementById("asalSD").value.trim();
+  const program = document.getElementById("program").value;
+  const gelombang = document.getElementById("gelombang").value;
+  const noHp = document.getElementById("noHp").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const alamat = document.getElementById("alamat").value.trim();
+  const kk = document.getElementById("dokKk").files.length > 0;
+  const akte = document.getElementById("dokAkte").files.length > 0;
+  const rapor = document.getElementById("dokRapor").files.length > 0;
+
+  let ok = true;
+  const checks = [
+    ["nama", nama.length >= 3],
+    ["nisn", /^[0-9]{10}$/.test(nisn)],
+    ["asalSD", asalSD.length >= 3],
+    ["program", program !== ""],
+    ["gelombang", gelombang !== ""],
+    ["noHp", /^[0-9]{10,14}$/.test(noHp)],
+    ["email", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)],
+    ["alamat", alamat.length >= 5],
+    ["dokKk", kk],
+    ["dokAkte", akte],
+    ["dokRapor", rapor],
+  ];
+  checks.forEach(([field, valid]) => {
+    setInvalid(field, !valid);
+    if (!valid) ok = false;
+  });
+
+  if (!ok) {
+    document.querySelector(".field.invalid").scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+
+  const entry = rhAdd({
+    nama, nisn, asalSD, program, gelombang, noHp, email, alamat,
+    dokumen: { kk, akte, rapor },
+  });
+
+  document.getElementById("successId").textContent = entry.id;
+  document.getElementById("successBox").classList.add("show");
+  document.getElementById("pmbForm").reset();
+  document.getElementById("statusKk").textContent = "Belum diunggah";
+  document.getElementById("statusKk").classList.remove("done");
+  document.getElementById("statusAkte").textContent = "Belum diunggah";
+  document.getElementById("statusAkte").classList.remove("done");
+  document.getElementById("statusRapor").textContent = "Belum diunggah";
+  document.getElementById("statusRapor").classList.remove("done");
+  document.querySelectorAll(".field.invalid").forEach((el) => el.classList.remove("invalid"));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+</script>
+</body>
+</html>

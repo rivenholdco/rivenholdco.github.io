@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel Admin PMB - SMP Contoh Nusantara (Demo Rivenhold)</title>
+<meta name="description" content="Demo sistem PMB online oleh Rivenhold: halaman informasi, formulir pendaftaran dari HP, dan panel admin panitia. Sekolah dan data fiktif.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
+
+</head>
+<body>
+<div class="demo-strip">Demo oleh Rivenhold &middot; sekolah &amp; data fiktif</div>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="SMP Contoh Nusantara, beranda">
+      <svg width="34" height="38" viewBox="0 0 34 38" aria-hidden="true"><path d="M17 1 32 6v12c0 9.5-6.3 15.8-15 19C8.3 33.8 2 27.5 2 18V6z" fill="#8C1D2C"/><path d="M17 5.5 28 9.3V18c0 7-4.4 11.9-11 14.6C10.4 29.9 6 25 6 18V9.3z" fill="none" stroke="#E9D9B4" stroke-width="1.2"/><text x="17" y="22.5" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#FAF8F3">CN</text></svg>
+      <span><b>SMP Contoh Nusantara</b><small>Tangerang Selatan</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Menu"><a href="index.html#jadwal">Jadwal &amp; Biaya</a><a href="daftar.html">Formulir</a><a href="admin.html" class="active">Panel Admin</a></nav>
+    <a class="btn sm line" href="daftar.html">Formulir</a>
+  </div>
+</header>
+
+
+<section class="pagehead">
+  <div class="wrap">
+    <span class="eyebrow">Panel admin panitia</span>
+    <h1 style="font-size:clamp(2rem,4.5vw,3.25rem)">Rekap pendaftar PMB</h1>
+    <p>Yang dilihat panitia: siapa saja yang sudah mendaftar, dokumennya lengkap atau belum, dan statusnya. Ubah status langsung dari tabel, lalu unduh rekap dalam format CSV yang bisa dibuka di Excel.</p>
+  </div>
+</section>
+<div class="wrap admin-wrap">
+  <div class="stats" id="statGrid"></div>
+  <div class="block">
+    <h3>Rekap per gelombang</h3>
+    <div class="table-wrap"><table class="table" id="recapTable" style="min-width:560px">
+      <thead><tr><th>Gelombang</th><th>Baru</th><th>Diverifikasi</th><th>Diterima</th><th>Ditolak</th><th>Total</th></tr></thead>
+      <tbody id="recapBody"></tbody>
+    </table></div>
+  </div>
+  <div class="block">
+    <h3>Daftar pendaftar</h3>
+    <div class="toolbar">
+      <select id="filterStatus" aria-label="Filter status"><option value="">Semua status</option><option value="Baru">Baru</option><option value="Diverifikasi">Diverifikasi</option><option value="Diterima">Diterima</option><option value="Ditolak">Ditolak</option></select>
+      <select id="filterGelombang" aria-label="Filter gelombang"><option value="">Semua gelombang</option><option value="Gelombang 1">Gelombang 1</option><option value="Gelombang 2">Gelombang 2</option><option value="Gelombang 3">Gelombang 3</option></select>
+      <span class="spacer"></span>
+      <button class="btn sm" id="exportBtn">Unduh CSV</button>
+      <button class="btn sm line" id="resetBtn">Reset data demo</button>
+    </div>
+    <div class="table-wrap">
+      <table class="table" id="dataTable">
+        <thead><tr><th>No. daftar</th><th class="stick">Nama</th><th>Status</th><th>Program</th><th>Gel.</th><th>No. HP</th><th>Dokumen</th><th>Tanggal</th></tr></thead>
+        <tbody id="dataBody"></tbody>
+      </table>
+    </div>
+    <p class="hint">Di sistem sungguhan panel ini hanya bisa dibuka panitia yang login. Di demo, data tersimpan di browser Anda saja.</p>
+  </div>
+</div>
+<footer class="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div><h3>SMP Contoh Nusantara</h3><p>Jl. Contoh Raya No. 10, Tangerang Selatan (alamat fiktif).<br>Senin - Jumat, 07.00 - 15.00 WIB</p></div>
+      <div><h3>Tentang demo ini</h3><p>Contoh sistem PMB online buatan Rivenhold: halaman informasi, formulir dari HP, dan <a href="admin.html">panel admin panitia</a>. Semua nama dan data fiktif.</p></div>
+      <div><h3>Mau sistem seperti ini?</h3><p>Rivenhold membuat website dan sistem untuk sekolah. <a href="https://wa.me/6289678575754?text=Halo%20Rivenhold%2C%20saya%20lihat%20demo%20PMB%20online" target="_blank" rel="noopener">Konsultasi gratis lewat WhatsApp</a>.</p></div>
+    </div>
+    <div class="fine"><span>Demo oleh Rivenhold &middot; sekolah &amp; data fiktif</span><span>Foto ilustrasi: Unsplash</span></div>
+  </div>
+</footer>
+<a class="wa-float" href="https://wa.me/6289678575754?text=Halo%20Rivenhold%2C%20saya%20lihat%20demo%20PMB%20online" target="_blank" rel="noopener" aria-label="Tanya lewat WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg>
+</a>
+<script src="script.js"></script>
+<script>
+const STATUSES = ["Baru", "Diverifikasi", "Diterima", "Ditolak"];
+const GELOMBANGS = ["Gelombang 1", "Gelombang 2", "Gelombang 3"];
+
+function docLabel(d) {
+  const n = (d.kk ? 1 : 0) + (d.akte ? 1 : 0) + (d.rapor ? 1 : 0);
+  return n + "/3";
+}
+
+function renderStats(list) {
+  const grid = document.getElementById("statGrid");
+  const total = list.length;
+  const cards = [
+    ["Total Pendaftar", total],
+    ["Baru", list.filter((x) => x.status === "Baru").length],
+    ["Diverifikasi", list.filter((x) => x.status === "Diverifikasi").length],
+    ["Diterima", list.filter((x) => x.status === "Diterima").length],
+  ];
+  grid.innerHTML = cards.map(([lbl, num]) =>
+    '<div class="stat"><div class="n">' + num + '</div><div class="l">' + lbl + '</div></div>'
+  ).join("");
+}
+
+function renderRecap(list) {
+  const body = document.getElementById("recapBody");
+  body.innerHTML = GELOMBANGS.map((g) => {
+    const rows = list.filter((x) => x.gelombang === g);
+    const c = (s) => rows.filter((x) => x.status === s).length;
+    return "<tr><td>" + g + "</td><td>" + c("Baru") + "</td><td>" + c("Diverifikasi") + "</td><td>" + c("Diterima") + "</td><td>" + c("Ditolak") + "</td><td>" + rows.length + "</td></tr>";
+  }).join("");
+}
+
+function renderTable() {
+  const all = rhLoad();
+  const fStatus = document.getElementById("filterStatus").value;
+  const fGelombang = document.getElementById("filterGelombang").value;
+  let list = all.slice();
+  if (fStatus) list = list.filter((x) => x.status === fStatus);
+  if (fGelombang) list = list.filter((x) => x.gelombang === fGelombang);
+
+  renderStats(all);
+  renderRecap(all);
+
+  const body = document.getElementById("dataBody");
+  if (list.length === 0) {
+    body.innerHTML = '<tr class="empty-row"><td colspan="8">Tidak ada data untuk filter ini.</td></tr>';
+    return;
+  }
+  body.innerHTML = list.map((x) => {
+    const options = STATUSES.map((s) => '<option value="' + s + '"' + (s === x.status ? " selected" : "") + ">" + s + "</option>").join("");
+    return "<tr>" +
+      "<td><b>" + rhEsc(x.id) + "</b></td>" +
+      '<td class="stick">' + rhEsc(x.nama) + "</td>" +
+      '<td><select class="status-select ' + rhEsc(x.status) + '" aria-label="Ubah status ' + rhEsc(x.nama) + '" data-id="' + rhEsc(x.id) + '">' + options + "</select></td>" +
+      "<td>" + rhEsc(x.program) + "</td>" +
+      "<td>" + rhEsc(String(x.gelombang).replace("Gelombang ", "G")) + "</td>" +
+      "<td>" + rhEsc(x.noHp) + "</td>" +
+      "<td class=\"docs\">" + docLabel(x.dokumen) + "</td>" +
+      "<td>" + rhEsc(rhTanggal(x.tanggal)) + "</td>" +
+      "</tr>";
+  }).join("");
+
+  document.querySelectorAll(".status-select").forEach((sel) => {
+    sel.addEventListener("change", () => {
+      const id = sel.getAttribute("data-id");
+      const data = rhLoad();
+      const item = data.find((x) => x.id === id);
+      if (item) {
+        item.status = sel.value;
+        rhSave(data);
+        renderTable();
+      }
+    });
+  });
+}
+
+function toCsvValue(v) {
+  const s = String(v ?? "");
+  return '"' + s.replace(/"/g, '""') + '"';
+}
+
+document.getElementById("exportBtn").addEventListener("click", () => {
+  const list = rhLoad();
+  const header = ["No. Daftar", "Nama", "NISN", "Asal SD", "Program", "Gelombang", "No HP", "Email", "Alamat", "Dokumen Lengkap", "Tanggal", "Status"];
+  const rows = list.map((x) => [x.id, x.nama, x.nisn, x.asalSD, x.program, x.gelombang, x.noHp, x.email, x.alamat, docLabel(x.dokumen), x.tanggal, x.status]);
+  const csv = [header, ...rows].map((r) => r.map(toCsvValue).join(",")).join("\r\n");
+  const blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "rekap-pendaftar-pmb-demo.csv";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  localStorage.removeItem(RH_KEY);
+  rhLoad();
+  renderTable();
+});
+
+document.getElementById("filterStatus").addEventListener("change", renderTable);
+document.getElementById("filterGelombang").addEventListener("change", renderTable);
+
+renderTable();
+</script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEMO - Katalog Kandidat | PT Contoh Karya Mandiri</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo-strip">DEMO - contoh tampilan, data dan nama perusahaan fiktif, bukan perusahaan asli</div>
+<header class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <span class="crest">CK</span>
+      <span><b>Contoh Karya Mandiri</b><small>Penyalur Tenaga Kerja (DEMO)</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="index.html#tentang">Tentang Kami</a>
+      <a href="index.html#layanan">Layanan</a>
+      <a href="katalog.html" class="active">Katalog Kandidat</a>
+      <a href="index.html#kontak">Kontak</a>
+      <a href="admin.html">Admin Demo</a>
+    </nav>
+    <a class="btn sm" href="https://wa.me/6289678575754?text=Halo%2C%20saya%20ingin%20tanya%20soal%20penyaluran%20tenaga%20kerja." target="_blank" rel="noopener">
+      <span class="long">Hubungi</span> WhatsApp
+    </a>
+  </div>
+</header>
+
+<header class="pagehead">
+  <div class="wrap">
+    <span class="eyebrow">Katalog kandidat (demo)</span>
+    <h1>Cari tenaga kerja sesuai kebutuhan Anda</h1>
+    <p>Semua data di bawah ini contoh/fiktif untuk keperluan demo. Gunakan pencarian dan filter untuk mencoba.</p>
+  </div>
+</header>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="filter-bar">
+      <div class="field">
+        <label for="cari">Cari nama atau kode</label>
+        <input type="search" id="cari" placeholder="mis. Siti, atau TK-0231">
+      </div>
+      <div class="field">
+        <label for="f-kategori">Kategori</label>
+        <select id="f-kategori"><option value="">Semua kategori</option></select>
+      </div>
+      <div class="field">
+        <label for="f-status">Status</label>
+        <select id="f-status"><option value="">Semua status</option></select>
+      </div>
+      <div class="field">
+        <label for="f-usia">Usia</label>
+        <select id="f-usia">
+          <option value="">Semua usia</option>
+          <option value="20-29">20 - 29 tahun</option>
+          <option value="30-39">30 - 39 tahun</option>
+          <option value="40-49">40 - 49 tahun</option>
+        </select>
+      </div>
+    </div>
+    <p class="hasil-info" id="hasil-info"></p>
+    <div class="cards" id="cards"></div>
+    <div class="kosong" id="kosong" style="display:none">Tidak ada kandidat yang cocok dengan pencarian/filter ini.</div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="fine">
+      <span>DEMO &middot; bukan perusahaan nyata</span>
+      <span class="website-oleh">Dibuat oleh Rivenhold</span>
+    </div>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+const semua = muatKandidat();
+const selKategori = document.getElementById("f-kategori");
+const selStatus = document.getElementById("f-status");
+KATEGORI.forEach(k => selKategori.insertAdjacentHTML("beforeend", `<option value="${esc(k)}">${esc(k)}</option>`));
+STATUS.forEach(s => selStatus.insertAdjacentHTML("beforeend", `<option value="${esc(s)}">${esc(s)}</option>`));
+
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function render() {
+  const q = document.getElementById("cari").value.trim().toLowerCase();
+  const kat = selKategori.value;
+  const sts = selStatus.value;
+  const usiaRange = document.getElementById("f-usia").value;
+  const hasil = semua.filter(k => {
+    if (kat && k.kategori !== kat) return false;
+    if (sts && k.status !== sts) return false;
+    if (usiaRange) {
+      const [lo, hi] = usiaRange.split("-").map(Number);
+      if (k.usia < lo || k.usia > hi) return false;
+    }
+    if (q && !(k.nama.toLowerCase().includes(q) || k.kode.toLowerCase().includes(q))) return false;
+    return true;
+  });
+  document.getElementById("hasil-info").textContent = `Menampilkan ${hasil.length} dari ${semua.length} kandidat.`;
+  const wrap = document.getElementById("cards");
+  wrap.innerHTML = hasil.map(k => `
+    <a class="card-kandidat" href="kandidat.html?id=${k.id}">
+      <div class="top">
+        <span class="avatar" style="background:${warnaUntuk(k.id)}">${inisial(k.nama)}</span>
+        <div><h3>${esc(k.nama)}</h3><div class="kat">${esc(k.kategori)} &middot; ${esc(k.kode)}</div></div>
+      </div>
+      <div class="meta"><span>${k.usia} tahun</span><span>${k.pengalaman} th pengalaman</span><span>${esc(k.domisili)}</span></div>
+      <span class="status-chip ${k.status.replace(/ /g,'.')}" data-s="${esc(k.status)}">${esc(k.status)}</span>
+    </a>`).join("");
+  document.getElementById("kosong").style.display = hasil.length ? "none" : "block";
+}
+["cari", "f-kategori", "f-status", "f-usia"].forEach(id => document.getElementById(id).addEventListener("input", render));
+render();
+</script>
+</body>
+</html>

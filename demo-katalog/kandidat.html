@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEMO - Profil Kandidat | PT Contoh Karya Mandiri</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo-strip">DEMO - contoh tampilan, data dan nama perusahaan fiktif, bukan perusahaan asli</div>
+<header class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <span class="crest">CK</span>
+      <span><b>Contoh Karya Mandiri</b><small>Penyalur Tenaga Kerja (DEMO)</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="index.html#tentang">Tentang Kami</a>
+      <a href="index.html#layanan">Layanan</a>
+      <a href="katalog.html" class="active">Katalog Kandidat</a>
+      <a href="index.html#kontak">Kontak</a>
+      <a href="admin.html">Admin Demo</a>
+    </nav>
+    <a class="btn sm" href="https://wa.me/6289678575754" target="_blank" rel="noopener">
+      <span class="long">Hubungi</span> WhatsApp
+    </a>
+  </div>
+</header>
+
+<header class="pagehead">
+  <div class="wrap" id="tidak-ketemu" style="display:none">
+    <h1>Kandidat tidak ditemukan</h1>
+    <p>Kode kandidat tidak ada di data demo. <a class="text-link" href="katalog.html">Kembali ke katalog</a>.</p>
+  </div>
+  <div class="wrap profil-head" id="profil-head" style="display:none"></div>
+</header>
+
+<section class="section tight" id="profil-isi" style="display:none">
+  <div class="wrap profil-grid">
+    <div>
+      <h2>Tentang kandidat</h2>
+      <p class="lead" id="deskripsi"></p>
+      <h3 style="margin-top:32px">Keahlian</h3>
+      <div class="tags" id="tags"></div>
+      <dl class="info" style="margin-top:32px">
+        <dt>Domisili</dt><dd id="domisili"></dd>
+        <dt>Usia</dt><dd id="usia"></dd>
+        <dt>Pengalaman kerja</dt><dd id="pengalaman"></dd>
+        <dt>Kode kandidat</dt><dd id="kode"></dd>
+      </dl>
+    </div>
+    <aside class="panel">
+      <h3>Tertarik dengan kandidat ini?</h3>
+      <p class="note">Tombol di bawah membuka WhatsApp dengan pesan yang sudah terisi nama dan kode kandidat.</p>
+      <div class="submit"><a class="btn" id="btn-rekrut" target="_blank" rel="noopener">Rekrut via WhatsApp</a></div>
+      <p class="hint">Demo: tombol ke WhatsApp Rivenhold, bukan nomor perusahaan tenaga kerja asli.</p>
+    </aside>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="fine">
+      <span>DEMO &middot; bukan perusahaan nyata</span>
+      <span class="website-oleh">Dibuat oleh Rivenhold</span>
+    </div>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+const id = Number(new URLSearchParams(location.search).get("id"));
+const k = muatKandidat().find(x => x.id === id);
+if (!k) {
+  document.getElementById("tidak-ketemu").style.display = "block";
+} else {
+  document.title = `DEMO - ${k.nama} | PT Contoh Karya Mandiri`;
+  document.getElementById("profil-head").style.display = "flex";
+  document.getElementById("profil-head").innerHTML = `
+    <span class="avatar lg" style="background:${warnaUntuk(k.id)}">${inisial(k.nama)}</span>
+    <div class="profil-info">
+      <h1>${esc(k.nama)}</h1>
+      <div class="kat">${esc(k.kategori)} &middot; ${esc(k.kode)}</div>
+      <span class="status-chip" data-s="${esc(k.status)}" style="margin-top:14px">${esc(k.status)}</span>
+    </div>`;
+  document.getElementById("profil-isi").style.display = "block";
+  document.getElementById("deskripsi").textContent = k.deskripsi;
+  document.getElementById("tags").innerHTML = k.keahlian.map(t => `<span class="tag">${esc(t)}</span>`).join("");
+  document.getElementById("domisili").textContent = k.domisili;
+  document.getElementById("usia").textContent = k.usia + " tahun";
+  document.getElementById("pengalaman").textContent = k.pengalaman + " tahun";
+  document.getElementById("kode").textContent = k.kode;
+  const pesan = `Halo, saya tertarik merekrut kandidat ${k.nama} (kode ${k.kode}) dari katalog demo PT Contoh Karya Mandiri.`;
+  document.getElementById("btn-rekrut").href = waLink(WA_RIVENHOLD, pesan);
+}
+</script>
+</body>
+</html>

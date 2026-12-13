@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akademi Contoh - Platform Kelas Online</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo-label">Demo, data contoh</div>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">Akademi Contoh<small>Platform kelas online</small></a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Beranda</a>
+      <a href="admin.html">Admin</a>
+    </div>
+    <a href="kelas.html?id=desain-grafis" class="btn">Masuk</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Belajar skill baru, kapan saja, dari mana saja.</h1>
+    <p>Akademi Contoh menyediakan kelas video dan materi bacaan untuk mengembangkan keterampilan kerja, lengkap dengan kuis dan sertifikat kelulusan.</p>
+    <a href="kelas.html?id=desain-grafis" class="btn">Masuk ke Kelas</a>
+  </div>
+</header>
+
+<main class="section wrap">
+  <h2>Katalog Kelas</h2>
+  <div class="grid" id="katalog"></div>
+</main>
+
+<footer>Akademi Contoh &middot; Demo platform LMS oleh Rivenhold &middot; Data contoh, bukan data asli</footer>
+
+<script src="data.js"></script>
+<script>
+  const el = document.getElementById("katalog");
+  el.innerHTML = KELAS.map(k => `
+    <a class="card" href="kelas.html?id=${k.id}">
+      <img src="${k.img}" alt="${k.judul}" loading="lazy">
+      <div class="body">
+        <h3>${k.judul}</h3>
+        <p class="meta"><span>${k.jumlahMateri} materi</span><span>${k.durasi}</span></p>
+        <span class="btn secondary">Lihat Kelas</span>
+      </div>
+    </a>
+  `).join("");
+</script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Teman Jalan Contoh</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="navbar">
+  <a href="index.html" class="brand">Teman Jalan Contoh</a>
+  <span style="font-size:12px;color:#9a8a7d">Admin</span>
+</div>
+
+<div class="section">
+  <div class="stat-row" id="statRow"></div>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="booking">Pemesanan</div>
+    <div class="tab" data-tab="pelanggan">Database Pelanggan</div>
+    <div class="tab" data-tab="testimoni">Testimoni</div>
+  </div>
+
+  <div id="tabBooking">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Nama</th><th>Layanan</th><th>Tanggal</th><th>Tujuan</th><th>Status</th></tr></thead>
+        <tbody id="bookingBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="tabPelanggan" style="display:none">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Nama</th><th>No. WA</th><th>Jumlah Order</th><th>Layanan Terakhir</th></tr></thead>
+        <tbody id="pelangganBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="tabTestimoni" style="display:none">
+    <button class="btn small" id="btnTambahTesti" style="margin-bottom:12px">+ Tambah Testimoni</button>
+    <div id="testiAdminList"></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <h3>Tambah Testimoni</h3>
+    <label>Nama Pelanggan</label>
+    <input type="text" id="mTNama">
+    <label>Layanan</label>
+    <select id="mTLayanan"></select>
+    <label>Testimoni</label>
+    <textarea id="mTTeks"></textarea>
+    <div style="display:flex;gap:8px;margin-top:16px">
+      <button class="btn small outline" id="btnBatal" style="flex:1">Batal</button>
+      <button class="btn small" id="btnSimpanTesti" style="flex:1">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<div class="label-draft">Draf, data contoh</div>
+
+<script src="data.js"></script>
+<script>
+  function renderStat() {
+    const bookings = getBookings();
+    const baru = bookings.filter(b => b.status === "Baru").length;
+    const customers = getCustomers();
+    document.getElementById("statRow").innerHTML = `
+      <div class="stat"><div class="n">${bookings.length}</div><div class="l">Total Pemesanan</div></div>
+      <div class="stat"><div class="n">${baru}</div><div class="l">Pesanan Baru</div></div>
+      <div class="stat"><div class="n">${customers.length}</div><div class="l">Pelanggan Terdaftar</div></div>
+      <div class="stat"><div class="n">${getTestimoni().length}</div><div class="l">Testimoni</div></div>
+    `;
+  }
+
+  function renderBookings() {
+    const bookings = getBookings().slice().sort((a, b) => b.tanggal.localeCompare(a.tanggal));
+    const body = document.getElementById("bookingBody");
+    body.innerHTML = "";
+    bookings.forEach(b => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${b.nama}</td>
+        <td>${layananNama(b.layanan)}</td>
+        <td>${b.tanggal}</td>
+        <td>${b.kota}</td>
+        <td>
+          <select class="status-select" data-id="${b.id}">
+            <option ${b.status === "Baru" ? "selected" : ""}>Baru</option>
+            <option ${b.status === "Dikonfirmasi" ? "selected" : ""}>Dikonfirmasi</option>
+            <option ${b.status === "Selesai" ? "selected" : ""}>Selesai</option>
+          </select>
+        </td>`;
+      body.appendChild(tr);
+    });
+    body.querySelectorAll("select.status-select").forEach(sel => {
+      sel.addEventListener("change", () => {
+        const list = getBookings();
+        const b = list.find(x => x.id === Number(sel.dataset.id));
+        if (b) { b.status = sel.value; saveBookings(list); }
+        renderStat();
+      });
+    });
+  }
+
+  function renderPelanggan() {
+    const body = document.getElementById("pelangganBody");
+    body.innerHTML = "";
+    getCustomers().forEach(c => {
+      body.innerHTML += `<tr><td>${c.nama}</td><td>${c.wa}</td><td>${c.jumlahOrder}</td><td>${c.layananTerakhir}</td></tr>`;
+    });
+  }
+
+  function renderTestimoni() {
+    const list = document.getElementById("testiAdminList");
+    list.innerHTML = "";
+    getTestimoni().forEach(t => {
+      list.innerHTML += `<div class="testi"><div class="stars">★★★★★</div><p class="quote">"${t.teks}"</p><div class="who">${t.nama} &middot; ${layananNama(t.layanan)}</div></div>`;
+    });
+  }
+
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+      ["booking", "pelanggan", "testimoni"].forEach(name => {
+        document.getElementById("tab" + name.charAt(0).toUpperCase() + name.slice(1)).style.display =
+          name === tab.dataset.tab ? "block" : "none";
+      });
+    });
+  });
+
+  const modalBg = document.getElementById("modalBg");
+  const mTLayanan = document.getElementById("mTLayanan");
+  LAYANAN.forEach(l => mTLayanan.innerHTML += `<option value="${l.id}">${l.nama}</option>`);
+
+  document.getElementById("btnTambahTesti").addEventListener("click", () => modalBg.classList.add("show"));
+  document.getElementById("btnBatal").addEventListener("click", () => modalBg.classList.remove("show"));
+  document.getElementById("btnSimpanTesti").addEventListener("click", () => {
+    const nama = document.getElementById("mTNama").value.trim();
+    const teks = document.getElementById("mTTeks").value.trim();
+    if (!nama || !teks) return;
+    const list = getTestimoni();
+    list.push({ nama, layanan: mTLayanan.value, teks });
+    saveTestimoni(list);
+    document.getElementById("mTNama").value = "";
+    document.getElementById("mTTeks").value = "";
+    modalBg.classList.remove("show");
+    renderTestimoni();
+    renderStat();
+  });
+
+  renderStat();
+  renderBookings();
+  renderPelanggan();
+  renderTestimoni();
+</script>
+</body>
+</html>

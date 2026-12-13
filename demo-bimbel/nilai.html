@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nilai - Bimbel Contoh Cerdas (Demo Rivenhold)</title>
+<meta name="description" content="Demo nilai tes per materi dan rata-rata per siswa, oleh Rivenhold.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#F4B400"/><text x="15" y="20" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#2E1A47" text-anchor="middle">BC</text></svg>
+      <span><b>Bimbel Contoh Cerdas</b><small>Panel Admin</small></span>
+    </div>
+    <nav>
+      <a href="index.html"><span class="ic">&#9635;</span> Dashboard</a>
+      <a href="siswa.html"><span class="ic">&#128100;</span> Siswa</a>
+      <a href="jadwal.html"><span class="ic">&#128197;</span> Jadwal</a>
+      <a href="absensi.html"><span class="ic">&#9989;</span> Absensi</a>
+      <a href="spp.html"><span class="ic">&#128176;</span> SPP</a>
+      <a href="nilai.html" class="active"><span class="ic">&#128202;</span> Nilai</a>
+    </nav>
+  </aside>
+  <main class="main">
+    <div class="pagehead">
+      <h1>Nilai</h1>
+      <p>Nilai tes per materi dan rata-rata tiap siswa.</p>
+    </div>
+
+    <div class="panel">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nama</th><th>Kelas</th></tr></thead>
+          <tbody id="tbodyNilai"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="demo-badge">Demo, data contoh</div>
+<script src="data.js"></script>
+<script>
+document.querySelector("thead tr").innerHTML = `<th>Nama</th><th>Kelas</th>${BC_MATERI.map((m) => `<th>${m}</th>`).join("")}<th>Rata-rata</th>`;
+
+const siswa = bcLoad("siswa", BC_SEED_SISWA);
+const nilaiAll = bcLoad("nilai", bcSeedNilai());
+
+document.getElementById("tbodyNilai").innerHTML = siswa.map((s) => {
+  const nilaiSiswa = nilaiAll.filter((n) => n.siswaId === s.id);
+  const cols = BC_MATERI.map((m) => {
+    const n = nilaiSiswa.find((x) => x.materi === m);
+    return `<td>${n ? n.nilai : "-"}</td>`;
+  }).join("");
+  const rata = nilaiSiswa.length ? Math.round(nilaiSiswa.reduce((a, b) => a + b.nilai, 0) / nilaiSiswa.length) : null;
+  return `<tr><td>${bcEsc(s.nama)}</td><td>${bcEsc(bcClass(s.kelasId).nama)}</td>${cols}<td class="avg-pill">${rata === null ? "-" : rata}</td></tr>`;
+}).join("");
+</script>
+</body>
+</html>

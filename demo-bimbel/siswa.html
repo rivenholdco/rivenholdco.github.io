@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siswa - Bimbel Contoh Cerdas (Demo Rivenhold)</title>
+<meta name="description" content="Demo daftar siswa bimbel dengan level CEFR, kelas, tentor dan status SPP, oleh Rivenhold.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#F4B400"/><text x="15" y="20" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#2E1A47" text-anchor="middle">BC</text></svg>
+      <span><b>Bimbel Contoh Cerdas</b><small>Panel Admin</small></span>
+    </div>
+    <nav>
+      <a href="index.html"><span class="ic">&#9635;</span> Dashboard</a>
+      <a href="siswa.html" class="active"><span class="ic">&#128100;</span> Siswa</a>
+      <a href="jadwal.html"><span class="ic">&#128197;</span> Jadwal</a>
+      <a href="absensi.html"><span class="ic">&#9989;</span> Absensi</a>
+      <a href="spp.html"><span class="ic">&#128176;</span> SPP</a>
+      <a href="nilai.html"><span class="ic">&#128202;</span> Nilai</a>
+    </nav>
+  </aside>
+  <main class="main">
+    <div class="pagehead">
+      <h1>Siswa</h1>
+      <p>Daftar siswa, level CEFR, kelas, tentor dan status SPP bulan ini.</p>
+    </div>
+
+    <div class="panel">
+      <h2>Tambah siswa</h2>
+      <form id="formTambah" style="display:grid;grid-template-columns:2fr 1fr 2fr 1fr;gap:12px;align-items:end">
+        <div class="field" style="margin-bottom:0"><label for="inNama">Nama siswa</label><input type="text" id="inNama" required></div>
+        <div class="field" style="margin-bottom:0"><label for="inLevel">Level</label><select id="inLevel"></select></div>
+        <div class="field" style="margin-bottom:0"><label for="inKelas">Kelas</label><select id="inKelas"></select></div>
+        <button class="btn yellow" type="submit">Tambah</button>
+      </form>
+    </div>
+
+    <div class="panel">
+      <div class="toolbar">
+        <label for="filterLevel" style="margin:0">Filter level</label>
+        <select id="filterLevel"><option value="">Semua level</option></select>
+        <span id="jumlahSiswa" style="color:var(--muted);font-size:14px;margin-left:auto"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nama</th><th>Level</th><th>Kelas</th><th>Tentor</th><th>SPP bulan ini</th></tr></thead>
+          <tbody id="tbodySiswa"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="demo-badge">Demo, data contoh</div>
+<script src="data.js"></script>
+<script>
+const levelSel = document.getElementById("inLevel");
+const levelFilterSel = document.getElementById("filterLevel");
+BC_LEVELS.forEach((l) => {
+  levelSel.insertAdjacentHTML("beforeend", `<option value="${l}">${l}</option>`);
+  levelFilterSel.insertAdjacentHTML("beforeend", `<option value="${l}">${l}</option>`);
+});
+const kelasSel = document.getElementById("inKelas");
+BC_CLASSES.forEach((k) => kelasSel.insertAdjacentHTML("beforeend", `<option value="${k.id}">${bcEsc(k.nama)} (${k.level})</option>`));
+
+const bulanIni = bcCurrentMonth();
+
+function render() {
+  const siswa = bcLoad("siswa", BC_SEED_SISWA);
+  const spp = bcLoad("spp", bcSeedSpp());
+  const lvl = levelFilterSel.value;
+  const filtered = lvl ? siswa.filter((s) => s.level === lvl) : siswa;
+  document.getElementById("jumlahSiswa").textContent = filtered.length + " siswa";
+  document.getElementById("tbodySiswa").innerHTML = filtered.length ? filtered.map((s) => {
+    const k = bcClass(s.kelasId);
+    const tagihan = spp.find((t) => t.siswaId === s.id && t.bulan === bulanIni);
+    const lunas = tagihan ? tagihan.lunas : false;
+    return `<tr><td>${bcEsc(s.nama)}</td><td>${s.level}</td><td>${bcEsc(k.nama)}</td><td>${bcEsc(bcTentor(k.tentorId).nama)}</td>
+      <td><span class="badge ${lunas ? "Lunas" : "Belum"}">${lunas ? "Lunas" : "Belum lunas"}</span></td></tr>`;
+  }).join("") : `<tr><td colspan="5" style="color:var(--muted)">Tidak ada siswa untuk filter ini.</td></tr>`;
+}
+
+levelFilterSel.addEventListener("change", render);
+
+document.getElementById("formTambah").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const nama = document.getElementById("inNama").value.trim();
+  if (!nama) return;
+  const siswa = bcLoad("siswa", BC_SEED_SISWA);
+  const id = "s" + (Date.now());
+  siswa.push({ id, nama, level: levelSel.value, kelasId: kelasSel.value });
+  bcSave("siswa", siswa);
+  const spp = bcLoad("spp", bcSeedSpp());
+  spp.push({ id: id + "-" + bulanIni, siswaId: id, bulan: bulanIni, nominal: 450000, lunas: false });
+  bcSave("spp", spp);
+  document.getElementById("inNama").value = "";
+  render();
+});
+
+render();
+</script>
+</body>
+</html>

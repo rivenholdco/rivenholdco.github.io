@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Absensi - Bimbel Contoh Cerdas (Demo Rivenhold)</title>
+<meta name="description" content="Demo input absensi per kelas dan tanggal, dengan rekap persen kehadiran per siswa, oleh Rivenhold.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#F4B400"/><text x="15" y="20" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#2E1A47" text-anchor="middle">BC</text></svg>
+      <span><b>Bimbel Contoh Cerdas</b><small>Panel Admin</small></span>
+    </div>
+    <nav>
+      <a href="index.html"><span class="ic">&#9635;</span> Dashboard</a>
+      <a href="siswa.html"><span class="ic">&#128100;</span> Siswa</a>
+      <a href="jadwal.html"><span class="ic">&#128197;</span> Jadwal</a>
+      <a href="absensi.html" class="active"><span class="ic">&#9989;</span> Absensi</a>
+      <a href="spp.html"><span class="ic">&#128176;</span> SPP</a>
+      <a href="nilai.html"><span class="ic">&#128202;</span> Nilai</a>
+    </nav>
+  </aside>
+  <main class="main">
+    <div class="pagehead">
+      <h1>Absensi</h1>
+      <p>Pilih kelas dan tanggal, centang kehadiran tiap siswa.</p>
+    </div>
+
+    <div class="panel">
+      <div class="toolbar">
+        <div class="field" style="margin-bottom:0"><label for="selKelas">Kelas</label><select id="selKelas"></select></div>
+        <div class="field" style="margin-bottom:0"><label for="selTanggal">Tanggal</label><input type="date" id="selTanggal"></div>
+        <button class="btn yellow" id="btnSimpan" style="margin-left:auto">Simpan absensi</button>
+      </div>
+      <ul class="attend-list" id="attendList"></ul>
+    </div>
+
+    <div class="panel">
+      <h2>Rekap persen kehadiran per siswa</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nama</th><th>Kelas</th><th>Pertemuan tercatat</th><th>% kehadiran</th></tr></thead>
+          <tbody id="tbodyRekap"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="demo-badge">Demo, data contoh</div>
+<script src="data.js"></script>
+<script>
+const selKelas = document.getElementById("selKelas");
+BC_CLASSES.forEach((k) => selKelas.insertAdjacentHTML("beforeend", `<option value="${k.id}">${bcEsc(k.nama)} (${k.level})</option>`));
+document.getElementById("selTanggal").value = bcDateIso(new Date());
+
+function siswaKelas() { return bcLoad("siswa", BC_SEED_SISWA).filter((s) => s.kelasId === selKelas.value); }
+
+function renderAttendList() {
+  const absensi = bcLoad("absensi", bcSeedAbsensi());
+  const tgl = document.getElementById("selTanggal").value;
+  const list = siswaKelas();
+  document.getElementById("attendList").innerHTML = list.length ? list.map((s) => {
+    const existing = absensi.find((a) => a.kelasId === selKelas.value && a.tanggal === tgl && a.siswaId === s.id);
+    const status = existing ? existing.status : "Hadir";
+    return `<li>
+      <span>${bcEsc(s.nama)}</span>
+      <span class="radios">
+        ${["Hadir", "Izin", "Alpa"].map((st) => `<label class="pick-${st}"><input type="radio" name="st-${s.id}" value="${st}" ${status === st ? "checked" : ""}> ${st}</label>`).join("")}
+      </span>
+    </li>`;
+  }).join("") : `<li style="color:var(--muted)">Tidak ada siswa di kelas ini.</li>`;
+}
+
+function renderRekap() {
+  const absensi = bcLoad("absensi", bcSeedAbsensi());
+  const siswa = bcLoad("siswa", BC_SEED_SISWA);
+  document.getElementById("tbodyRekap").innerHTML = siswa.map((s) => {
+    const list = absensi.filter((a) => a.siswaId === s.id);
+    const pct = bcKehadiranPersen(s.id, absensi);
+    return `<tr><td>${bcEsc(s.nama)}</td><td>${bcEsc(bcClass(s.kelasId).nama)}</td><td>${list.length}</td>
+      <td>${pct === null ? "Belum ada data" : pct + "%"}</td></tr>`;
+  }).join("");
+}
+
+selKelas.addEventListener("change", renderAttendList);
+document.getElementById("selTanggal").addEventListener("change", renderAttendList);
+
+document.getElementById("btnSimpan").addEventListener("click", () => {
+  const absensi = bcLoad("absensi", bcSeedAbsensi());
+  const tgl = document.getElementById("selTanggal").value;
+  const list = siswaKelas();
+  list.forEach((s) => {
+    const checked = document.querySelector(`input[name="st-${s.id}"]:checked`);
+    const status = checked ? checked.value : "Hadir";
+    const idx = absensi.findIndex((a) => a.kelasId === selKelas.value && a.tanggal === tgl && a.siswaId === s.id);
+    if (idx >= 0) absensi[idx].status = status;
+    else absensi.push({ kelasId: selKelas.value, tanggal: tgl, siswaId: s.id, status });
+  });
+  bcSave("absensi", absensi);
+  renderRekap();
+  alert("Absensi tersimpan.");
+});
+
+renderAttendList();
+renderRekap();
+</script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+:root {
+  --green: #2e7d32;
+  --green-dark: #1b5e20;
+  --green-light: #e8f5e9;
+  --orange: #f57c00;
+  --orange-dark: #d35400;
+  --ink: #23312a;
+  --muted: #5c6b63;
+  --bg: #fbfdf9;
+  --white: #ffffff;
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+h1, h2, h3 { margin: 0 0 12px; line-height: 1.25; }
+p { margin: 0 0 12px; color: var(--muted); }
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 24px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+.btn-primary { background: var(--orange); color: #fff; }
+.btn-primary:hover { background: var(--orange-dark); }
+.btn-full { width: 100%; text-align: center; }
+.btn-wa { background: #25D366; color: #fff; margin-top: 8px; }
+
+.draf-label {
+  position: fixed;
+  left: 10px;
+  bottom: 10px;
+  background: rgba(0,0,0,0.65);
+  color: #fff;
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  z-index: 999;
+  letter-spacing: .3px;
+}
+
+.site-header {
+  background: var(--white);
+  border-bottom: 1px solid #e3ebe3;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.nav-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+}
+.logo { font-weight: 700; font-size: 18px; color: var(--green-dark); }
+.logo span { color: var(--orange); }
+.nav-links { display: none; gap: 20px; }
+.nav-links a { color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 600; }
+@media (min-width: 720px) {
+  .nav-links { display: flex; }
+}
+
+.hero {
+  position: relative;
+  background: linear-gradient(160deg, var(--green-light) 0%, #fff 70%);
+  overflow: hidden;
+  padding: 56px 0 72px;
+}
+.hero-wrap { position: relative; z-index: 2; max-width: 640px; }
+.hero h1 { font-size: 30px; color: var(--green-dark); }
+.hero p { font-size: 16px; }
+.hero-blob {
+  position: absolute;
+  right: -80px;
+  top: -60px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, var(--orange) 0%, transparent 70%);
+  opacity: .25;
+}
+
+section { padding: 48px 0; }
+.section-sub { max-width: 600px; }
+
+.kalkulator { background: var(--white); }
+.kalkulator-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  max-width: 520px;
+  margin-top: 20px;
+}
+@media (min-width: 600px) {
+  .kalkulator-form { grid-template-columns: 1fr 1fr; }
+  .kalkulator-form .btn-full { grid-column: 1 / -1; }
+}
+.form-row { display: flex; flex-direction: column; gap: 6px; }
+label { font-size: 13px; font-weight: 600; color: var(--green-dark); }
+input, select, textarea {
+  padding: 10px 12px;
+  border: 1px solid #cfe0cf;
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: inherit;
+  background: var(--bg);
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--green); }
+
+.hasil-box {
+  margin-top: 24px;
+  display: grid;
+  gap: 14px;
+  max-width: 520px;
+}
+@media (min-width: 600px) { .hasil-box { grid-template-columns: 1fr 1fr; } }
+.hasil-item {
+  background: var(--green-light);
+  border-radius: var(--radius);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.hasil-label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+.hasil-value { font-size: 26px; font-weight: 800; color: var(--green-dark); }
+.hasil-kategori { font-size: 13px; color: var(--orange-dark); font-weight: 700; }
+
+.disclaimer { font-size: 12px; color: var(--muted); margin-top: 14px; }
+
+.piringku { background: var(--green-light); }
+.piringku-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  align-items: center;
+}
+@media (min-width: 720px) {
+  .piringku-wrap { flex-direction: row; justify-content: space-between; }
+  .piringku-text { flex: 1; }
+}
+.piringku-legend { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-direction: column; gap: 8px; font-weight: 600; }
+.dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+.dot-sayur { background: var(--green); }
+.dot-pokok { background: #f4b400; }
+.dot-lauk { background: var(--orange-dark); }
+
+.piring-ilustrasi { flex-shrink: 0; }
+.piring {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--green) 0deg 180deg,
+    #f4b400 180deg 270deg,
+    var(--orange-dark) 270deg 360deg
+  );
+  border: 10px solid #fff;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+.artikel-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-top: 20px;
+}
+@media (min-width: 640px) { .artikel-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 980px) { .artikel-grid { grid-template-columns: 1fr 1fr 1fr; } }
+.artikel-card {
+  background: var(--white);
+  border: 1px solid #e3ebe3;
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.artikel-icon { font-size: 28px; margin-bottom: 8px; }
+.artikel-card h3 { font-size: 16px; color: var(--green-dark); }
+.artikel-card p { font-size: 14px; margin-bottom: 0; }
+
+.ahli { background: var(--white); }
+.ahli-wrap { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+.ahli-avatar {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: var(--green-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  flex-shrink: 0;
+}
+.ahli-info { flex: 1; min-width: 220px; }
+.ahli-nama { font-weight: 700; color: var(--orange-dark); }
+
+.konsultasi { background: var(--green-dark); color: #fff; }
+.konsultasi h2, .konsultasi p { color: #fff; }
+.konsultasi-wrap {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+@media (min-width: 760px) { .konsultasi-wrap { grid-template-columns: 1fr 1fr; align-items: center; } }
+.konsultasi-form {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.konsultasi-form label { color: var(--green-dark); }
+
+.site-footer {
+  background: var(--ink);
+  color: #cfe0cf;
+  padding: 28px 0;
+}
+.site-footer .disclaimer { color: #aebcb3; }
+.copyright { font-size: 12px; margin: 0; color: #8fa397; }

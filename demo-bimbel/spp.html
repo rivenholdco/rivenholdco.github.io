@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPP - Bimbel Contoh Cerdas (Demo Rivenhold)</title>
+<meta name="description" content="Demo tagihan SPP per bulan, tandai lunas dan kirim pengingat WhatsApp, oleh Rivenhold.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#F4B400"/><text x="15" y="20" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#2E1A47" text-anchor="middle">BC</text></svg>
+      <span><b>Bimbel Contoh Cerdas</b><small>Panel Admin</small></span>
+    </div>
+    <nav>
+      <a href="index.html"><span class="ic">&#9635;</span> Dashboard</a>
+      <a href="siswa.html"><span class="ic">&#128100;</span> Siswa</a>
+      <a href="jadwal.html"><span class="ic">&#128197;</span> Jadwal</a>
+      <a href="absensi.html"><span class="ic">&#9989;</span> Absensi</a>
+      <a href="spp.html" class="active"><span class="ic">&#128176;</span> SPP</a>
+      <a href="nilai.html"><span class="ic">&#128202;</span> Nilai</a>
+    </nav>
+  </aside>
+  <main class="main">
+    <div class="pagehead">
+      <h1>SPP</h1>
+      <p>Tagihan per bulan, tandai lunas, atau kirim pengingat lewat WhatsApp.</p>
+    </div>
+
+    <div class="panel">
+      <div class="toolbar">
+        <div class="field" style="margin-bottom:0"><label for="selBulan">Bulan</label><select id="selBulan"></select></div>
+        <span id="jumlahBelum" style="color:var(--muted);font-size:14px;margin-left:auto"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nama</th><th>Kelas</th><th>Nominal</th><th>Status</th><th>Aksi</th></tr></thead>
+          <tbody id="tbodySpp"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="demo-badge">Demo, data contoh</div>
+<script src="data.js"></script>
+<script>
+const bulanIni = bcCurrentMonth();
+const bulanLalu = bcPrevMonth(bulanIni);
+const selBulan = document.getElementById("selBulan");
+[bulanIni, bulanLalu].forEach((b) => selBulan.insertAdjacentHTML("beforeend", `<option value="${b}">${bcMonthLabel(b)}</option>`));
+
+function formatRupiah(n) { return "Rp" + n.toLocaleString("id-ID"); }
+
+function render() {
+  const siswa = bcLoad("siswa", BC_SEED_SISWA);
+  const spp = bcLoad("spp", bcSeedSpp());
+  const bulan = selBulan.value;
+  const list = spp.filter((t) => t.bulan === bulan);
+  document.getElementById("jumlahBelum").textContent = list.filter((t) => !t.lunas).length + " dari " + list.length + " belum lunas";
+  document.getElementById("tbodySpp").innerHTML = list.map((t) => {
+    const s = siswa.find((x) => x.id === t.siswaId) || { nama: "-", kelasId: "" };
+    const pesan = encodeURIComponent(`Halo ${s.nama}, ini pengingat SPP bimbel bulan ${bcMonthLabel(bulan)} sebesar ${formatRupiah(t.nominal)}. Mohon segera diselesaikan, terima kasih.`);
+    return `<tr>
+      <td>${bcEsc(s.nama)}</td><td>${bcEsc(bcClass(s.kelasId).nama)}</td><td>${formatRupiah(t.nominal)}</td>
+      <td><span class="badge ${t.lunas ? "Lunas" : "Belum"}">${t.lunas ? "Lunas" : "Belum lunas"}</span></td>
+      <td style="display:flex;gap:8px">
+        <button class="btn sm ghost" data-id="${t.id}" data-act="lunas">${t.lunas ? "Batalkan" : "Tandai lunas"}</button>
+        ${t.lunas ? "" : `<a class="btn sm yellow" href="https://wa.me/6281234567890?text=${pesan}" target="_blank" rel="noopener">Kirim pengingat WA</a>`}
+      </td>
+    </tr>`;
+  }).join("");
+
+  document.querySelectorAll('[data-act="lunas"]').forEach((btn) => btn.addEventListener("click", () => {
+    const all = bcLoad("spp", bcSeedSpp());
+    const item = all.find((t) => t.id === btn.dataset.id);
+    if (item) { item.lunas = !item.lunas; bcSave("spp", all); render(); }
+  }));
+}
+
+selBulan.addEventListener("change", render);
+render();
+</script>
+</body>
+</html>

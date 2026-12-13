@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detail Unit - Contoh Auto (Demo)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-strip">Demo, data contoh &middot; Dibuat oleh Rivenhold</div>
+  <nav class="nav">
+    <div class="wrap">
+      <a class="brand" href="index.html">Contoh Auto <span class="dot">.</span></a>
+      <div class="nav-links">
+        <a href="index.html" class="cat">Katalog</a>
+        <a href="admin.html">Admin</a>
+      </div>
+    </div>
+  </nav>
+
+  <a class="back-link" href="index.html">&larr; Kembali ke katalog</a>
+
+  <div id="content" class="detail-wrap"></div>
+
+  <footer class="footer">Contoh Auto &middot; Demo katalog mobil bekas oleh Rivenhold &middot; Data dan foto hanya contoh</footer>
+
+<script src="data.js"></script>
+<script>
+const id = new URLSearchParams(location.search).get("id");
+const units = loadUnits();
+const u = units.find(x => x.id === id);
+const content = document.getElementById("content");
+
+if (!u) {
+  content.innerHTML = '<p class="empty">Unit tidak ditemukan. <a href="index.html">Kembali ke katalog</a></p>';
+} else {
+  document.title = `${u.merek} ${u.model} - Contoh Auto (Demo)`;
+  content.innerHTML = `
+    <div class="gallery">
+      <img class="main" id="main-img" src="${u.foto[0]}" alt="${u.merek} ${u.model}">
+      <div class="thumbs">
+        ${u.foto.map((f, i) => `<img src="${f}" class="${i === 0 ? 'active' : ''}" onclick="showPhoto(${i}, this)">`).join("")}
+      </div>
+    </div>
+    <div class="detail-info">
+      <span class="tag">${u.merek}</span>
+      <h1>${u.model} ${u.tahun}</h1>
+      <div class="harga">${fmtRupiah(u.harga)}</div>
+      <div class="spec-grid">
+        <div><small>Tahun</small><b>${u.tahun}</b></div>
+        <div><small>Kilometer</small><b>${fmtKm(u.km)}</b></div>
+        <div><small>Transmisi</small><b>${u.transmisi}</b></div>
+        <div><small>Merek</small><b>${u.merek}</b></div>
+      </div>
+      <p class="desc">${u.deskripsi || ""}</p>
+      <a class="cta-wa" href="${waLink(u)}" target="_blank" rel="noopener">Tanya via WhatsApp</a>
+    </div>
+  `;
+}
+
+function showPhoto(i, el) {
+  document.getElementById("main-img").src = u.foto[i];
+  document.querySelectorAll(".thumbs img").forEach(t => t.classList.remove("active"));
+  el.classList.add("active");
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pesan - Teman Jalan Contoh</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="navbar">
+  <a href="index.html" class="brand">Teman Jalan Contoh</a>
+  <a href="admin.html" class="btn small outline">Admin</a>
+</div>
+
+<div class="section">
+  <h2 class="serif">Form Pemesanan</h2>
+  <div class="form-wrap">
+    <form id="formPesan">
+      <label>Layanan</label>
+      <select id="layanan" required></select>
+
+      <label>Tanggal</label>
+      <input type="date" id="tanggal" required>
+
+      <label>Kota / Negara Tujuan</label>
+      <input type="text" id="kota" placeholder="Contoh: Bangkok, Thailand" required>
+
+      <label>Jumlah Orang</label>
+      <input type="number" id="jumlahOrang" min="1" value="1" required>
+
+      <label>Catatan Tambahan</label>
+      <textarea id="catatan" placeholder="Ceritakan kebutuhanmu, misal ada preferensi khusus"></textarea>
+
+      <label>Nama</label>
+      <input type="text" id="nama" required>
+
+      <label>No. WhatsApp</label>
+      <input type="tel" id="wa" placeholder="08xxxxxxxxxx" required>
+      <p class="helper">Dipakai untuk konfirmasi dan riwayat pemesanan kamu.</p>
+
+      <div style="margin-top:20px;display:flex;gap:10px">
+        <button type="submit" class="btn" style="flex:1">Lihat Ringkasan</button>
+      </div>
+    </form>
+
+    <div class="summary-box" id="summaryBox" style="display:none">
+      <h3>Ringkasan Pesanan</h3>
+      <div id="summaryContent"></div>
+      <a href="#" id="btnWa" class="btn sage" style="width:100%;text-align:center;margin-top:14px;display:block">Kirim ke WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<div class="label-draft">Draf, data contoh</div>
+
+<script src="data.js"></script>
+<script>
+  const selLayanan = document.getElementById("layanan");
+  LAYANAN.forEach(l => {
+    selLayanan.innerHTML += `<option value="${l.id}">${l.emoji} ${l.nama}</option>`;
+  });
+
+  const form = document.getElementById("formPesan");
+  const summaryBox = document.getElementById("summaryBox");
+  const summaryContent = document.getElementById("summaryContent");
+  const btnWa = document.getElementById("btnWa");
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const data = {
+      layanan: selLayanan.value,
+      tanggal: document.getElementById("tanggal").value,
+      kota: document.getElementById("kota").value,
+      jumlahOrang: document.getElementById("jumlahOrang").value,
+      catatan: document.getElementById("catatan").value,
+      nama: document.getElementById("nama").value,
+      wa: document.getElementById("wa").value,
+    };
+
+    summaryContent.innerHTML = `
+      <div class="summary-row"><span>Layanan</span><span>${layananNama(data.layanan)}</span></div>
+      <div class="summary-row"><span>Tanggal</span><span>${data.tanggal}</span></div>
+      <div class="summary-row"><span>Tujuan</span><span>${data.kota}</span></div>
+      <div class="summary-row"><span>Jumlah Orang</span><span>${data.jumlahOrang}</span></div>
+      <div class="summary-row"><span>Nama</span><span>${data.nama}</span></div>
+      <div class="summary-row"><span>No. WA</span><span>${data.wa}</span></div>
+    `;
+    summaryBox.style.display = "block";
+    summaryBox.scrollIntoView({ behavior: "smooth" });
+
+    const pesan = `Halo Teman Jalan Contoh, saya mau pesan layanan:\n` +
+      `Layanan: ${layananNama(data.layanan)}\n` +
+      `Tanggal: ${data.tanggal}\n` +
+      `Tujuan: ${data.kota}\n` +
+      `Jumlah orang: ${data.jumlahOrang}\n` +
+      `Catatan: ${data.catatan || "-"}\n` +
+      `Nama: ${data.nama}\n` +
+      `No. WA: ${data.wa}`;
+    btnWa.href = `https://wa.me/6281234567890?text=${encodeURIComponent(pesan)}`;
+
+    btnWa.onclick = () => {
+      addBooking(data);
+    };
+  });
+</script>
+</body>
+</html>

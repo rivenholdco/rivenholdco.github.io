@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuis - Akademi Contoh</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo-label">Demo, data contoh</div>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">Akademi Contoh<small>Platform kelas online</small></a>
+    <div class="nav-links kuis-nav">
+      <a href="index.html">Beranda</a>
+      <a href="admin.html">Admin</a>
+    </div>
+  </div>
+</nav>
+
+<main class="kuis-box wrap">
+  <h2 id="judulKuis">Kuis Akhir Kelas</h2>
+  <form id="formKuis"></form>
+  <button class="btn" id="btnNilai" style="width:100%; margin-top:8px;">Lihat Nilai</button>
+
+  <div id="hasil" style="display:none; margin-top:24px;"></div>
+</main>
+
+<footer class="cetak-hide">Akademi Contoh &middot; Demo platform LMS oleh Rivenhold &middot; Data contoh, bukan data asli</footer>
+
+<script src="data.js"></script>
+<script>
+  const params = new URLSearchParams(location.search);
+  const kelasId = params.get("id");
+  const kelas = KELAS.find(k => k.id === kelasId);
+  if (kelas) document.getElementById("judulKuis").textContent = "Kuis Akhir: " + kelas.judul;
+
+  const form = document.getElementById("formKuis");
+  form.innerHTML = SOAL_KUIS.map((s, i) => `
+    <div class="soal">
+      <p class="q">${i + 1}. ${s.soal}</p>
+      <div class="pilihan">
+        ${s.pilihan.map((p, j) => `
+          <label><input type="radio" name="soal${i}" value="${j}"> ${p}</label>
+        `).join("")}
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("btnNilai").addEventListener("click", () => {
+    let benar = 0;
+    SOAL_KUIS.forEach((s, i) => {
+      const dipilih = form.querySelector(`input[name="soal${i}"]:checked`);
+      if (dipilih && Number(dipilih.value) === s.jawaban) benar++;
+    });
+    const nilai = Math.round((benar / SOAL_KUIS.length) * 100);
+    const lulus = nilai >= 70;
+    const hasil = document.getElementById("hasil");
+    hasil.style.display = "block";
+    hasil.innerHTML = `
+      <div class="hasil-box">
+        <div class="nilai">${nilai}</div>
+        <p>${benar} dari ${SOAL_KUIS.length} jawaban benar &middot; ${lulus ? "Lulus" : "Belum lulus (minimal 70)"}</p>
+      </div>
+      ${lulus ? `
+        <div class="sertifikat" id="sertifikat">
+          <h2>Sertifikat Kelulusan</h2>
+          <p class="ket">Diberikan kepada</p>
+          <div class="nama-peserta" id="namaTampil">....................</div>
+          <p class="ket">atas kelulusan kuis ${kelas ? kelas.judul : "Akademi Contoh"} dengan nilai ${nilai}, di Akademi Contoh.</p>
+        </div>
+        <div class="cetak-hide" style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+          <input type="text" id="inputNama" placeholder="Ketik nama lengkap peserta">
+          <button class="btn secondary" id="btnTerap">Terapkan Nama</button>
+          <button class="btn" id="btnCetak">Cetak Sertifikat</button>
+        </div>
+      ` : ""}
+    `;
+    hasil.scrollIntoView({ behavior: "smooth" });
+    if (lulus) {
+      document.getElementById("btnTerap").addEventListener("click", () => {
+        const nama = document.getElementById("inputNama").value.trim();
+        document.getElementById("namaTampil").textContent = nama || "....................";
+      });
+      document.getElementById("btnCetak").addEventListener("click", () => window.print());
+    }
+  });
+</script>
+</body>
+</html>

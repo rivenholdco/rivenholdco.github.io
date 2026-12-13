@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEMO - Panel Admin | PT Contoh Karya Mandiri</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo-strip">DEMO - panel admin tiruan, data tersimpan di browser Anda sendiri (localStorage), tidak terkirim ke mana pun</div>
+<header class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <span class="crest">CK</span>
+      <span><b>Contoh Karya Mandiri</b><small>Penyalur Tenaga Kerja (DEMO)</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="katalog.html">Katalog Kandidat</a>
+      <a href="admin.html" class="active">Admin Demo</a>
+    </nav>
+    <button class="btn sm line" id="btn-logout" style="display:none">Keluar</button>
+  </div>
+</header>
+
+<div class="wrap login-box" id="login-box">
+  <div class="panel">
+    <h2>Masuk Admin (demo)</h2>
+    <p class="note">Login tiruan untuk mencoba panel admin. Tidak ada data yang benar-benar dikirim ke server.</p>
+    <form id="form-login">
+      <div class="field"><label for="user">Username</label><input type="text" id="user" placeholder="admin"></div>
+      <div class="field"><label for="pass">Password</label><input type="text" id="pass" placeholder="demo123"></div>
+      <div class="field error" id="login-error">Username atau password demo salah. Coba admin / demo123.</div>
+      <div class="submit"><button class="btn" type="submit" style="width:100%">Masuk</button></div>
+    </form>
+    <div class="demo-cred">Kredensial demo: <b>admin</b> / <b>demo123</b></div>
+  </div>
+</div>
+
+<div id="dashboard" style="display:none">
+  <header class="pagehead">
+    <div class="wrap">
+      <span class="eyebrow">Panel admin (demo)</span>
+      <h1>Kelola kandidat &amp; galeri</h1>
+      <p>Tambah, ubah, atau hapus kandidat dan foto galeri. Semua perubahan tersimpan di browser ini saja (localStorage), aman untuk dicoba-coba.</p>
+    </div>
+  </header>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><div class="n" id="st-total">0</div><div class="l">Total Kandidat</div></div>
+        <div class="stat"><div class="n" id="st-tersedia">0</div><div class="l">Tersedia</div></div>
+        <div class="stat"><div class="n" id="st-proses">0</div><div class="l">Proses Penempatan</div></div>
+        <div class="stat"><div class="n" id="st-tidak">0</div><div class="l">Tidak Tersedia</div></div>
+      </div>
+
+      <div class="block">
+        <div class="toolbar">
+          <h2 style="margin:0">Daftar Kandidat</h2>
+          <div class="spacer"></div>
+          <button class="btn sm" id="btn-tambah">+ Tambah Kandidat</button>
+          <button class="btn sm line" id="btn-reset">Kembalikan data demo awal</button>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Kode</th><th>Nama</th><th>Kategori</th><th>Usia</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody id="tbody-kandidat"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="block">
+        <h2>Galeri Foto (ilustrasi)</h2>
+        <p class="note">Gambar di sini ilustrasi/placeholder, bukan foto asli. Admin bisa menambah atau menghapus untuk mencoba fiturnya.</p>
+        <div class="gallery-admin" id="gallery-admin">
+          <label class="gal-add">+ Tambah foto<input type="file" id="gal-input" accept="image/*" class="sr"></label>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="modal-bg" id="modal-bg">
+  <div class="modal">
+    <h3 id="modal-title">Tambah Kandidat</h3>
+    <form id="form-kandidat">
+      <input type="hidden" id="m-id">
+      <div class="field"><label>Nama</label><input type="text" id="m-nama" required></div>
+      <div class="grid2">
+        <div class="field"><label>Kategori</label><select id="m-kategori"></select></div>
+        <div class="field"><label>Status</label><select id="m-status"></select></div>
+        <div class="field"><label>Usia</label><input type="text" id="m-usia" inputmode="numeric" required></div>
+        <div class="field"><label>Pengalaman (tahun)</label><input type="text" id="m-pengalaman" inputmode="numeric" required></div>
+      </div>
+      <div class="field"><label>Domisili</label><input type="text" id="m-domisili" required></div>
+      <div class="field"><label>Keahlian (pisahkan dengan koma)</label><input type="text" id="m-keahlian"></div>
+      <div class="field"><label>Deskripsi singkat</label><textarea id="m-deskripsi"></textarea></div>
+      <div class="modal-actions">
+        <button type="button" class="btn line sm" id="btn-batal">Batal</button>
+        <button type="submit" class="btn sm">Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="fine">
+      <span>DEMO &middot; bukan perusahaan nyata</span>
+      <span class="website-oleh">Dibuat oleh Rivenhold</span>
+    </div>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+if (sessionStorage.getItem("ktk_login") === "1") tampilkanDashboard();
+
+document.getElementById("form-login").addEventListener("submit", e => {
+  e.preventDefault();
+  const u = document.getElementById("user").value.trim();
+  const p = document.getElementById("pass").value.trim();
+  if (u === "admin" && p === "demo123") {
+    sessionStorage.setItem("ktk_login", "1");
+    tampilkanDashboard();
+  } else {
+    document.getElementById("login-error").style.display = "block";
+  }
+});
+document.getElementById("btn-logout").addEventListener("click", () => {
+  sessionStorage.removeItem("ktk_login");
+  location.reload();
+});
+
+function tampilkanDashboard() {
+  document.getElementById("login-box").style.display = "none";
+  document.getElementById("dashboard").style.display = "block";
+  document.getElementById("btn-logout").style.display = "inline-flex";
+  renderTabel();
+  renderGaleri();
+}
+
+let kandidat = muatKandidat();
+
+function renderTabel() {
+  const tb = document.getElementById("tbody-kandidat");
+  tb.innerHTML = kandidat.map(k => `
+    <tr>
+      <td>${esc(k.kode)}</td>
+      <td>${esc(k.nama)}</td>
+      <td>${esc(k.kategori)}</td>
+      <td>${k.usia}</td>
+      <td><span class="badge" style="background:#EEF1F6">${esc(k.status)}</span></td>
+      <td class="row-actions">
+        <button data-edit="${k.id}">Ubah</button>
+        <button data-hapus="${k.id}" class="danger">Hapus</button>
+      </td>
+    </tr>`).join("");
+  document.getElementById("st-total").textContent = kandidat.length;
+  document.getElementById("st-tersedia").textContent = kandidat.filter(k => k.status === "Tersedia").length;
+  document.getElementById("st-proses").textContent = kandidat.filter(k => k.status === "Proses Penempatan").length;
+  document.getElementById("st-tidak").textContent = kandidat.filter(k => k.status === "Tidak Tersedia").length;
+  tb.querySelectorAll("[data-edit]").forEach(b => b.addEventListener("click", () => bukaModal(Number(b.dataset.edit))));
+  tb.querySelectorAll("[data-hapus]").forEach(b => b.addEventListener("click", () => {
+    if (confirm("Hapus kandidat ini dari data demo?")) {
+      kandidat = kandidat.filter(k => k.id !== Number(b.dataset.hapus));
+      simpanKandidat(kandidat);
+      renderTabel();
+    }
+  }));
+}
+
+const selKat = document.getElementById("m-kategori");
+const selSts = document.getElementById("m-status");
+KATEGORI.forEach(k => selKat.insertAdjacentHTML("beforeend", `<option value="${esc(k)}">${esc(k)}</option>`));
+STATUS.forEach(s => selSts.insertAdjacentHTML("beforeend", `<option value="${esc(s)}">${esc(s)}</option>`));
+
+function bukaModal(id) {
+  const k = id ? kandidat.find(x => x.id === id) : null;
+  document.getElementById("modal-title").textContent = k ? "Ubah Kandidat" : "Tambah Kandidat";
+  document.getElementById("m-id").value = k ? k.id : "";
+  document.getElementById("m-nama").value = k ? k.nama : "";
+  selKat.value = k ? k.kategori : KATEGORI[0];
+  selSts.value = k ? k.status : STATUS[0];
+  document.getElementById("m-usia").value = k ? k.usia : "";
+  document.getElementById("m-pengalaman").value = k ? k.pengalaman : "";
+  document.getElementById("m-domisili").value = k ? k.domisili : "";
+  document.getElementById("m-keahlian").value = k ? k.keahlian.join(", ") : "";
+  document.getElementById("m-deskripsi").value = k ? k.deskripsi : "";
+  document.getElementById("modal-bg").classList.add("show");
+}
+document.getElementById("btn-tambah").addEventListener("click", () => bukaModal(null));
+document.getElementById("btn-batal").addEventListener("click", () => document.getElementById("modal-bg").classList.remove("show"));
+document.getElementById("modal-bg").addEventListener("click", e => { if (e.target.id === "modal-bg") e.target.classList.remove("show"); });
+
+document.getElementById("form-kandidat").addEventListener("submit", e => {
+  e.preventDefault();
+  const idVal = document.getElementById("m-id").value;
+  const data = {
+    id: idVal ? Number(idVal) : Date.now(),
+    kode: idVal ? kandidat.find(x => x.id === Number(idVal)).kode : "TK-" + String(Math.floor(Math.random() * 900) + 100),
+    nama: document.getElementById("m-nama").value.trim(),
+    kategori: selKat.value,
+    status: selSts.value,
+    usia: Number(document.getElementById("m-usia").value),
+    pengalaman: Number(document.getElementById("m-pengalaman").value),
+    domisili: document.getElementById("m-domisili").value.trim(),
+    keahlian: document.getElementById("m-keahlian").value.split(",").map(s => s.trim()).filter(Boolean),
+    deskripsi: document.getElementById("m-deskripsi").value.trim(),
+  };
+  if (idVal) {
+    kandidat = kandidat.map(k => k.id === data.id ? data : k);
+  } else {
+    kandidat.push(data);
+  }
+  simpanKandidat(kandidat);
+  renderTabel();
+  document.getElementById("modal-bg").classList.remove("show");
+});
+
+document.getElementById("btn-reset").addEventListener("click", () => {
+  if (confirm("Kembalikan daftar kandidat ke data demo awal? Perubahan Anda di browser ini akan hilang.")) {
+    resetKandidat();
+    kandidat = muatKandidat();
+    renderTabel();
+  }
+});
+
+/* Galeri (ilustrasi) */
+const GALERI_AWAL = [
+  { id: 1, warna: "#1F5C4A", caption: "Ilustrasi: proses wawancara kandidat" },
+  { id: 2, warna: "#0E2240", caption: "Ilustrasi: pelatihan sebelum penempatan" },
+  { id: 3, warna: "#9A6B00", caption: "Ilustrasi: kantor penyalur (fiktif)" },
+];
+function muatGaleri() {
+  const s = localStorage.getItem("ktk_galeri");
+  if (s) { try { return JSON.parse(s); } catch (e) {} }
+  return GALERI_AWAL.slice();
+}
+function simpanGaleri(list) { localStorage.setItem("ktk_galeri", JSON.stringify(list)); }
+let galeri = muatGaleri();
+
+function renderGaleri() {
+  const wrap = document.getElementById("gallery-admin");
+  const addBtn = wrap.querySelector(".gal-add");
+  wrap.querySelectorAll(".gal-item").forEach(el => el.remove());
+  galeri.forEach(g => {
+    const div = document.createElement("div");
+    div.className = "gal-item";
+    const bg = g.dataUrl ? `<img src="${g.dataUrl}" alt="${esc(g.caption)}">` : `<div style="width:100%;height:100%;background:${g.warna}"></div>`;
+    div.innerHTML = bg + `<button class="del" data-del="${g.id}" title="Hapus">&times;</button>`;
+    wrap.insertBefore(div, addBtn);
+  });
+  wrap.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", () => {
+    galeri = galeri.filter(g => g.id !== Number(b.dataset.del));
+    simpanGaleri(galeri);
+    renderGaleri();
+  }));
+}
+document.getElementById("gal-input").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    galeri.push({ id: Date.now(), dataUrl: reader.result, caption: "Foto baru (demo)" });
+    simpanGaleri(galeri);
+    renderGaleri();
+  };
+  reader.readAsDataURL(file);
+  e.target.value = "";
+});
+</script>
+</body>
+</html>

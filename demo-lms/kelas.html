@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kelas - Akademi Contoh</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo-label">Demo, data contoh</div>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">Akademi Contoh<small>Platform kelas online</small></a>
+    <div class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="admin.html">Admin</a>
+    </div>
+    <a href="kuis.html" id="btnKuis" class="btn">Ikuti Kuis</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div class="progress-wrap">
+    <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:14px;">
+      <strong id="judulKelas">Memuat kelas...</strong>
+      <span class="pct" id="pctLabel">0%</span>
+    </div>
+    <div class="progress-bar"><span id="pctBar" style="width:0%"></span></div>
+  </div>
+
+  <div class="kelas-layout">
+    <aside class="modul-list" id="modulList"></aside>
+    <section class="materi-view" id="materiView"></section>
+  </div>
+</main>
+
+<footer>Akademi Contoh &middot; Demo platform LMS oleh Rivenhold &middot; Data contoh, bukan data asli</footer>
+
+<script src="data.js"></script>
+<script>
+  const params = new URLSearchParams(location.search);
+  const kelasId = params.get("id") || KELAS[0].id;
+  const kelas = KELAS.find(k => k.id === kelasId) || KELAS[0];
+  document.getElementById("judulKelas").textContent = kelas.judul;
+  document.getElementById("btnKuis").href = "kuis.html?id=" + kelas.id;
+
+  const storeKey = "akademi_progres_" + kelas.id;
+  function getDone() {
+    try { return JSON.parse(localStorage.getItem(storeKey)) || []; } catch (e) { return []; }
+  }
+  function setDone(arr) { localStorage.setItem(storeKey, JSON.stringify(arr)); }
+
+  const semuaMateri = [];
+  kelas.modul.forEach((m, mi) => m.materi.forEach((mt, ti) => semuaMateri.push({ ...mt, key: mi + "-" + ti })));
+
+  let current = semuaMateri[0].key;
+
+  function updateProgress() {
+    const done = getDone();
+    const pct = Math.round((done.length / semuaMateri.length) * 100);
+    document.getElementById("pctLabel").textContent = pct + "%";
+    document.getElementById("pctBar").style.width = pct + "%";
+  }
+
+  function renderList() {
+    const done = getDone();
+    document.getElementById("modulList").innerHTML = kelas.modul.map((m, mi) => `
+      <div class="modul">
+        <h4>${m.judul}</h4>
+        ${m.materi.map((mt, ti) => {
+          const key = mi + "-" + ti;
+          const isDone = done.includes(key);
+          const isActive = key === current;
+          return `<div class="materi-item ${isDone ? "done" : ""} ${isActive ? "active" : ""}" data-key="${key}">
+            <span class="dot">${isDone ? "&#10003;" : ""}</span>
+            <span>${mt.judul}</span>
+          </div>`;
+        }).join("")}
+      </div>
+    `).join("");
+    document.querySelectorAll(".materi-item").forEach(item => {
+      item.addEventListener("click", () => { current = item.dataset.key; render(); });
+    });
+  }
+
+  function renderView() {
+    const mt = semuaMateri.find(m => m.key === current);
+    const done = getDone();
+    const isDone = done.includes(current);
+    const videoBlock = mt.tipe === "video"
+      ? `<div class="video-box"><img src="${kelas.img}" alt="Poster video ${mt.judul}"><div class="play">&#9658;</div></div>`
+      : "";
+    document.getElementById("materiView").innerHTML = `
+      ${videoBlock}
+      <h3>${mt.judul}</h3>
+      <p class="teks">${mt.teks}</p>
+      <button class="btn" id="btnSelesai" ${isDone ? "disabled" : ""}>${isDone ? "Sudah selesai" : "Tandai selesai"}</button>
+    `;
+    document.getElementById("btnSelesai").addEventListener("click", () => {
+      const d = getDone();
+      if (!d.includes(current)) { d.push(current); setDone(d); render(); }
+    });
+  }
+
+  function render() { renderList(); renderView(); updateProgress(); }
+  render();
+</script>
+</body>
+</html>
