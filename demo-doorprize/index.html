@@ -99,7 +99,7 @@ button,input,select{font:inherit;color:inherit}
 .today h3{font-size:18px;margin-bottom:10px}
 
 /* stats */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
 .stat{background:var(--white);border:1px solid var(--line);border-radius:4px;padding:14px 16px}
 .stat b{display:block;font:600 26px/1 var(--serif)}
 .stat span{display:block;font-size:12.5px;color:var(--muted);margin-top:6px}
@@ -178,7 +178,7 @@ footer a{color:var(--ink);font-weight:600;text-decoration:none}
 .spark{position:absolute;width:2px;height:12px;background:var(--gold-soft);top:-14px;pointer-events:none;border-radius:1px}
 
 /* projector mode */
-body.proj .demo-strip,body.proj .nav,body.proj .days,body.proj .side,body.proj .today,body.proj footer,body.proj .head{display:none!important}
+body.proj .demo-strip,body.proj .nav,body.proj .days,body.proj .side,body.proj .today,body.proj .stats,body.proj footer,body.proj .head{display:none!important}
 body.proj .wrap{max-width:none;padding:0}
 body.proj .draw{display:block}
 body.proj .stage{min-height:100vh;border-radius:0}
@@ -258,11 +258,6 @@ body.proj .proj-hint{display:block;position:fixed;bottom:12px;left:0;right:0;tex
           <button class="btn line" id="btnUlang">Tidak hadir, undi ulang</button>
         </div>
         <p class="proj-hint">Tekan spasi untuk mengundi &middot; Esc untuk keluar</p>
-        <div class="stats">
-          <div class="stat"><b id="sHadir">0</b><span>hadir &amp; berhak ikut</span></div>
-          <div class="stat"><b id="sSisa">0</b><span>hadiah tersisa</span></div>
-          <div class="stat"><b id="sMenang">0</b><span>pemenang hari ini</span></div>
-        </div>
       </div>
       <aside class="side">
         <h3>Hadiah hari ini</h3>
@@ -273,6 +268,11 @@ body.proj .proj-hint{display:block;position:fixed;bottom:12px;left:0;right:0;tex
         </div>
         <label class="opt"><input type="checkbox" id="optLagi"> Pemenang hari sebelumnya boleh ikut lagi. Kalau tidak dicentang, satu orang hanya bisa menang sekali selama 3 hari.</label>
       </aside>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="sHadir">0</b><span>hadir &amp; berhak ikut</span></div>
+      <div class="stat"><b id="sSisa">0</b><span>hadiah tersisa</span></div>
+      <div class="stat"><b id="sMenang">0</b><span>pemenang hari ini</span></div>
     </div>
     <div class="today">
       <h3>Pemenang hari ini</h3>
@@ -429,7 +429,7 @@ function renderDraw(){
   $("stEyebrow").textContent="Undian hari "+day+" · "+DAYS[day-1].full;
   if(!rolling&&!pending){
     $("stPrize").textContent=pick===null?"Semua hadiah hari ini sudah diundi":list[pick].n;
-    $("stName").innerHTML="&nbsp;";$("stNum").textContent="";
+    $("stName").innerHTML=pick===null?"&nbsp;":'<span style="color:#3A5070">Siap diundi</span>';$("stNum").textContent="";
     $("stNote").textContent=pick===null?"Lihat rekap untuk daftar pemenang.":el.length+" peserta hadir ikut diundi";
     $("stage").className="stage";
   }
