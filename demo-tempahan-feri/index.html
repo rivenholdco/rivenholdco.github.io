@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feri Kita — Tempahan Tiket Feri (DEMO)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <div class="demo-banner">DEMO — DATA CONTOH, BUKAN SYARIKAT SEBENAR</div>
+
+  <header class="brand">
+    <div class="logo">⛴️</div>
+    <div>
+      <h1>Feri Kita</h1>
+      <span class="tag">Tempahan Tiket Feri Online</span>
+    </div>
+  </header>
+
+  <div class="progress">
+    <div class="bar on" data-step="1"></div>
+    <div class="bar" data-step="2"></div>
+    <div class="bar" data-step="3"></div>
+    <div class="bar" data-step="4"></div>
+  </div>
+
+  <!-- STEP 1: Laluan, tarikh, penumpang -->
+  <section class="step active" id="step1">
+    <div class="card">
+      <h2>Pilih Laluan</h2>
+      <p class="sub">Tentukan perjalanan feri anda</p>
+      <div id="routeList"></div>
+    </div>
+    <div class="card">
+      <h2>Tarikh Perjalanan</h2>
+      <label class="field" for="inTarikh">Tarikh</label>
+      <input type="date" id="inTarikh">
+    </div>
+    <div class="card">
+      <h2>Bilangan Penumpang</h2>
+      <div class="stepper-row">
+        <div class="lbl">Dewasa <small>13 tahun ke atas</small></div>
+        <div class="stepper">
+          <button type="button" data-adj="dewasa" data-dir="-1">−</button>
+          <div class="count" id="cDewasa">1</div>
+          <button type="button" data-adj="dewasa" data-dir="1">+</button>
+        </div>
+      </div>
+      <div class="stepper-row">
+        <div class="lbl">Kanak-kanak <small>bawah 12 tahun</small></div>
+        <div class="stepper">
+          <button type="button" data-adj="kanak" data-dir="-1">−</button>
+          <div class="count" id="cKanak">0</div>
+          <button type="button" data-adj="kanak" data-dir="1">+</button>
+        </div>
+      </div>
+    </div>
+    <button class="btn" id="btnStep1Next">Seterusnya: Pilih Masa</button>
+  </section>
+
+  <!-- STEP 2: Pilih trip/jam -->
+  <section class="step" id="step2">
+    <div class="card">
+      <h2>Pilih Trip</h2>
+      <p class="sub" id="step2Sub"></p>
+      <div id="tripList"></div>
+    </div>
+    <button class="btn" id="btnStep2Next" disabled>Seterusnya: Ringkasan</button>
+    <button class="btn secondary" id="btnStep2Back">Kembali</button>
+  </section>
+
+  <!-- STEP 3: Ringkasan harga + maklumat penumpang -->
+  <section class="step" id="step3">
+    <div class="card">
+      <h2>Ringkasan Tempahan</h2>
+      <span class="price-tag">Contoh harga</span>
+      <div id="summaryBox"></div>
+    </div>
+    <div class="card">
+      <h2>Maklumat Penumpang</h2>
+      <label class="field" for="inNama">Nama Penuh</label>
+      <input type="text" id="inNama" placeholder="Cth: Ahmad bin Osman">
+      <label class="field" for="inTel">No. Telefon</label>
+      <input type="tel" id="inTel" placeholder="Cth: 012-3456789">
+    </div>
+    <button class="btn" id="btnBayar">Teruskan ke Pembayaran</button>
+    <button class="btn secondary" id="btnStep3Back">Kembali</button>
+  </section>
+
+  <!-- STEP 4: Simulasi bayaran -->
+  <section class="step" id="step4">
+    <div class="card loading-box">
+      <div class="spinner"></div>
+      <h2>Memproses Pembayaran…</h2>
+      <p class="sub">Simulasi sahaja, tiada bayaran sebenar dibuat.</p>
+    </div>
+  </section>
+
+  <!-- STEP 5: e-Tiket -->
+  <section class="step" id="step5">
+    <div class="ticket">
+      <div class="ticket-head">
+        <div class="status">TIKET DISAHKAN (SIMULASI)</div>
+        <div class="kod" id="tkKod">FK-000000</div>
+      </div>
+      <div class="ticket-body">
+        <div class="ticket-row"><span class="k">Laluan</span><span class="v" id="tkLaluan">-</span></div>
+        <div class="ticket-row"><span class="k">Tarikh</span><span class="v" id="tkTarikh">-</span></div>
+        <div class="ticket-row"><span class="k">Masa / Kapal</span><span class="v" id="tkMasa">-</span></div>
+        <div class="ticket-row"><span class="k">Penumpang</span><span class="v" id="tkPenumpang">-</span></div>
+        <div class="ticket-row"><span class="k">Nama</span><span class="v" id="tkNama">-</span></div>
+        <div class="ticket-row"><span class="k">Jumlah Bayaran</span><span class="v" id="tkJumlah">-</span></div>
+        <div class="ticket-qr">
+          <canvas id="qrCanvas" width="140" height="140"></canvas>
+          <div class="lbl">Kod QR (contoh, bukan untuk imbasan sebenar)</div>
+        </div>
+      </div>
+      <div class="ticket-sim">DEMO — e-tiket ini simulasi, bukan tiket perjalanan sebenar</div>
+    </div>
+    <button class="btn" id="btnReset">Buat Tempahan Baharu</button>
+  </section>
+
+  <div class="footer-note on-dark" id="footNote">
+    Demo dibina oleh Rivenhold · <a href="admin.html">Lihat Panel Admin →</a>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
