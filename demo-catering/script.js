@@ -39,7 +39,7 @@
       const el = document.createElement("div");
       el.className = "cat-item";
       el.innerHTML =
-        '<div class="cat-photo">' + ICON_SVG[m.icon] + '</div>' +
+        '<div class="cat-photo"><img src="' + m.foto + '" alt="' + m.nama + '" loading="lazy"></div>' +
         '<div class="cat-info">' +
           '<div class="cat-name">' + m.nama + '</div>' +
           '<div class="cat-kat">' + m.kategori + ' &middot; min. ' + m.minOrder + ' ' + m.satuan + '</div>' +
