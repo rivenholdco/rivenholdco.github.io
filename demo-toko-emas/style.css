@@ -63,6 +63,66 @@ button, input, select { font: inherit; color: inherit; }
 main.wrap { padding: 24px 20px 48px; }
 main.wrap.wide { max-width: 980px; }
 
+/* hero banner */
+.hero {
+  position: relative;
+  height: 220px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 20px;
+  color: #fff;
+}
+.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(34,27,16,.90) 0%, rgba(34,27,16,.40) 55%, rgba(34,27,16,.05) 100%); }
+.hero-text { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 20px; }
+.hero-text h1 { font-size: 24px; line-height: 1.2; color: #fff; }
+.hero-text p { font-size: 13.5px; color: #F0E9D6; margin-top: 8px; max-width: 46ch; }
+
+/* ringkasan harga emas */
+.price-summary-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.price-summary-head h2 { font-size: 18px; }
+.btn-ghost {
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--ink);
+  font: 600 12.5px var(--sans);
+  padding: 8px 13px;
+  cursor: pointer;
+}
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.price-summary-sub { font-size: 13px; color: var(--muted); margin: 4px 0 16px; }
+.price-summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.price-tile { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 12px; text-align: center; }
+.price-tile .k { font: 600 11.5px var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.price-tile .v { font: 700 17px var(--serif); color: var(--ink); margin-top: 6px; }
+@media (max-width: 600px) {
+  .price-summary-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* daftar item: grid kartu */
+.item-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+@media (min-width: 720px) {
+  .item-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.item-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--white);
+  transition: border-color .2s, box-shadow .2s;
+}
+.item-card:hover { border-color: var(--accent); box-shadow: 0 6px 16px rgba(34,27,16,.08); }
+.item-card .thumb { position: relative; aspect-ratio: 1 / 1; background: var(--accent-soft); }
+.item-card .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.item-card .thumb .badge { position: absolute; top: 8px; right: 8px; }
+.item-card .body { padding: 11px 12px 13px; }
+.item-card .kode { font-size: 10px; color: var(--muted); letter-spacing: .03em; }
+.item-card .nama { font: 600 14px var(--serif); color: var(--ink); margin-top: 2px; }
+.item-card .harga { font: 700 14.5px/1.2 var(--serif); color: var(--ink); margin-top: 7px; }
+
 .card {
   background: var(--white);
   border: 1px solid var(--line);
@@ -74,7 +134,7 @@ main.wrap.wide { max-width: 980px; }
 .card p.sub { font-size: 13.5px; color: var(--muted); margin: 0 0 16px; }
 
 /* harga emas */
-.price-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.price-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 .price-field label { display: block; font: 600 11.5px var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
 .price-field .prefix-input {
   display: flex; align-items: center;
@@ -264,7 +324,6 @@ footer.site-foot a:hover { text-decoration: underline; }
 
 @media (max-width: 620px) {
   .wrap, main.wrap { padding-left: 16px; padding-right: 16px; }
-  .price-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media print {

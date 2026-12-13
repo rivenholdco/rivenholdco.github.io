@@ -1,4 +1,4 @@
-// Data contoh untuk DEMO "Laundry Kita". Semua nama usaha, pelanggan dan harga fiktif.
+// Data contoh untuk DEMO "Kenanga Laundry". Semua nama usaha, pelanggan dan harga fiktif.
 
 const KILOAN = {
   reguler: { label: "Reguler", hargaPerKg: 6000, estimasiJam: 48 },
@@ -6,16 +6,16 @@ const KILOAN = {
 };
 
 const SATUAN_ITEMS = [
-  { id: "selimut", nama: "Selimut", icon: "🛏️", hargaReguler: 15000, hargaExpress: 25000, jamReguler: 48, jamExpress: 12 },
-  { id: "bedcover", nama: "Bed Cover", icon: "🛌", hargaReguler: 25000, hargaExpress: 40000, jamReguler: 48, jamExpress: 12 },
-  { id: "jaket", nama: "Jaket", icon: "🧥", hargaReguler: 12000, hargaExpress: 20000, jamReguler: 24, jamExpress: 8 },
-  { id: "boneka", nama: "Boneka", icon: "🧸", hargaReguler: 20000, hargaExpress: 32000, jamReguler: 48, jamExpress: 12 },
-  { id: "sepatu", nama: "Sepatu", icon: "👟", hargaReguler: 20000, hargaExpress: 32000, jamReguler: 24, jamExpress: 8 },
+  { id: "selimut", nama: "Selimut", icon: "SL", hargaReguler: 15000, hargaExpress: 25000, jamReguler: 48, jamExpress: 12 },
+  { id: "bedcover", nama: "Bed Cover", icon: "BC", hargaReguler: 25000, hargaExpress: 40000, jamReguler: 48, jamExpress: 12 },
+  { id: "jaket", nama: "Jaket", icon: "JK", hargaReguler: 12000, hargaExpress: 20000, jamReguler: 24, jamExpress: 8 },
+  { id: "boneka", nama: "Boneka", icon: "BN", hargaReguler: 20000, hargaExpress: 32000, jamReguler: 48, jamExpress: 12 },
+  { id: "sepatu", nama: "Sepatu", icon: "SP", hargaReguler: 20000, hargaExpress: 32000, jamReguler: 24, jamExpress: 8 },
 ];
 
 const STATUS_URUT = ["diterima", "dicuci", "disetrika", "siap"];
 const STATUS_LABEL = { diterima: "Diterima", dicuci: "Dicuci", disetrika: "Disetrika", siap: "Siap Diambil" };
-const STATUS_ICON = { diterima: "📥", dicuci: "🫧", disetrika: "👕", siap: "✅" };
+const STATUS_ICON = { diterima: "1", dicuci: "2", disetrika: "3", siap: "4" };
 
 const NOMOR_WA_LAUNDRY = "6281200000000";
 
@@ -95,7 +95,7 @@ function satuanLookupJam(id, layanan) {
 
 function loadOverrides() {
   try {
-    return JSON.parse(localStorage.getItem("laundryKitaStatus") || "{}");
+    return JSON.parse(localStorage.getItem("kenangaLaundryStatus") || "{}");
   } catch (e) {
     return {};
   }
@@ -103,18 +103,18 @@ function loadOverrides() {
 function saveOverride(kode, status) {
   const o = loadOverrides();
   o[kode] = status;
-  localStorage.setItem("laundryKitaStatus", JSON.stringify(o));
+  localStorage.setItem("kenangaLaundryStatus", JSON.stringify(o));
 }
 
 function loadBaru() {
   try {
-    return JSON.parse(localStorage.getItem("laundryKitaBaru") || "[]");
+    return JSON.parse(localStorage.getItem("kenangaLaundryBaru") || "[]");
   } catch (e) {
     return [];
   }
 }
 function saveBaru(list) {
-  localStorage.setItem("laundryKitaBaru", JSON.stringify(list));
+  localStorage.setItem("kenangaLaundryBaru", JSON.stringify(list));
 }
 
 function tambahCucian(rec) {

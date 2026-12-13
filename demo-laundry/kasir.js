@@ -96,7 +96,7 @@
     tambahCucian(rec);
 
     const text =
-      kode + " - Laundry Kita (DEMO)\n" +
+      kode + " - Kenanga Laundry (DEMO)\n" +
       "Pelanggan: " + nama + " (" + telp + ")\n" +
       "Cucian: " + hasil.labelItem + "\n" +
       "Total: " + rupiah(hasil.total) + "\n" +

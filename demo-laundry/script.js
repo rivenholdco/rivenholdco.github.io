@@ -33,4 +33,8 @@
   document.getElementById("inKode").addEventListener("keydown", (e) => {
     if (e.key === "Enter") document.getElementById("btnCek").click();
   });
+
+  document.getElementById("satuanHarga").innerHTML = SATUAN_ITEMS.map(
+    (it) => '<div class="satuan-pill">' + it.nama + ' <b>' + rupiah(it.hargaReguler) + '</b></div>'
+  ).join("");
 })();

@@ -25,10 +25,21 @@
 </header>
 
 <main class="wrap">
+  <div class="hero">
+    <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=1400&q=70&auto=format" alt="Perhiasan emas Swarna" fetchpriority="high">
+    <div class="hero-text">
+      <h1>Swarna Perhiasan Emas</h1>
+      <p>Cincin, kalung dan gelang emas pilihan, dengan harga yang mengikuti harga emas hari ini.</p>
+    </div>
+  </div>
+
   <div class="card">
-    <h2>Harga Emas Hari Ini</h2>
-    <p class="sub">Contoh harga per gram. Ubah angkanya, harga jual semua perhiasan di bawah ikut berubah otomatis.</p>
-    <div class="price-grid" id="priceGrid"></div>
+    <div class="price-summary-head">
+      <h2>Harga Emas Hari Ini</h2>
+      <button type="button" class="btn-ghost" id="btnUbahHarga">Ubah harga</button>
+    </div>
+    <p class="price-summary-sub">Per gram. Harga jual semua perhiasan di bawah mengikuti angka ini.</p>
+    <div class="price-summary-grid" id="priceSummary"></div>
   </div>
 
   <div class="card">
@@ -36,7 +47,7 @@
     <p class="sub">Harga jual = berat (gram) &times; harga emas kadar + ongkos bikin</p>
     <div class="chip-row" id="filterJenis"></div>
     <div class="chip-row" id="filterStatus"></div>
-    <div id="itemList"></div>
+    <div class="item-grid" id="itemList"></div>
   </div>
 </main>
 
@@ -49,6 +60,15 @@
     <button type="button" class="modal-close" id="btnCloseDetail">&times;</button>
     <h2 id="detailNama"></h2>
     <div id="detailBody"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="priceOverlay">
+  <div class="modal-box">
+    <button type="button" class="modal-close" id="btnClosePrice">&times;</button>
+    <h2>Ubah Harga Emas</h2>
+    <p class="sub" style="margin:4px 0 14px;">Harga per gram, per kadar.</p>
+    <div class="price-grid" id="priceForm"></div>
   </div>
 </div>
 

@@ -20,11 +20,14 @@ function hargaBuybackItem(item, hargaEmas) {
   return Math.round(item.berat * hargaEmas[item.kadar] * (1 - POTONGAN_BUYBACK));
 }
 
-const ICON = {
-  Cincin: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="28" r="12"/><path d="M18 16l6-8 6 8"/></svg>',
-  Kalung: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10c0 10 6 18 14 18s14-8 14-18"/><circle cx="24" cy="32" r="4"/></svg>',
-  Gelang: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="24" cy="24" rx="16" ry="10"/></svg>',
+// Foto contoh per jenis perhiasan (Unsplash, bukan barang asli toko).
+const PHOTO_JENIS = {
+  Cincin: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=500&q=70&auto=format",
+  Kalung: "https://images.unsplash.com/photo-1599643477877-530eb83abc8e?w=500&q=70&auto=format",
+  Gelang: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=500&q=70&auto=format",
 };
+
+const STATUS_LABEL = { ada: "Tersedia", terjual: "Terjual" };
 
 const ITEMS = [
   { kode: "EMS-1001", jenis: "Cincin", kadar: "22K", berat: 3.2, ongkosBikin: 95000, status: "ada" },
