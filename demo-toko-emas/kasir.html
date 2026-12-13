@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layar Kasir — Toko Emas Kita (DEMO)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app wide">
+  <div class="demo-banner no-print">DEMO — DATA CONTOH, BUKAN TOKO SEBENARNYA</div>
+
+  <header class="brand no-print">
+    <div class="logo">💍</div>
+    <div>
+      <h1>Toko Emas Kita</h1>
+      <span class="tag">Layar Kasir (untuk laptop)</span>
+    </div>
+    <a class="nav-link" href="index.html">&larr; Harga &amp; Stok</a>
+  </header>
+
+  <div class="card no-print">
+    <h2>Rekap Hari Ini</h2>
+    <div class="rekap-grid" id="rekapGrid"></div>
+    <div style="overflow-x:auto;margin-top:12px;">
+      <table class="tx-table">
+        <thead><tr><th>Jenis</th><th>Kode</th><th>Pelanggan</th><th>Berat</th><th>Nilai</th></tr></thead>
+        <tbody id="tbodyTx"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="kasir-grid no-print">
+    <div class="card">
+      <h2>Kasir &mdash; Nota Penjualan</h2>
+      <p class="sub">Pilih item yang tersedia, lalu buat nota</p>
+      <label class="field" for="selItem">Item</label>
+      <select id="selItem"></select>
+      <label class="field" for="inNamaJual">Nama Pembeli</label>
+      <input type="text" id="inNamaJual" placeholder="Cth: Dewi Kusuma">
+      <label class="field" for="inTelJual">No. WhatsApp</label>
+      <input type="tel" id="inTelJual" placeholder="Cth: 0812-3456-7890">
+      <button class="btn" id="btnBuatNota" disabled>Buat Nota</button>
+    </div>
+
+    <div class="card">
+      <h2>Buyback &mdash; Beli Kembali</h2>
+      <p class="sub">Cari nomor seri perhiasan yang sudah terjual</p>
+      <label class="field" for="inCariSeri">Nomor Seri</label>
+      <input type="text" id="inCariSeri" placeholder="Cth: EMS-1004">
+      <div id="buybackResult"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="notaOverlay">
+  <div class="modal-box">
+    <button type="button" class="modal-close no-print" id="btnCloseNota">&times;</button>
+    <h2 id="notaTitle">Nota</h2>
+    <pre class="invoice-text" id="notaText"></pre>
+    <div class="no-print">
+      <button class="btn" id="btnCetakNota">Cetak Nota</button>
+      <a class="btn wa" id="btnWaNota" href="#" target="_blank" rel="noopener">Kirim ke WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="kasir.js"></script>
+</body>
+</html>
