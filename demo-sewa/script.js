@@ -53,8 +53,11 @@
           '<div class="cat-name">' + item.nama + '</div>' +
           '<div class="cat-kat">' + item.kategori + '</div>' +
           '<div class="cat-varian">Varian: ' + item.varian.join(", ") + '</div>' +
-        '</div>' +
-        '<div class="cat-harga">' + rupiah(item.hargaPerHari) + '<br>/hari</div>';
+          '<div class="cat-foot">' +
+            '<span class="cat-harga">' + rupiah(item.hargaPerHari) + ' <span>/hari</span></span>' +
+            '<span class="cat-cta">Cek tanggal &rarr;</span>' +
+          '</div>' +
+        '</div>';
       el.addEventListener("click", () => openDetail(item));
       box.appendChild(el);
     });
@@ -233,7 +236,7 @@
     const tel = document.getElementById("inTel").value.trim();
 
     return (
-      "Halo Sewa Kita, saya mau pesan sewa:\n" +
+      "Halo Laras, saya mau pesan sewa:\n" +
       "Item: " + item.nama + " (Varian " + state.varian + ")\n" +
       "Tanggal ambil: " + fmtTanggal(state.start) + "\n" +
       "Tanggal kembali: " + fmtTanggal(state.end) + "\n" +

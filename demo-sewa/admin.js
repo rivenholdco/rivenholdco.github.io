@@ -109,7 +109,7 @@
     if (st.cls === "telat") denda = diffDays(b.kembali, today) * item.dendaPerHari;
 
     const text =
-      "INVOICE " + b.kode + " — Sewa Kita (DEMO)\n" +
+      "INVOICE " + b.kode + " - Laras (DEMO)\n" +
       "Penyewa: " + b.nama + " (" + b.telp + ")\n" +
       "Item: " + item.nama + " (Varian " + b.varian + ")\n" +
       "Ambil: " + fmtTanggal(b.ambil) + "  |  Kembali: " + fmtTanggal(b.kembali) + " (" + hari + " hari)\n" +

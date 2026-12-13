@@ -1,6 +1,11 @@
-// Data contoh untuk DEMO "Sewa Kita". Semua nama usaha, barang, harga, dan pelanggan fiktif.
+// Data contoh untuk DEMO "Laras". Semua nama usaha, barang, harga, dan pelanggan fiktif.
 // Tanggal dihitung relatif terhadap hari ini (offset hari) supaya demo selalu terlihat "hidup"
 // kapan pun dibuka, bukan hardcode tanggal tetap.
+
+const ICON_SUIT = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8l6 5 6-5 8 6-4 5v18a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2V19l-4-5 8-6z"/><path d="M24 13v23"/></svg>';
+const ICON_DRESS = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6h8l2 8-3 2 5 22H16l5-22-3-2 2-8z"/><path d="M24 16v4"/></svg>';
+const ICON_CAMERA = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="14" width="36" height="24" rx="3"/><path d="M16 14l3-5h10l3 5"/><circle cx="24" cy="26" r="7"/></svg>';
+const ICON_LIGHT = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="6" width="24" height="18" rx="2"/><path d="M12 6l-6-4M36 6l6-4M18 24v6M30 24v6"/><path d="M14 34h20l-3 8H17z"/></svg>';
 
 function isoLocal(d) {
   const p = (n) => String(n).padStart(2, "0");
@@ -23,7 +28,7 @@ const ITEMS = [
     id: "jas-pengantin",
     nama: "Jas Pengantin Pria",
     kategori: "Baju Prewedding",
-    icon: "🤵",
+    icon: ICON_SUIT,
     varian: ["S", "M", "L", "XL"],
     hargaPerHari: 150000,
     deposit: 300000,
@@ -34,7 +39,7 @@ const ITEMS = [
     id: "gaun-prewedding",
     nama: "Gaun Prewedding Wanita",
     kategori: "Baju Prewedding",
-    icon: "👰",
+    icon: ICON_DRESS,
     varian: ["S", "M", "L"],
     hargaPerHari: 200000,
     deposit: 400000,
@@ -45,7 +50,7 @@ const ITEMS = [
     id: "kamera-mirrorless",
     nama: "Kamera Mirrorless + Lensa Kit",
     kategori: "Alat Foto",
-    icon: "📷",
+    icon: ICON_CAMERA,
     varian: ["Body Only", "Lensa Kit 18-55mm"],
     hargaPerHari: 125000,
     deposit: 1000000,
@@ -56,7 +61,7 @@ const ITEMS = [
     id: "lighting-studio",
     nama: "Lighting Set Studio (2 Softbox)",
     kategori: "Alat Foto",
-    icon: "💡",
+    icon: ICON_LIGHT,
     varian: ["Standard"],
     hargaPerHari: 80000,
     deposit: 200000,
