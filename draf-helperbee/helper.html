@@ -34,9 +34,9 @@
       <div class="profile-head">
         ${avatarHtml(h, 80)}
         <div>
-          <h1>${h.name} ${h.verified ? '<span class="badge-verified">✔ Terverifikasi</span>' : ""}</h1>
-          <div class="meta">${cat.icon} ${cat.name} &middot; ${h.city} &middot; ${h.exp} tahun pengalaman</div>
-          <div class="stars-row" style="margin-top:6px;">★ ${h.rating.toFixed(1)} <span>(${h.reviews} ulasan)</span> &middot; <span class="${h.online ? "badge-online" : "badge-offline"}">${h.online ? "● Online" : "Offline"}</span></div>
+          <h1>${h.name} ${h.verified ? `<span class="badge-verified">${icon("checkCircle", 13)} Terverifikasi</span>` : ""}</h1>
+          <div class="meta">${icon(cat.icon, 16)} ${cat.name} &middot; ${h.city} &middot; ${h.exp} tahun pengalaman</div>
+          <div class="stars-row" style="margin-top:6px;">${icon("star", 14)} ${h.rating.toFixed(1)} <span>(${h.reviews} ulasan)</span> &middot; <span class="${h.online ? "badge-online" : "badge-offline"}">${h.online ? "● Online" : "Offline"}</span></div>
         </div>
       </div>
 
@@ -58,7 +58,7 @@
             <h3>Ulasan Pengguna</h3>
             ${TESTIMONIALS.slice(0, 2).map(t => `
               <div style="padding:8px 0;border-bottom:1px solid #f1e9db;">
-                <div class="stars">${"★".repeat(Math.round(t.rating))}</div>
+                <div class="stars">${icon("star", 14).repeat(Math.round(t.rating))}</div>
                 <div style="font-size:0.88rem;margin:4px 0;">"${t.text}"</div>
                 <div style="font-size:0.78rem;color:var(--ink-soft);">${t.name} &middot; ${t.city}</div>
               </div>
@@ -70,8 +70,8 @@
           <div class="card">
             <div class="price-line">${formatRupiah(h.rate)} <small>/ jam</small></div>
             <p style="color:var(--ink-soft);font-size:0.82rem;margin:4px 0 14px;">+ biaya layanan &amp; biaya platform dihitung otomatis saat booking</p>
-            <a href="booking.html?helper=${h.id}" class="btn btn-primary btn-block">📅 Book Now</a>
-            <button class="btn btn-outline btn-block" style="margin-top:10px;" onclick="showToast('Simulasi: fitur chat belum aktif di preview ini')">💬 Chat Helper</button>
+            <a href="booking.html?helper=${h.id}" class="btn btn-primary btn-block">${icon("calendar", 16)} Book Now</a>
+            <button class="btn btn-outline btn-block" style="margin-top:10px;" onclick="showToast('Simulasi: fitur chat belum aktif di preview ini')">${icon("chat", 16)} Chat Helper</button>
           </div>
         </div>
       </div>

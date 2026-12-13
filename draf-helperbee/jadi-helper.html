@@ -11,7 +11,7 @@
 <div id="header"></div>
 
 <div class="wrap page-head">
-  <h1>Daftar Jadi Helper 🐝</h1>
+  <h1>Daftar Jadi Helper</h1>
   <p>Gabung jadi nanny, pembantu, PA, atau helper serba bisa bersama HelperBee. Formulir ini simulasi preview.</p>
 </div>
 
@@ -46,12 +46,12 @@
       </div>
       <div class="form-row">
         <label>Upload Foto KTP</label>
-        <div class="upload-box" id="uploadKtp">📄 Klik untuk upload foto KTP (simulasi)</div>
+        <div class="upload-box" id="uploadKtp"><svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> Klik untuk upload foto KTP (simulasi)</div>
         <input type="file" id="fileKtp" accept="image/*" style="display:none;">
       </div>
       <div class="form-row">
         <label>Upload Foto Selfie</label>
-        <div class="upload-box" id="uploadSelfie">🤳 Klik untuk upload foto selfie (simulasi)</div>
+        <div class="upload-box" id="uploadSelfie"><svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> Klik untuk upload foto selfie (simulasi)</div>
         <input type="file" id="fileSelfie" accept="image/*" style="display:none;">
       </div>
       <button type="submit" class="btn btn-primary btn-block">Kirim Pendaftaran</button>
@@ -59,7 +59,7 @@
   </div>
 
   <div class="form-card success-box" id="successWrap" style="display:none;">
-    <div class="emoji">🐝✅</div>
+    <div class="emoji"><svg class="icon-svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--orange-dark)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
     <h2>Pendaftaran Diterima!</h2>
     <p style="color:var(--ink-soft);">Simulasi preview: tim HelperBee akan meninjau data dan menghubungimu dalam 1x24 jam.</p>
     <a href="index.html" class="btn btn-primary">Kembali ke Beranda</a>
@@ -82,7 +82,7 @@
   });
 
   document.getElementById("catCheckbox").innerHTML = CATEGORIES.map(c => `
-    <label><input type="checkbox" value="${c.id}"> ${c.icon} ${c.name}</label>
+    <label><input type="checkbox" value="${c.id}"> ${icon(c.icon, 15)} ${c.name}</label>
   `).join("");
 
   function wireUpload(boxId, inputId, label) {
@@ -91,7 +91,7 @@
     box.addEventListener("click", () => input.click());
     input.addEventListener("change", () => {
       if (input.files.length) {
-        box.textContent = "✅ " + input.files[0].name + " terpilih";
+        box.innerHTML = icon("checkCircle", 15) + " " + input.files[0].name + " terpilih";
         box.classList.add("filled");
       }
     });

@@ -15,6 +15,7 @@
 }
 
 * { box-sizing: border-box; }
+.icon-svg { vertical-align: -0.2em; flex-shrink: 0; }
 
 html, body {
   margin: 0;

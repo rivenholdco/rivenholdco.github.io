@@ -20,12 +20,25 @@ function hargaBuybackItem(item, hargaEmas) {
   return Math.round(item.berat * hargaEmas[item.kadar] * (1 - POTONGAN_BUYBACK));
 }
 
-// Foto contoh per jenis perhiasan (Unsplash, bukan barang asli toko).
+// Foto contoh per jenis perhiasan (Unsplash, bukan barang asli toko). Dipakai kalau item tidak punya foto sendiri di PHOTO_ITEM.
 const PHOTO_JENIS = {
   Cincin: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=500&q=70&auto=format",
   Kalung: "https://images.unsplash.com/photo-1599643477877-530eb83abc8e?w=500&q=70&auto=format",
   Gelang: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=500&q=70&auto=format",
 };
+
+// Foto berbeda per item (kode), supaya item sejenis tidak tampil dengan foto yang sama persis.
+const PHOTO_ITEM = {
+  "EMS-1002": "https://images.unsplash.com/photo-1543294001-f7cd5d7fb516?w=500&q=70&auto=format",
+  "EMS-1007": "https://images.unsplash.com/photo-1611955167811-4711904bb9f8?w=500&q=70&auto=format",
+  "EMS-1004": "https://images.unsplash.com/photo-1722410180687-b05b50922362?w=500&q=70&auto=format",
+  "EMS-1008": "https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=500&q=70&auto=format",
+  "EMS-1006": "https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=500&q=70&auto=format",
+};
+
+function fotoItem(it) {
+  return PHOTO_ITEM[it.kode] || PHOTO_JENIS[it.jenis];
+}
 
 const STATUS_LABEL = { ada: "Tersedia", terjual: "Terjual" };
 

@@ -82,9 +82,9 @@
       <div class="form-row" style="margin-top:16px;">
         <label>Metode Pembayaran (simulasi)</label>
         <div class="pay-grid" id="payGrid">
-          <div class="pay-btn" data-pay="Transfer Bank">🏦 Transfer Bank</div>
-          <div class="pay-btn" data-pay="QRIS">🔳 QRIS</div>
-          <div class="pay-btn" data-pay="E-Wallet">📱 E-Wallet</div>
+          <div class="pay-btn" data-pay="Transfer Bank"><svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10l10-6 10 6"/><path d="M2 20h20"/><line x1="4" y1="20" x2="4" y2="10"/><line x1="8" y1="20" x2="8" y2="10"/><line x1="12" y1="20" x2="12" y2="10"/><line x1="16" y1="20" x2="16" y2="10"/><line x1="20" y1="20" x2="20" y2="10"/></svg> Transfer Bank</div>
+          <div class="pay-btn" data-pay="QRIS"><svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/><rect x="18" y="18" width="3" height="3"/><rect x="18" y="14" width="3" height="3"/><rect x="14" y="18" width="3" height="3"/></svg> QRIS</div>
+          <div class="pay-btn" data-pay="E-Wallet"><svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> E-Wallet</div>
         </div>
       </div>
     </div>
@@ -97,7 +97,7 @@
   <!-- Step 5: Sukses -->
   <div class="step-panel" id="stepSukses">
     <div class="card success-box">
-      <div class="emoji">🐝✅</div>
+      <div class="emoji"><svg class="icon-svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--orange-dark)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
       <h2>Booking Berhasil (Simulasi)!</h2>
       <p style="color:var(--ink-soft);">Ini adalah simulasi preview, tidak ada pembayaran sungguhan yang diproses.</p>
       <div class="code" id="bookingCode"></div>
@@ -132,7 +132,7 @@
   function renderStepsBar() {
     document.getElementById("stepsBar").innerHTML = STEP_LABELS.map((label, i) => `
       <div class="step-dot ${i === currentStep ? "active" : ""} ${i < currentStep ? "done" : ""}">
-        <div class="num">${i < currentStep ? "✓" : i + 1}</div>
+        <div class="num">${i < currentStep ? icon("check", 14) : i + 1}</div>
         ${label}
       </div>
     `).join("");
@@ -158,8 +158,8 @@
         <div class="top">
           ${avatarHtml(h)}
           <div>
-            <div class="name-row"><strong>${h.name}</strong> ${h.verified ? '<span class="badge-verified">✔ Terverifikasi</span>' : ""}</div>
-            <div class="meta">${cat.icon} ${cat.name} &middot; ${h.city}</div>
+            <div class="name-row"><strong>${h.name}</strong> ${h.verified ? `<span class="badge-verified">${icon("checkCircle", 13)} Terverifikasi</span>` : ""}</div>
+            <div class="meta">${icon(cat.icon, 16)} ${cat.name} &middot; ${h.city}</div>
           </div>
         </div>
         <div class="rate">${formatRupiah(h.rate)}/jam</div>

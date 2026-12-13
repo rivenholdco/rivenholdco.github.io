@@ -32,7 +32,7 @@
 
   <div class="helper-grid" id="helperGrid"></div>
   <div class="empty-state" id="emptyState" style="display:none;">
-    <p>😕 Tidak ada helper yang cocok dengan filter ini.</p>
+    <p><svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg> Tidak ada helper yang cocok dengan filter ini.</p>
   </div>
 </div>
 
@@ -51,7 +51,7 @@
   CATEGORIES.forEach(c => {
     const opt = document.createElement("option");
     opt.value = c.id;
-    opt.textContent = c.icon + " " + c.name;
+    opt.textContent = c.name;
     fCategory.appendChild(opt);
   });
   CITIES.forEach(city => {
@@ -67,7 +67,7 @@
 
   function updateTitle() {
     const cat = categoryById(fCategory.value);
-    document.getElementById("pageTitle").textContent = cat ? `${cat.icon} ${cat.name}` : "Semua Helper";
+    document.getElementById("pageTitle").innerHTML = cat ? `${icon(cat.icon, 24)} ${cat.name}` : "Semua Helper";
     document.getElementById("pageSub").textContent = cat ? cat.desc : "Pilih kategori, kota, atau cari nama helper yang kamu butuhkan.";
   }
 

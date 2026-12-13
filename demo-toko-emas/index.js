@@ -67,7 +67,7 @@
       return (
         '<div class="item-card" data-kode="' + it.kode + '">' +
           '<div class="thumb">' +
-            '<img src="' + PHOTO_JENIS[it.jenis] + '" alt="' + it.jenis + ' ' + it.kadar + '">' +
+            '<img src="' + fotoItem(it) + '" alt="' + it.jenis + ' ' + it.kadar + '">' +
             '<span class="badge ' + it.status + '">' + STATUS_LABEL[it.status] + '</span>' +
           '</div>' +
           '<div class="body">' +
@@ -88,7 +88,7 @@
     const harga = hargaJualItem(it, hargaEmas);
     document.getElementById("detailNama").textContent = it.jenis + " " + it.kadar + " (" + it.kode + ")";
     document.getElementById("detailBody").innerHTML =
-      '<img src="' + PHOTO_JENIS[it.jenis] + '" alt="' + it.jenis + '" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius);margin-bottom:12px;">' +
+      '<img src="' + fotoItem(it) + '" alt="' + it.jenis + '" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius);margin-bottom:12px;">' +
       row("Status", '<span class="badge ' + it.status + '">' + STATUS_LABEL[it.status] + '</span>') +
       row("Berat", it.berat + " gram") +
       row("Kadar", it.kadar) +

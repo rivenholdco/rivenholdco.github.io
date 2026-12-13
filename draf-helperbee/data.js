@@ -1,16 +1,16 @@
 // Data contoh (fiktif) untuk preview HelperBee. Tidak ada data asli pengguna.
 
 const CATEGORIES = [
-  { id: "nanny-harian", name: "Nanny Harian/Jam", icon: "👶", desc: "Jaga anak harian atau per jam di rumah." },
-  { id: "nanny-trip", name: "Nanny Untuk Trip", icon: "🧸", desc: "Nanny yang ikut mendampingi saat liburan/perjalanan." },
-  { id: "pembantu-harian", name: "Pembantu Harian/Jam", icon: "🧹", desc: "Bantu bersih-bersih dan pekerjaan rumah harian." },
-  { id: "pembantu-tetap", name: "Pembantu Tetap", icon: "🏡", desc: "Asisten rumah tangga tinggal/kerja tetap." },
-  { id: "pa-harian", name: "PA Harian/Jam", icon: "💼", desc: "Personal assistant untuk urusan harian Anda." },
-  { id: "pa-luar", name: "PA Luar Kota/Luar Negeri", icon: "🧳", desc: "PA yang siap mendampingi ke luar kota/negeri." },
-  { id: "helper-serba", name: "Helper Serba Bisa", icon: "🤝", desc: "Bantuan serbaguna untuk kebutuhan campuran." },
-  { id: "travel-umroh", name: "Travel & Umroh", icon: "🕋", desc: "Pendamping perjalanan wisata dan umroh." },
-  { id: "bride", name: "Bride Assistant", icon: "💍", desc: "Asisten pribadi mempelai di hari pernikahan." },
-  { id: "jastip", name: "Jastip Antar Negara/Kota", icon: "🛍️", desc: "Titip beli barang antar kota maupun luar negeri." },
+  { id: "nanny-harian", name: "Nanny Harian/Jam", icon: "baby", desc: "Jaga anak harian atau per jam di rumah." },
+  { id: "nanny-trip", name: "Nanny Untuk Trip", icon: "suitcase", desc: "Nanny yang ikut mendampingi saat liburan/perjalanan." },
+  { id: "pembantu-harian", name: "Pembantu Harian/Jam", icon: "broom", desc: "Bantu bersih-bersih dan pekerjaan rumah harian." },
+  { id: "pembantu-tetap", name: "Pembantu Tetap", icon: "home", desc: "Asisten rumah tangga tinggal/kerja tetap." },
+  { id: "pa-harian", name: "PA Harian/Jam", icon: "briefcase", desc: "Personal assistant untuk urusan harian Anda." },
+  { id: "pa-luar", name: "PA Luar Kota/Luar Negeri", icon: "suitcase", desc: "PA yang siap mendampingi ke luar kota/negeri." },
+  { id: "helper-serba", name: "Helper Serba Bisa", icon: "users", desc: "Bantuan serbaguna untuk kebutuhan campuran." },
+  { id: "travel-umroh", name: "Travel & Umroh", icon: "compass", desc: "Pendamping perjalanan wisata dan umroh." },
+  { id: "bride", name: "Bride Assistant", icon: "heart", desc: "Asisten pribadi mempelai di hari pernikahan." },
+  { id: "jastip", name: "Jastip Antar Negara/Kota", icon: "bag", desc: "Titip beli barang antar kota maupun luar negeri." },
 ];
 
 const CITIES = ["Yogyakarta", "Jakarta", "Bandung", "Surabaya"];
