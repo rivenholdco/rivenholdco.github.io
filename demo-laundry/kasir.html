@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kasir — Laundry Kita (DEMO)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app wide">
+  <div class="demo-banner no-print">DEMO — DATA CONTOH, BUKAN USAHA SEBENARNYA</div>
+
+  <header class="brand no-print">
+    <div class="logo">🧺</div>
+    <div>
+      <h1>Laundry Kita</h1>
+      <span class="tag">Kasir — Terima Cucian</span>
+    </div>
+    <a class="nav-link" href="admin.html">Panel Admin &rarr;</a>
+  </header>
+
+  <div class="kasir-grid no-print">
+    <div class="card">
+      <h2>Terima Cucian Baru</h2>
+      <p class="sub">Isi data pelanggan dan cucian, lalu buat nota</p>
+
+      <label class="field" for="inNama">Nama Pelanggan</label>
+      <input type="text" id="inNama" placeholder="Cth: Rina Wulandari">
+      <label class="field" for="inTelp">No. WhatsApp</label>
+      <input type="tel" id="inTelp" placeholder="Cth: 0812-3456-7890">
+
+      <label class="field">Jenis Cucian</label>
+      <div class="chip-row" id="chipJenis">
+        <div class="chip selected" data-jenis="kiloan">Kiloan</div>
+        <div class="chip" data-jenis="satuan">Satuan</div>
+      </div>
+
+      <label class="field">Layanan</label>
+      <div class="chip-row" id="chipLayanan">
+        <div class="chip selected" data-layanan="reguler">Reguler</div>
+        <div class="chip" data-layanan="express">Express</div>
+      </div>
+
+      <div id="kiloanBox">
+        <label class="field" for="inBerat">Berat (kg)</label>
+        <input type="number" id="inBerat" min="1" step="0.5" value="1">
+      </div>
+
+      <div id="satuanBox" style="display:none;">
+        <label class="field">Pilih Item</label>
+        <div id="satuanList"></div>
+        <label class="field" for="inJumlah">Jumlah</label>
+        <input type="number" id="inJumlah" min="1" step="1" value="1">
+      </div>
+
+      <div class="total-preview" id="totalPreview"></div>
+      <button class="btn" id="btnBuatNota" disabled>Buat Nota</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="notaOverlay">
+  <div class="modal-box">
+    <button type="button" class="modal-close no-print" id="btnCloseNota">&times;</button>
+    <h2 id="notaTitle">Nota</h2>
+    <pre class="invoice-text" id="notaText"></pre>
+    <div class="no-print">
+      <button class="btn" id="btnCetakNota">Cetak Nota</button>
+      <a class="btn wa" id="btnWaNota" href="#" target="_blank" rel="noopener">Kirim ke WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="kasir.js"></script>
+</body>
+</html>

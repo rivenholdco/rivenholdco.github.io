@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laundry Kita — Cek Status Cucian (DEMO)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <div class="demo-banner">DEMO — DATA CONTOH, BUKAN USAHA SEBENARNYA</div>
+
+  <header class="brand">
+    <div class="logo">🧺</div>
+    <div>
+      <h1>Laundry Kita</h1>
+      <span class="tag">Cek Status Cucian</span>
+    </div>
+  </header>
+
+  <div class="card">
+    <h2>Masukkan Nomor Nota</h2>
+    <p class="sub">Nomor nota ada di struk yang diberikan kasir, cth: LDY-SEED1</p>
+    <input type="text" id="inKode" placeholder="Cth: LDY-SEED1">
+    <button class="btn" id="btnCek">Cek Status</button>
+  </div>
+
+  <div class="card" id="hasilCard" style="display:none;"></div>
+
+  <div class="footer-note">
+    Demo dibuat oleh Rivenhold &middot; <a href="kasir.html">Kasir</a> &middot; <a href="admin.html">Panel Admin</a>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

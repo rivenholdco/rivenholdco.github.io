@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel Admin — Laundry Kita (DEMO)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app wide">
+  <div class="demo-banner">DEMO — DATA CONTOH, BUKAN USAHA SEBENARNYA</div>
+
+  <header class="brand">
+    <div class="logo">🧺</div>
+    <div>
+      <h1>Laundry Kita</h1>
+      <span class="tag">Panel Admin</span>
+    </div>
+    <a class="nav-link" href="kasir.html">Kasir &rarr;</a>
+  </header>
+
+  <div class="card">
+    <h2>Rekap Pendapatan Hari Ini</h2>
+    <div class="rekap-grid" id="rekapGrid"></div>
+  </div>
+
+  <div class="card">
+    <h2>Daftar Cucian</h2>
+    <div class="tab-row" id="tabRow"></div>
+    <div class="cuci-table-wrap" style="overflow-x:auto;">
+      <table class="cuci-table">
+        <thead><tr><th>Kode</th><th>Pelanggan</th><th>Cucian</th><th>Total</th><th>Estimasi</th><th>Status</th><th></th></tr></thead>
+        <tbody id="tbodyCuci"></tbody>
+      </table>
+    </div>
+    <div class="cuci-cards" id="cuciCards"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
