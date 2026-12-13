@@ -52,6 +52,8 @@ const NAV_LINKS = [
 function renderChrome(active) {
   const header = document.getElementById("header");
   const footer = document.getElementById("footer");
+  header.className = "site-header";
+  footer.className = "site-footer";
 
   const navHtml = NAV_LINKS.map(
     l => `<a href="${l.href}"${l.key === active ? ' style="color:var(--orange-dark)"' : ""}>${l.label}</a>`
