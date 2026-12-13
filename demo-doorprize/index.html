@@ -3,597 +3,609 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doorprize Event 3 Hari (DEMO) - Gebyar Akhir Tahun 2026</title>
-<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" onerror="window.__qrFailed=true"></script>
+<title>Undian Doorprize - Gebyar Akhir Tahun 2026 (Demo Rivenhold)</title>
+<meta name="description" content="Contoh aplikasi data peserta dan undian doorprize untuk acara 3 hari: check-in per hari, undian per hari, pemenang tidak dobel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <style>
 :root{
-  --ink:#1f2430; --ink2:#5a6478; --bg:#f4f3ef; --card:#ffffff;
-  --gold:#b8872b; --gold-deep:#8a660f; --ok:#2e8b57; --danger:#c0392b;
-  --border:#e4ddcf; --radius:12px;
+  --paper:#FAF8F3; --white:#FFFFFF; --ink:#0E2240; --muted:#5E6878; --line:#E6E1D6;
+  --gold:#B08A3E; --gold-soft:#E9D9B4; --night:#0B1B33; --night-2:#132A4A; --ok:#1F5C4A; --bad:#8C1D2C;
+  --serif:"Fraunces",Georgia,serif; --sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
-*{box-sizing:border-box;}
-body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);}
-.app{max-width:760px;margin:0 auto;padding:12px 12px 60px;}
-.demo-banner{background:#ffcf40;color:#4a3200;text-align:center;font-weight:700;font-size:11px;letter-spacing:.4px;padding:5px 8px;border-radius:8px;margin-bottom:10px;}
-header.brand{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
-header.brand .logo{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-deep));display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;flex-shrink:0;}
-header.brand h1{font-size:17px;margin:0;}
-header.brand .tag{font-size:12px;color:var(--ink2);}
-nav.tabs{display:flex;gap:4px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px;}
-nav.tabs button{flex:0 0 auto;border:1px solid var(--border);background:var(--card);color:var(--ink2);padding:8px 12px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;}
-nav.tabs button.active{background:var(--ink);color:#fff;border-color:var(--ink);}
-section.tab{display:none;}
-section.tab.active{display:block;}
-.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:12px;}
-.card h2{font-size:15px;margin:0 0 10px;}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
-.row > *{flex:1 1 140px;}
-input[type=text],input[type=number],textarea,select{width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;}
-textarea{min-height:80px;resize:vertical;}
-label{font-size:12px;color:var(--ink2);display:block;margin-bottom:3px;}
-.btn{background:var(--ink);color:#fff;border:none;padding:9px 14px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;}
-.btn.gold{background:var(--gold);}
-.btn.ok{background:var(--ok);}
-.btn.danger{background:var(--danger);}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--border);}
-.btn:disabled{opacity:.45;cursor:not-allowed;}
-.btn-sm{padding:5px 9px;font-size:12px;border-radius:6px;}
-table{width:100%;border-collapse:collapse;font-size:12.5px;}
-th,td{padding:6px 5px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle;}
-th{color:var(--ink2);font-size:11px;text-transform:uppercase;letter-spacing:.3px;}
-.table-wrap{overflow-x:auto;}
-.pill{display:inline-block;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700;}
-.pill.yes{background:#e4f5ea;color:var(--ok);}
-.pill.no{background:#f1f0ec;color:var(--ink2);}
-.pill.win{background:#fdf0da;color:var(--gold-deep);}
-.qrbox{width:36px;height:36px;}
-.qrbox canvas,.qrbox img{width:36px!important;height:36px!important;}
-.qrfallback{font-family:monospace;font-size:10px;background:#f1f0ec;padding:3px 4px;border-radius:4px;}
-.day-switch{display:flex;gap:6px;margin-bottom:10px;}
-.day-switch button{flex:1;padding:9px 4px;border-radius:8px;border:1px solid var(--border);background:var(--card);font-size:12.5px;font-weight:600;cursor:pointer;}
-.day-switch button.active{background:var(--gold);color:#fff;border-color:var(--gold);}
-.hadiah-day{border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:10px;}
-.hadiah-day h3{font-size:13px;margin:0 0 8px;}
-.hadiah-item{display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:13px;}
-.hadiah-item .nm{flex:1;}
-.hadiah-item .sisa{font-size:11px;color:var(--ink2);}
-.stage{background:#161a24;color:#fff;border-radius:var(--radius);padding:22px 14px;text-align:center;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;}
-.stage .label{font-size:12px;letter-spacing:1px;color:#d9c48a;text-transform:uppercase;margin-bottom:6px;}
-.stage .prize{font-size:16px;color:#fff;margin-bottom:14px;font-weight:600;}
-.stage .roller{font-size:30px;font-weight:800;color:#fff;min-height:70px;display:flex;align-items:center;justify-content:center;word-break:break-word;}
-.stage .roller small{display:block;font-size:14px;font-weight:500;color:#d9c48a;margin-top:4px;}
-body.fs-mode nav.tabs,body.fs-mode .no-fs{display:none!important;}
-body.fs-mode .app{max-width:none;padding:24px;}
-body.fs-mode .stage{min-height:70vh;}
-body.fs-mode .stage .roller{font-size:54px;}
-body.fs-mode .stage .prize{font-size:24px;}
-.confetti-piece{position:fixed;top:-12px;width:9px;height:14px;z-index:999;pointer-events:none;border-radius:2px;}
-.empty{color:var(--ink2);font-size:13px;padding:10px 0;}
-.footer-note{text-align:center;font-size:11px;color:var(--ink2);margin-top:18px;}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.55 var(--sans);overflow-x:hidden}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;margin:0}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.eyebrow{display:block;font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.muted{color:var(--muted)}
+
+/* strip + nav */
+.demo-strip{background:var(--night);color:#C3CCDA;font:500 12.5px/30px var(--sans);text-align:center;padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav{position:sticky;top:0;z-index:20;background:rgba(250,248,243,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand svg{flex:none}
+.brand b{display:block;font:600 18px/1.1 var(--serif);white-space:nowrap}
+.brand small{display:block;font:500 12.5px/1.3 var(--sans);color:var(--muted);letter-spacing:.03em;margin-top:3px}
+.tabs{display:flex;gap:4px;margin-left:auto}
+.tabs button{background:none;border:0;padding:10px 14px;font-weight:600;font-size:14.5px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button:hover{color:var(--ink)}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--gold)}
+
+/* day picker */
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:32px 0 24px}
+.day{background:var(--white);border:1px solid var(--line);border-radius:4px;padding:14px 16px;text-align:left;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.day:hover{border-color:#cfc6b2}
+.day .d{font:600 26px/1 var(--serif)}
+.day .w{display:block;font-size:13px;color:var(--muted);margin-top:6px}
+.day .t{display:block;font:600 11.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.day.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.day.on .t{color:var(--gold)}
+
+/* views */
+.view{display:none;padding-bottom:64px}
+.view.on{display:block}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:32px 0 20px}
+.head h2{font-size:clamp(26px,3.4vw,34px);line-height:1.15}
+.head p{margin-top:6px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:4px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-weight:600;font-size:14.5px;cursor:pointer;transition:background .2s,opacity .2s;text-decoration:none}
+.btn:hover{background:#18335c}
+.btn.gold{background:var(--gold);border-color:var(--gold)}
+.btn.gold:hover{background:#9a7733}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.line:hover{background:rgba(14,34,64,.05)}
+.btn.sm{min-height:38px;padding:0 14px;font-size:13.5px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.link{background:none;border:0;padding:0;color:var(--muted);font-size:13.5px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.link:hover{color:var(--bad)}
+
+/* stage */
+.draw{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}
+.stage{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,var(--night-2) 0%,var(--night) 70%);color:#fff;border-radius:4px;min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 28px}
+.stage::before{content:"";position:absolute;inset:14px;border:1px solid rgba(233,217,180,.22);border-radius:2px;pointer-events:none}
+.stage .eyebrow{color:var(--gold-soft)}
+.stage .prize{font:400 clamp(20px,2.6vw,28px)/1.25 var(--serif);color:#E7ECF3;margin-top:14px;max-width:24ch}
+.stage .name{font:600 clamp(36px,6vw,68px)/1.05 var(--serif);margin-top:30px;min-height:1.1em;max-width:16ch;word-break:break-word}
+.stage .num{font:600 13px/1 var(--sans);letter-spacing:.22em;color:var(--gold-soft);margin-top:16px;min-height:13px}
+.stage .note{font-size:13.5px;color:#9FB0C8;margin-top:30px}
+.stage.rolling .name{color:#C9D3E2}
+.stage.won .name{color:#fff}
+.stage .rule{width:56px;height:1px;background:var(--gold);margin:22px auto 0;opacity:.8}
+.result{display:none;gap:12px;margin-top:16px;flex-wrap:wrap}
+.result.on{display:flex}
+.result .btn{flex:1 1 200px}
+.side{background:var(--white);border:1px solid var(--line);border-radius:4px;padding:20px}
+.side h3{font-size:18px}
+.prizes{display:grid;gap:8px;margin:14px 0 18px}
+.prize-opt{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:12px 14px;cursor:pointer}
+.prize-opt b{font-weight:600;font-size:14.5px}
+.prize-opt span{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.prize-opt.on{border-color:var(--ink);background:var(--white);box-shadow:inset 0 0 0 1px var(--ink)}
+.prize-opt:disabled{opacity:.45;cursor:not-allowed}
+.side .btn{width:100%}
+.side .sub{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+.opt{display:flex;gap:10px;align-items:flex-start;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted);cursor:pointer}
+.opt input{margin-top:3px;accent-color:var(--ink)}
+.today{margin-top:24px}
+.today h3{font-size:18px;margin-bottom:10px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.stat{background:var(--white);border:1px solid var(--line);border-radius:4px;padding:14px 16px}
+.stat b{display:block;font:600 26px/1 var(--serif)}
+.stat span{display:block;font-size:12.5px;color:var(--muted);margin-top:6px}
+
+/* lists */
+.panel{background:var(--white);border:1px solid var(--line);border-radius:4px}
+.search{display:flex;gap:10px;padding:16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.search input{flex:1 1 220px;min-height:46px;border:1px solid var(--line);border-radius:4px;padding:0 14px;background:var(--paper)}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.rows li:last-child{border-bottom:0}
+.rows .no{font:600 13px/1 var(--sans);letter-spacing:.08em;color:var(--muted)}
+.rows .nm{font-weight:600}
+.rows .ct{display:block;font-size:13px;color:var(--muted)}
+.rows .act{display:flex;gap:12px;align-items:center}
+.dots{display:inline-flex;gap:6px;margin-right:6px}
+.dots i{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);font:600 10px/20px var(--sans);font-style:normal;text-align:center;color:var(--muted)}
+.dots i.y{background:var(--ink);border-color:var(--ink);color:#fff}
+.tag{display:inline-block;font:600 11.5px/1 var(--sans);letter-spacing:.04em;padding:6px 9px;border-radius:999px;background:#F3EBDA;color:#7A5D22;white-space:nowrap}
+.chk{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap}
+.chk.y{background:var(--ok);border-color:var(--ok);color:#fff}
+.progress{height:6px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:12px}
+.progress i{display:block;height:100%;background:var(--ink);transition:width .3s}
+.empty{padding:28px 16px;text-align:center;color:var(--muted)}
+.more{padding:12px 16px;text-align:center;border-top:1px solid var(--line)}
+
+/* forms */
+details.box{background:var(--white);border:1px solid var(--line);border-radius:4px;margin-bottom:16px}
+details.box summary{cursor:pointer;padding:16px 18px;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+details.box summary::-webkit-details-marker{display:none}
+details.box summary::after{content:"+";font-weight:400;color:var(--muted)}
+details.box[open] summary::after{content:"-"}
+details.box .in{padding:0 18px 18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+.field label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.field input,textarea{width:100%;min-height:46px;border:1px solid var(--line);border-radius:4px;padding:0 14px;background:var(--paper)}
+textarea{min-height:110px;padding:12px 14px;resize:vertical}
+
+/* prizes per day */
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.col{background:var(--white);border:1px solid var(--line);border-radius:4px;padding:18px}
+.col h3{font-size:19px}
+.col .eyebrow{margin-bottom:6px}
+.plist{list-style:none;padding:0;margin:14px 0}
+.plist li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.plist li span{color:var(--muted);font-size:13px;white-space:nowrap}
+.addp{display:grid;grid-template-columns:1fr 64px;gap:8px}
+.addp input{min-height:40px;border:1px solid var(--line);border-radius:4px;padding:0 10px;background:var(--paper);width:100%}
+.addp .btn{grid-column:1/-1}
+
+/* recap */
+.recap h3{font-size:20px;margin:28px 0 10px}
+.recap .rows li{grid-template-columns:56px 1fr auto}
+
+/* modal card */
+.modal{position:fixed;inset:0;background:rgba(11,27,51,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal.on{display:flex}
+.card{background:var(--white);width:100%;max-width:340px;border-radius:4px;padding:28px;text-align:center;position:relative}
+.card .eyebrow{margin-bottom:8px}
+.card h3{font-size:24px}
+.card .qr{display:flex;justify-content:center;margin:22px 0 12px}
+.card .qr img,.card .qr canvas{width:170px!important;height:170px!important}
+.card .big{font:600 30px/1 var(--serif);letter-spacing:.06em}
+.card .x{position:absolute;top:10px;right:12px;background:none;border:0;font-size:22px;color:var(--muted);cursor:pointer;line-height:1}
+.card .btns{display:flex;gap:10px;margin-top:20px}
+.card .btns .btn{flex:1}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:4px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:all .25s;z-index:60;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:13.5px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--ink);font-weight:600;text-decoration:none}
+
+.spark{position:absolute;width:2px;height:12px;background:var(--gold-soft);top:-14px;pointer-events:none;border-radius:1px}
+
+/* projector mode */
+body.proj .demo-strip,body.proj .nav,body.proj .days,body.proj .side,body.proj .today,body.proj footer,body.proj .head{display:none!important}
+body.proj .wrap{max-width:none;padding:0}
+body.proj .draw{display:block}
+body.proj .stage{min-height:100vh;border-radius:0}
+body.proj .stage .name{font-size:clamp(56px,9vw,120px)}
+body.proj .result{position:fixed;left:0;right:0;bottom:24px;justify-content:center;padding:0 24px}
+body.proj .result .btn{flex:0 1 260px}
+.proj-hint{display:none}
+body.proj .proj-hint{display:block;position:fixed;bottom:12px;left:0;right:0;text-align:center;font-size:12px;color:#6F82A0}
+
+@media (max-width:900px){
+  .draw{grid-template-columns:1fr}
+  .cols{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .wrap{padding:0 16px}
+  .nav .wrap{flex-wrap:wrap;gap:0;padding-top:12px}
+  .tabs{margin:8px -16px 0;padding:0 8px;width:calc(100% + 32px);overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{padding:10px 12px}
+  .days{gap:8px;margin-top:20px}
+  .day{padding:12px}
+  .day .d{font-size:21px}
+  .day .t{font-size:10.5px;letter-spacing:.08em}
+  .stage{min-height:340px;padding:40px 20px}
+  .stats{gap:8px}
+  .stat{padding:12px}
+  .stat b{font-size:21px}
+  .grid2{grid-template-columns:1fr}
+  .rows li{grid-template-columns:44px 1fr;row-gap:10px}
+  .rows .act{grid-column:2;justify-content:flex-start;flex-wrap:wrap}
+}
 @media print{
-  .no-print{display:none!important;}
-  body{background:#fff;}
+  .demo-strip,.nav,.days,footer,.no-print,.search,.modal{display:none!important}
+  body{background:#fff}
+  .view{display:none!important}
+  #v-rekap{display:block!important}
 }
 </style>
 </head>
 <body>
-<div class="app">
-  <div class="demo-banner no-print">DEMO - DATA CONTOH, BUKAN EVENT SEBENARNYA</div>
 
-  <header class="brand no-fs no-print">
-    <div class="logo">&#127881;</div>
-    <div>
-      <h1>Doorprize Event 3 Hari</h1>
-      <span class="tag">Gebyar Akhir Tahun 2026 &middot; 17-19 Des</span>
+<div class="demo-strip">Demo oleh Rivenhold &middot; nama event dan peserta fiktif</div>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="#B08A3E" stroke-width="1.5"/><text x="20" y="25.5" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="15" fill="#0E2240">GA</text></svg>
+      <span><b>Gebyar Akhir Tahun</b><small>17-19 Desember 2026</small></span>
     </div>
-  </header>
+    <nav class="tabs" aria-label="Menu">
+      <button data-v="undian" class="on">Undian</button>
+      <button data-v="checkin">Check-in</button>
+      <button data-v="peserta">Peserta</button>
+      <button data-v="hadiah">Hadiah</button>
+      <button data-v="rekap">Rekap</button>
+    </nav>
+  </div>
+</header>
 
-  <nav class="tabs no-fs no-print">
-    <button data-tab="peserta" onclick="showTab('peserta')">Peserta</button>
-    <button data-tab="checkin" onclick="showTab('checkin')">Check-in</button>
-    <button data-tab="hadiah" onclick="showTab('hadiah')">Hadiah</button>
-    <button data-tab="undian" onclick="showTab('undian')">Undian</button>
-    <button data-tab="rekap" onclick="showTab('rekap')">Rekap</button>
-  </nav>
+<main class="wrap">
+  <div class="days" id="days" role="tablist" aria-label="Pilih hari"></div>
 
-  <!-- PESERTA -->
-  <section class="tab" id="tab-peserta">
-    <div class="card no-print">
-      <h2>Tambah Peserta</h2>
-      <div class="row">
-        <div><label>Nama</label><input type="text" id="pNama" placeholder="Nama peserta"></div>
-        <div><label>No HP / ID</label><input type="text" id="pKontak" placeholder="08xx... (opsional)"></div>
+  <!-- UNDIAN -->
+  <section class="view on" id="v-undian">
+    <div class="draw">
+      <div>
+        <div class="stage" id="stage">
+          <span class="eyebrow" id="stEyebrow">Undian Hari 1</span>
+          <p class="prize" id="stPrize">Pilih hadiah, lalu mulai undian</p>
+          <div class="rule"></div>
+          <p class="name" id="stName">&nbsp;</p>
+          <p class="num" id="stNum"></p>
+          <p class="note" id="stNote"></p>
+        </div>
+        <div class="result" id="result">
+          <button class="btn gold" id="btnSah">Sahkan pemenang</button>
+          <button class="btn line" id="btnUlang">Tidak hadir, undi ulang</button>
+        </div>
+        <p class="proj-hint">Tekan spasi untuk mengundi &middot; Esc untuk keluar</p>
+        <div class="stats">
+          <div class="stat"><b id="sHadir">0</b><span>hadir &amp; berhak ikut</span></div>
+          <div class="stat"><b id="sSisa">0</b><span>hadiah tersisa</span></div>
+          <div class="stat"><b id="sMenang">0</b><span>pemenang hari ini</span></div>
+        </div>
       </div>
-      <button class="btn gold" onclick="tambahPesertaManual()">Tambah Peserta</button>
+      <aside class="side">
+        <h3>Hadiah hari ini</h3>
+        <div class="prizes" id="prizeOpts"></div>
+        <button class="btn" id="btnUndi">Mulai undian</button>
+        <div class="sub">
+          <button class="link" id="btnProj" style="text-decoration:none;color:var(--ink)">Tampilkan di proyektor</button>
+        </div>
+        <label class="opt"><input type="checkbox" id="optLagi"> Pemenang hari sebelumnya boleh ikut lagi. Kalau tidak dicentang, satu orang hanya bisa menang sekali selama 3 hari.</label>
+      </aside>
     </div>
-
-    <div class="card no-print">
-      <h2>Impor Daftar (tempel atau CSV)</h2>
-      <p style="font-size:12px;color:var(--ink2);margin:0 0 6px;">Satu baris per peserta: <code>Nama, No HP</code>. No HP boleh dikosongkan.</p>
-      <textarea id="importText" placeholder="Contoh:&#10;Ahmad Fauzi, 0812xxxxxxx&#10;Siti Nurhaliza, 0813xxxxxxx"></textarea>
-      <div class="row" style="margin-top:8px;">
-        <button class="btn" onclick="importDariTeks()">Impor dari Teks</button>
-        <label style="flex:1 1 140px;"><input type="file" id="csvFile" accept=".csv,text/csv" onchange="importDariCSV(this)" style="padding:7px;"></label>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Daftar Peserta (<span id="totalPeserta">0</span>)</h2>
-      <input type="text" id="cariPeserta" placeholder="Cari nama atau nomor..." oninput="renderPeserta()" style="margin-bottom:8px;">
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>No</th><th>Nama</th><th>Kontak</th><th>H1</th><th>H2</th><th>H3</th><th>Menang</th><th>QR</th><th class="no-print"></th></tr></thead>
-          <tbody id="tbodyPeserta"></tbody>
-        </table>
-      </div>
-      <div id="pesertaEmpty" class="empty" style="display:none;">Belum ada peserta.</div>
+    <div class="today">
+      <h3>Pemenang hari ini</h3>
+      <div class="panel"><ul class="rows" id="todayList"></ul></div>
     </div>
   </section>
 
   <!-- CHECK-IN -->
-  <section class="tab" id="tab-checkin">
-    <div class="card">
-      <h2>Check-in Hadir</h2>
-      <div class="day-switch">
-        <button data-day="1" onclick="setCheckinDay(1)">Hari 1<br><small>17 Des</small></button>
-        <button data-day="2" onclick="setCheckinDay(2)">Hari 2<br><small>18 Des</small></button>
-        <button data-day="3" onclick="setCheckinDay(3)">Hari 3<br><small>19 Des</small></button>
+  <section class="view" id="v-checkin">
+    <div class="head">
+      <div><span class="eyebrow" id="ciEyebrow">Hari 1</span><h2>Check-in peserta</h2><p class="muted">Hanya peserta yang hadir di hari ini yang ikut diundi hari ini.</p></div>
+      <div style="min-width:220px"><b id="ciCount" style="font:600 28px/1 var(--serif)">0</b> <span class="muted" id="ciOf">dari 0 hadir</span><div class="progress"><i id="ciBar" style="width:0"></i></div></div>
+    </div>
+    <div class="panel">
+      <div class="search">
+        <input id="ciSearch" type="search" placeholder="Cari nama, atau scan / ketik nomor lalu Enter" autocomplete="off">
       </div>
-      <div class="row">
-        <input type="text" id="cariCheckin" placeholder="Cari nama atau nomor..." oninput="renderCheckin()">
-        <input type="text" id="scanNomor" placeholder="Ketik nomor dari scan QR lalu Enter" onkeydown="if(event.key==='Enter'){checkinByNomor();}">
+      <ul class="rows" id="ciList"></ul>
+      <div class="more" id="ciMore"></div>
+    </div>
+  </section>
+
+  <!-- PESERTA -->
+  <section class="view" id="v-peserta">
+    <div class="head">
+      <div><span class="eyebrow">Data peserta</span><h2><span id="pTotal">0</span> peserta terdaftar</h2><p class="muted">Tiap peserta otomatis dapat nomor undian dan kartu QR untuk check-in.</p></div>
+    </div>
+    <details class="box no-print">
+      <summary>Tambah satu peserta</summary>
+      <div class="in grid2">
+        <div class="field"><label for="fNama">Nama</label><input id="fNama" autocomplete="off"></div>
+        <div class="field"><label for="fKontak">No. HP (opsional)</label><input id="fKontak" inputmode="tel" autocomplete="off"></div>
+        <button class="btn" id="btnTambah">Tambah</button>
       </div>
-      <p style="font-size:12.5px;color:var(--ink2);margin:0 0 8px;">Hadir hari ini: <strong id="hadirCount">0</strong> dari <span id="hadirTotal">0</span> peserta.</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>No</th><th>Nama</th><th>Kontak</th><th></th></tr></thead>
-          <tbody id="tbodyCheckin"></tbody>
-        </table>
+    </details>
+    <details class="box no-print">
+      <summary>Impor banyak peserta sekaligus</summary>
+      <div class="in">
+        <p class="muted" style="font-size:13.5px;margin-bottom:10px">Tempel dari Excel atau Google Sheet, satu peserta per baris: nama, lalu no. HP. Bisa juga unggah file CSV.</p>
+        <textarea id="fImport" placeholder="Ahmad Fauzi, 081234567890&#10;Siti Nurhaliza, 081398765432"></textarea>
+        <div style="display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap">
+          <button class="btn" id="btnImport">Impor daftar</button>
+          <label class="btn line" style="cursor:pointer">Pilih file CSV<input type="file" id="fCsv" accept=".csv,text/csv" hidden></label>
+        </div>
       </div>
-      <div id="checkinEmpty" class="empty" style="display:none;">Tidak ada peserta cocok.</div>
+    </details>
+    <div class="panel">
+      <div class="search"><input id="pSearch" type="search" placeholder="Cari nama atau nomor" autocomplete="off"></div>
+      <ul class="rows" id="pList"></ul>
+      <div class="more" id="pMore"></div>
     </div>
   </section>
 
   <!-- HADIAH -->
-  <section class="tab" id="tab-hadiah">
-    <div class="card">
-      <h2>Hadiah per Hari</h2>
-      <div id="hadiahWrap"></div>
-    </div>
-  </section>
-
-  <!-- UNDIAN -->
-  <section class="tab" id="tab-undian">
-    <div class="card no-fs no-print">
-      <h2>Pengaturan Undian</h2>
-      <div class="row">
-        <div><label>Hari</label>
-          <select id="undiHari" onchange="updateHadiahSelect()">
-            <option value="1">Hari 1 - 17 Des</option>
-            <option value="2">Hari 2 - 18 Des</option>
-            <option value="3">Hari 3 - 19 Des</option>
-          </select>
-        </div>
-        <div><label>Hadiah</label><select id="undiHadiah"></select></div>
-      </div>
-      <label style="display:flex;align-items:center;gap:6px;margin-top:4px;">
-        <input type="checkbox" id="bolehMenangLagi" style="width:auto;" onchange="toggleBolehMenangLagi()">
-        Boleh menang lagi di hari lain (nonaktifkan anti-dobel antar hari)
-      </label>
-    </div>
-
-    <div class="stage" id="stage">
-      <div class="label">Hadiah Diundi</div>
-      <div class="prize" id="stagePrize">Pilih hadiah dulu</div>
-      <div class="roller" id="stageRoller">-</div>
-    </div>
-
-    <div class="row no-print" style="margin-top:10px;">
-      <button class="btn gold" id="btnUndi" onclick="mulaiUndi()">UNDI</button>
-      <button class="btn ghost no-fs" onclick="toggleFullscreen()">Layar Penuh (Proyektor)</button>
-    </div>
-    <div class="row no-print" id="hasilAksi" style="display:none;">
-      <button class="btn ok" onclick="sahkanMenang()">Sah, Menang!</button>
-      <button class="btn danger" onclick="undiUlangTidakHadir()">Tidak Hadir - Undi Ulang</button>
-    </div>
-    <p class="empty no-fs" id="undiPesan"></p>
+  <section class="view" id="v-hadiah">
+    <div class="head"><div><span class="eyebrow">Hadiah</span><h2>Daftar hadiah per hari</h2><p class="muted">Jumlah berkurang otomatis setiap pemenang disahkan.</p></div></div>
+    <div class="cols" id="hCols"></div>
   </section>
 
   <!-- REKAP -->
-  <section class="tab" id="tab-rekap">
-    <div class="card">
-      <h2>Rekap Pemenang</h2>
-      <div class="row no-print">
-        <select id="rekapHari" onchange="renderRekap()">
-          <option value="0">Semua Hari</option>
-          <option value="1">Hari 1 - 17 Des</option>
-          <option value="2">Hari 2 - 18 Des</option>
-          <option value="3">Hari 3 - 19 Des</option>
-        </select>
-        <button class="btn" onclick="exportCSV()">Ekspor CSV</button>
-        <button class="btn ghost" onclick="window.print()">Cetak</button>
+  <section class="view recap" id="v-rekap">
+    <div class="head">
+      <div><span class="eyebrow">Rekap</span><h2>Pemenang 3 hari</h2><p class="muted" id="rSum">Belum ada pemenang.</p></div>
+      <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn line sm" id="btnCsv">Unduh CSV</button>
+        <button class="btn sm" onclick="window.print()">Cetak</button>
       </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Waktu</th><th>Hari</th><th>No</th><th>Nama</th><th>Hadiah</th></tr></thead>
-          <tbody id="tbodyRekap"></tbody>
-        </table>
-      </div>
-      <div id="rekapEmpty" class="empty" style="display:none;">Belum ada pemenang.</div>
     </div>
-    <div class="card no-print">
-      <h2>Riwayat Hangus (tidak hadir saat diundi)</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Waktu</th><th>Hari</th><th>No</th><th>Nama</th><th>Hadiah</th></tr></thead>
-          <tbody id="tbodyHangus"></tbody>
-        </table>
-      </div>
-      <div id="hangusEmpty" class="empty" style="display:none;">Belum ada yang hangus.</div>
-    </div>
+    <div id="rBody"></div>
   </section>
+</main>
 
-  <div class="row no-print">
-    <button class="btn ghost" style="flex:none;margin:0 auto;" onclick="resetDemo()">Reset Demo</button>
+<footer>
+  <div class="wrap">
+    <span>Demo oleh <a href="https://rivenhold.com" target="_blank" rel="noopener">Rivenhold</a>. Data tersimpan di browser ini saja.</span>
+    <button class="link" id="btnReset">Kembalikan data contoh</button>
   </div>
-  <div class="footer-note">Demo oleh Rivenhold</div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="cName">
+  <div class="card">
+    <button class="x" id="cClose" aria-label="Tutup">&times;</button>
+    <span class="eyebrow">Kartu peserta</span>
+    <h3 id="cName"></h3>
+    <div class="qr" id="cQr"></div>
+    <div class="big" id="cNo"></div>
+    <p class="muted" style="font-size:13px;margin-top:8px">Tunjukkan saat check-in</p>
+    <div class="btns"><button class="btn line sm" id="cPrint">Cetak kartu</button></div>
+  </div>
 </div>
 
+<div class="toast" id="toast" role="status"></div>
+
 <script>
-/* ===== Data ===== */
-var peserta, hadiah, pemenang, hangus, bolehMenangLagi, nextNo, checkinDay=1, drawState=null;
-var NAMA_CONTOH=["Ahmad Fauzi","Siti Nurhaliza","Budi Santoso","Dewi Lestari","Agus Setiawan","Rina Marlina","Andi Pratama","Putri Ayu","Bambang Wijaya","Sri Wahyuni","Hendra Gunawan","Maya Sari","Dedi Kurniawan","Fitri Handayani","Joko Susilo","Indah Permata","Rudi Hartono","Yuni Astuti","Agung Nugroho","Wulan Dari","Tono Suharto","Lina Marlina","Arief Rahman","Nia Kurnia","Bayu Saputra","Eka Putri","Fajar Nugraha","Tika Amelia","Hadi Prasetyo","Rini Oktaviani","Dimas Prayoga","Ayu Lestari","Yoga Pratama","Dian Puspita","Surya Wijaya","Lia Anggraini","Rio Ramadhan","Novi Santika","Irwan Setiadi","Mega Puspitasari","Teguh Firmansyah","Vina Oktavia","Doni Saputra","Citra Dewi","Bagus Wicaksono","Ratna Sari","Ivan Maulana","Sinta Dewi","Galih Permana","Intan Permatasari","Wahyu Hidayat","Nina Marlina","Reza Pahlevi","Dinda Kirana","Fikri Ramadhan","Shinta Ayu","Yusuf Habibi","Gita Savitri","Arya Wiguna","Melani Putri"];
+var DAYS=[{d:"17",w:"Kamis",full:"Kamis, 17 Desember"},{d:"18",w:"Jumat",full:"Jumat, 18 Desember"},{d:"19",w:"Sabtu",full:"Sabtu, 19 Desember"}];
+var NAMES=["Ahmad Fauzi","Siti Nurhaliza","Budi Santoso","Dewi Lestari","Agus Setiawan","Rina Marlina","Andi Pratama","Putri Ayu","Bambang Wijaya","Sri Wahyuni","Hendra Gunawan","Maya Sari","Dedi Kurniawan","Fitri Handayani","Joko Susilo","Indah Permata","Rudi Hartono","Yuni Astuti","Agung Nugroho","Wulan Dari","Tono Suharto","Lina Marlina","Arief Rahman","Nia Kurnia","Bayu Saputra","Eka Putri","Fajar Nugraha","Tika Amelia","Hadi Prasetyo","Rini Oktaviani","Dimas Prayoga","Ayu Lestari","Yoga Pratama","Dian Puspita","Surya Wijaya","Lia Anggraini","Rio Ramadhan","Novi Santika","Irwan Setiadi","Mega Puspitasari","Teguh Firmansyah","Vina Oktavia","Doni Saputra","Citra Dewi","Bagus Wicaksono","Ratna Sari","Ivan Maulana","Sinta Dewi","Galih Permana","Intan Permatasari","Wahyu Hidayat","Nina Marlina","Reza Pahlevi","Dinda Kirana","Fikri Ramadhan","Shinta Ayu","Yusuf Habibi","Gita Savitri","Arya Wiguna","Melani Putri"];
+var KEY="gat26-doorprize-v2", S, day=1, pick=null, pending=null, rolling=false, LIMIT=25;
 
-function pad3(n){ return String(n).padStart(3,'0'); }
+function $(id){return document.getElementById(id)}
+function pad(n){return String(n).padStart(3,"0")}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function now(){return new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})}
 
-function seedDemo(){
-  peserta=[]; nextNo=1;
-  NAMA_CONTOH.forEach(function(nm,i){
-    var kontak="08"+(10+ (i%80))+"-"+String(1000+i*37%9000).padStart(4,'0')+"-"+String(2000+i*53%8000).padStart(4,'0');
-    peserta.push({no:pad3(nextNo++), nama:nm, kontak:kontak, hadir:[i%3!==0 && i<40, false, false], menangHari:[]});
+function seed(){
+  S={next:1,lagi:false,people:[],prizes:{
+    1:[{n:"Voucher belanja Rp100.000",q:5,left:5},{n:"Kipas angin berdiri",q:2,left:2}],
+    2:[{n:"Voucher belanja Rp150.000",q:5,left:5},{n:"Power bank 20.000 mAh",q:3,left:3},{n:"Televisi 32 inci",q:1,left:1}],
+    3:[{n:"Voucher belanja Rp200.000",q:5,left:5},{n:"Power bank 20.000 mAh",q:2,left:2},{n:"Sepeda motor",q:1,left:1,grand:true}]
+  },wins:[],void:[]};
+  NAMES.forEach(function(nm,i){
+    var hp="08"+(12+i%9)+"-"+String(1000+(i*373)%9000)+"-"+String(1000+(i*719)%9000);
+    S.people.push({no:pad(S.next++),nm:nm,hp:hp,in:[i%4!==0&&i<44,i%3===0&&i<30,false],won:[]});
   });
-  hadiah={
-    1:[{nama:"Voucher Belanja Rp100.000", jumlah:5, sisa:5},{nama:"Kipas Angin", jumlah:2, sisa:2}],
-    2:[{nama:"Voucher Belanja Rp150.000", jumlah:5, sisa:5},{nama:"Power Bank", jumlah:3, sisa:3},{nama:"Televisi 32 inch", jumlah:1, sisa:1}],
-    3:[{nama:"Voucher Belanja Rp200.000", jumlah:5, sisa:5},{nama:"Power Bank", jumlah:2, sisa:2},{nama:"Sepeda Motor (Grand Prize)", jumlah:1, sisa:1}]
-  };
-  pemenang=[]; hangus=[]; bolehMenangLagi=false;
-  saveAll();
+  save();
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null} if(!S||!S.people)seed()}
+
+function toast(t){var el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove("on")},2600)}
+
+/* navigation */
+function show(v){
+  document.querySelectorAll(".view").forEach(function(s){s.classList.toggle("on",s.id==="v-"+v)});
+  document.querySelectorAll(".tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.v===v)});
+  $("days").style.display=(v==="undian"||v==="checkin")?"":"none";
+  window.scrollTo({top:0});
+}
+document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){show(b.dataset.v)}});
+
+function renderDays(){
+  $("days").innerHTML=DAYS.map(function(x,i){
+    return '<button class="day'+(day===i+1?' on':'')+'" role="tab" aria-selected="'+(day===i+1)+'" data-d="'+(i+1)+'"><span class="t">Hari '+(i+1)+'</span><span class="d">'+x.d+' Des</span><span class="w">'+x.w+'</span></button>';
+  }).join("");
+  document.querySelectorAll(".day").forEach(function(b){b.onclick=function(){if(rolling)return;day=+b.dataset.d;pick=null;pending=null;renderAll()}});
 }
 
-function saveAll(){
-  localStorage.setItem('dp_peserta', JSON.stringify(peserta));
-  localStorage.setItem('dp_hadiah', JSON.stringify(hadiah));
-  localStorage.setItem('dp_pemenang', JSON.stringify(pemenang));
-  localStorage.setItem('dp_hangus', JSON.stringify(hangus));
-  localStorage.setItem('dp_boleh', JSON.stringify(bolehMenangLagi));
-  localStorage.setItem('dp_nextno', JSON.stringify(nextNo));
-}
-
-function loadAll(){
-  try{
-    peserta=JSON.parse(localStorage.getItem('dp_peserta'));
-    hadiah=JSON.parse(localStorage.getItem('dp_hadiah'));
-    pemenang=JSON.parse(localStorage.getItem('dp_pemenang'))||[];
-    hangus=JSON.parse(localStorage.getItem('dp_hangus'))||[];
-    bolehMenangLagi=JSON.parse(localStorage.getItem('dp_boleh'))||false;
-    nextNo=JSON.parse(localStorage.getItem('dp_nextno'))||1;
-  }catch(e){ peserta=null; }
-  if(!peserta || !hadiah){ seedDemo(); }
-}
-
-function resetDemo(){
-  if(!confirm("Reset semua data demo ke data contoh awal?")) return;
-  seedDemo();
-  renderAll();
-}
-
-/* ===== Tabs ===== */
-function showTab(name){
-  document.querySelectorAll('section.tab').forEach(function(s){ s.classList.remove('active'); });
-  document.getElementById('tab-'+name).classList.add('active');
-  document.querySelectorAll('nav.tabs button').forEach(function(b){ b.classList.toggle('active', b.dataset.tab===name); });
-}
-
-/* ===== Peserta ===== */
-function tambahPesertaManual(){
-  var nama=document.getElementById('pNama').value.trim();
-  if(!nama){ alert('Nama wajib diisi'); return; }
-  var kontak=document.getElementById('pKontak').value.trim();
-  addPeserta(nama, kontak);
-  document.getElementById('pNama').value=''; document.getElementById('pKontak').value='';
-  saveAll(); renderPeserta(); renderCheckin(); updateUndiSelect();
-}
-function addPeserta(nama, kontak){
-  peserta.push({no:pad3(nextNo++), nama:nama, kontak:kontak||'', hadir:[false,false,false], menangHari:[]});
-}
-function importDariTeks(){
-  var txt=document.getElementById('importText').value;
-  importText(txt);
-  document.getElementById('importText').value='';
-}
-function importDariCSV(input){
-  var f=input.files[0]; if(!f) return;
-  var reader=new FileReader();
-  reader.onload=function(e){ importText(e.target.result); input.value=''; };
-  reader.readAsText(f);
-}
-function importText(text){
-  var lines=text.split(/\r?\n/).map(function(l){return l.trim();}).filter(Boolean);
-  var n=0;
-  lines.forEach(function(line){
-    var parts=line.split(/,|\t/).map(function(s){return s.trim();});
-    if(!parts[0]) return;
-    addPeserta(parts[0], parts[1]||'');
-    n++;
+/* draw */
+function eligible(){
+  return S.people.filter(function(p){
+    if(!p.in[day-1])return false;
+    if(S.lagi)return p.won.indexOf(day)<0;
+    return p.won.length===0;
   });
-  saveAll(); renderPeserta(); renderCheckin(); updateUndiSelect();
-  if(n>0) alert(n+' peserta berhasil diimpor.');
 }
-function hapusPeserta(no){
-  if(!confirm('Hapus peserta '+no+'?')) return;
-  peserta=peserta.filter(function(p){ return p.no!==no; });
-  saveAll(); renderAll();
-}
-function renderPeserta(){
-  var q=(document.getElementById('cariPeserta').value||'').toLowerCase();
-  var list=peserta.filter(function(p){ return !q || p.nama.toLowerCase().indexOf(q)>-1 || p.no.indexOf(q)>-1; });
-  document.getElementById('totalPeserta').textContent=peserta.length;
-  var tb=document.getElementById('tbodyPeserta'); tb.innerHTML='';
-  document.getElementById('pesertaEmpty').style.display = list.length? 'none':'block';
-  list.forEach(function(p){
-    var tr=document.createElement('tr');
-    tr.innerHTML =
-      '<td>'+p.no+'</td><td>'+escapeHtml(p.nama)+'</td><td>'+escapeHtml(p.kontak)+'</td>'+
-      '<td>'+(p.hadir[0]?'<span class="pill yes">Ya</span>':'<span class="pill no">-</span>')+'</td>'+
-      '<td>'+(p.hadir[1]?'<span class="pill yes">Ya</span>':'<span class="pill no">-</span>')+'</td>'+
-      '<td>'+(p.hadir[2]?'<span class="pill yes">Ya</span>':'<span class="pill no">-</span>')+'</td>'+
-      '<td>'+(p.menangHari.length? '<span class="pill win">H'+p.menangHari.join(',H')+'</span>':'-')+'</td>'+
-      '<td><div class="qrbox" id="qr-'+p.no+'"></div></td>'+
-      '<td class="no-print"><button class="btn danger btn-sm" onclick="hapusPeserta(\''+p.no+'\')">Hapus</button></td>';
-    tb.appendChild(tr);
-  });
-  list.forEach(function(p){ renderQR(p.no); });
-}
-function renderQR(no){
-  var el=document.getElementById('qr-'+no); if(!el) return;
-  el.innerHTML='';
-  try{
-    if(typeof QRCode==='undefined') throw new Error('no-qrcode-lib');
-    new QRCode(el, {text:no, width:36, height:36, correctLevel:QRCode.CorrectLevel.L});
-  }catch(e){
-    el.innerHTML='<span class="qrfallback">'+no+'</span>';
+function renderDraw(){
+  var list=S.prizes[day];
+  if(pick===null||!list[pick]||list[pick].left<=0){pick=null;for(var i=0;i<list.length;i++){if(list[i].left>0){pick=i;break}}}
+  $("prizeOpts").innerHTML=list.length?list.map(function(p,i){
+    return '<button class="prize-opt'+(i===pick?' on':'')+'" data-i="'+i+'"'+(p.left<=0?' disabled':'')+'><b>'+esc(p.n)+'</b><span>'+(p.left>0?'sisa '+p.left+' dari '+p.q:'habis')+'</span></button>';
+  }).join(""):'<p class="muted">Belum ada hadiah untuk hari ini.</p>';
+  document.querySelectorAll(".prize-opt").forEach(function(b){b.onclick=function(){if(rolling||pending)return;pick=+b.dataset.i;renderDraw()}});
+  var el=eligible(), left=list.reduce(function(a,p){return a+p.left},0), todays=S.wins.filter(function(w){return w.d===day});
+  $("sHadir").textContent=el.length;$("sSisa").textContent=left;$("sMenang").textContent=todays.length;
+  $("stEyebrow").textContent="Undian hari "+day+" · "+DAYS[day-1].full;
+  if(!rolling&&!pending){
+    $("stPrize").textContent=pick===null?"Semua hadiah hari ini sudah diundi":list[pick].n;
+    $("stName").innerHTML="&nbsp;";$("stNum").textContent="";
+    $("stNote").textContent=pick===null?"Lihat rekap untuk daftar pemenang.":el.length+" peserta hadir ikut diundi";
+    $("stage").className="stage";
   }
+  $("btnUndi").disabled=rolling||!!pending||pick===null||!el.length;
+  $("result").classList.toggle("on",!!pending);
+  $("optLagi").checked=S.lagi;
+  $("todayList").innerHTML=todays.length?todays.slice().reverse().map(function(w){
+    return '<li><span class="no">'+w.no+'</span><span><span class="nm">'+esc(w.nm)+'</span><span class="ct">'+esc(w.p)+'</span></span><span class="muted" style="font-size:13px">'+w.t+'</span></li>';
+  }).join(""):'<li class="empty" style="display:block">Belum ada pemenang hari ini.</li>';
 }
-function escapeHtml(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
-
-/* ===== Check-in ===== */
-function setCheckinDay(d){
-  checkinDay=d;
-  document.querySelectorAll('.day-switch button').forEach(function(b){ b.classList.toggle('active', Number(b.dataset.day)===d); });
-  renderCheckin();
-}
-function toggleHadir(no){
-  var p=peserta.find(function(x){ return x.no===no; }); if(!p) return;
-  p.hadir[checkinDay-1]=!p.hadir[checkinDay-1];
-  saveAll(); renderCheckin(); renderPeserta();
-}
-function checkinByNomor(){
-  var v=document.getElementById('scanNomor').value.trim();
-  document.getElementById('scanNomor').value='';
-  if(!v) return;
-  var no = /^\d+$/.test(v) ? pad3(Number(v)) : v;
-  var p=peserta.find(function(x){ return x.no===no; });
-  if(!p){ alert('Nomor '+v+' tidak ditemukan'); return; }
-  p.hadir[checkinDay-1]=true;
-  saveAll(); renderCheckin(); renderPeserta();
-}
-function renderCheckin(){
-  var q=(document.getElementById('cariCheckin').value||'').toLowerCase();
-  var list=peserta.filter(function(p){ return !q || p.nama.toLowerCase().indexOf(q)>-1 || p.no.indexOf(q)>-1; });
-  var tb=document.getElementById('tbodyCheckin'); tb.innerHTML='';
-  document.getElementById('checkinEmpty').style.display = list.length? 'none':'block';
-  var hadirCount=0;
-  peserta.forEach(function(p){ if(p.hadir[checkinDay-1]) hadirCount++; });
-  document.getElementById('hadirCount').textContent=hadirCount;
-  document.getElementById('hadirTotal').textContent=peserta.length;
-  list.forEach(function(p){
-    var hadir=p.hadir[checkinDay-1];
-    var tr=document.createElement('tr');
-    tr.innerHTML='<td>'+p.no+'</td><td>'+escapeHtml(p.nama)+'</td><td>'+escapeHtml(p.kontak)+'</td>'+
-      '<td><button class="btn btn-sm '+(hadir?'ok':'ghost')+'" onclick="toggleHadir(\''+p.no+'\')">'+(hadir?'Hadir':'Tandai Hadir')+'</button></td>';
-    tb.appendChild(tr);
-  });
-}
-
-/* ===== Hadiah ===== */
-function renderHadiah(){
-  var wrap=document.getElementById('hadiahWrap'); wrap.innerHTML='';
-  [1,2,3].forEach(function(d){
-    var box=document.createElement('div'); box.className='hadiah-day';
-    var label=['Hari 1 - 17 Des','Hari 2 - 18 Des','Hari 3 - 19 Des'][d-1];
-    var html='<h3>'+label+'</h3>';
-    hadiah[d].forEach(function(h,i){
-      html+='<div class="hadiah-item"><span class="nm">'+escapeHtml(h.nama)+'</span><span class="sisa">sisa '+h.sisa+'/'+h.jumlah+'</span>'+
-        '<button class="btn danger btn-sm no-print" onclick="hapusHadiah('+d+','+i+')">Hapus</button></div>';
-    });
-    html+='<div class="row no-print" style="margin-top:6px;">'+
-      '<input type="text" id="hNama'+d+'" placeholder="Nama hadiah">'+
-      '<input type="number" id="hJumlah'+d+'" placeholder="Jumlah" min="1" style="flex:0 0 80px;">'+
-      '<button class="btn btn-sm gold" onclick="tambahHadiah('+d+')">Tambah</button></div>';
-    box.innerHTML=html;
-    wrap.appendChild(box);
-  });
-}
-function tambahHadiah(d){
-  var nama=document.getElementById('hNama'+d).value.trim();
-  var jumlah=Number(document.getElementById('hJumlah'+d).value);
-  if(!nama || !jumlah || jumlah<1){ alert('Isi nama dan jumlah hadiah dengan benar'); return; }
-  hadiah[d].push({nama:nama, jumlah:jumlah, sisa:jumlah});
-  saveAll(); renderHadiah(); updateUndiSelect();
-}
-function hapusHadiah(d,i){
-  if(!confirm('Hapus hadiah ini?')) return;
-  hadiah[d].splice(i,1);
-  saveAll(); renderHadiah(); updateUndiSelect();
-}
-
-/* ===== Undian ===== */
-function updateUndiSelect(){
-  updateHadiahSelect();
-}
-function updateHadiahSelect(){
-  var d=Number(document.getElementById('undiHari').value);
-  var sel=document.getElementById('undiHadiah'); sel.innerHTML='';
-  hadiah[d].forEach(function(h,i){
-    var opt=document.createElement('option');
-    opt.value=i; opt.textContent=h.nama+' (sisa '+h.sisa+')';
-    if(h.sisa<=0) opt.disabled=true;
-    sel.appendChild(opt);
-  });
-  document.getElementById('stagePrize').textContent = hadiah[d].length? '' : 'Belum ada hadiah hari ini';
-}
-function toggleBolehMenangLagi(){
-  bolehMenangLagi=document.getElementById('bolehMenangLagi').checked;
-  saveAll();
-}
-function poolUndian(day, prizeIdx){
-  var h=hadiah[day][prizeIdx];
-  if(!h || h.sisa<=0) return [];
-  return peserta.filter(function(p){
-    if(!p.hadir[day-1]) return false;
-    if(bolehMenangLagi) return p.menangHari.indexOf(day)===-1;
-    return p.menangHari.length===0;
-  });
-}
-function mulaiUndi(){
-  var day=Number(document.getElementById('undiHari').value);
-  var idx=Number(document.getElementById('undiHadiah').value);
-  var h=hadiah[day][idx];
-  document.getElementById('undiPesan').textContent='';
-  if(!h || h.sisa<=0){ document.getElementById('undiPesan').textContent='Hadiah ini sudah habis.'; return; }
-  var pool=poolUndian(day, idx);
-  if(!pool.length){ document.getElementById('undiPesan').textContent='Tidak ada peserta yang memenuhi syarat untuk diundi hari ini.'; return; }
-  document.getElementById('btnUndi').disabled=true;
-  document.getElementById('hasilAksi').style.display='none';
-  document.getElementById('stagePrize').textContent=h.nama;
-  var roller=document.getElementById('stageRoller');
-  var tick=0, totalTicks=24;
-  var timer=setInterval(function(){
+function draw(){
+  if(rolling||pending||pick===null)return;
+  var pool=eligible(); if(!pool.length){toast("Belum ada peserta yang hadir hari ini.");return}
+  rolling=true;renderDraw();
+  var st=$("stage");st.className="stage rolling";$("stNote").textContent="";
+  $("stPrize").textContent=S.prizes[day][pick].n;
+  var t=0,delay=50;
+  (function spin(){
     var r=pool[Math.floor(Math.random()*pool.length)];
-    roller.innerHTML=r.nama+'<small>No. '+r.no+'</small>';
-    tick++;
-    if(tick>=totalTicks){
-      clearInterval(timer);
-      var winner=pool[Math.floor(Math.random()*pool.length)];
-      roller.innerHTML=winner.nama+'<small>No. '+winner.no+'</small>';
-      drawState={day:day, idx:idx, winnerNo:winner.no, prizeName:h.nama};
-      document.getElementById('btnUndi').disabled=false;
-      document.getElementById('hasilAksi').style.display='flex';
-      burstConfetti();
-    }
-  }, 120);
+    $("stName").textContent=r.nm;$("stNum").textContent="NO. "+r.no;
+    t++;
+    if(t<34){delay=t<20?55:delay*1.16;setTimeout(spin,delay);return}
+    var w=pool[Math.floor(Math.random()*pool.length)];
+    $("stName").textContent=w.nm;$("stNum").textContent="NO. "+w.no;
+    st.className="stage won";
+    $("stNote").textContent="Mohon maju ke panggung";
+    pending={no:w.no};rolling=false;sparkle();renderDraw();
+  })();
 }
-function sahkanMenang(){
-  if(!drawState) return;
-  var h=hadiah[drawState.day][drawState.idx];
-  var p=peserta.find(function(x){ return x.no===drawState.winnerNo; });
-  if(!h || !p || h.sisa<=0){ drawState=null; return; }
-  h.sisa--;
-  if(p.menangHari.indexOf(drawState.day)===-1) p.menangHari.push(drawState.day);
-  pemenang.push({waktu:new Date().toLocaleString('id-ID'), hari:drawState.day, no:p.no, nama:p.nama, hadiah:drawState.prizeName});
-  saveAll();
-  document.getElementById('hasilAksi').style.display='none';
-  document.getElementById('undiPesan').textContent=p.nama+' (No. '+p.no+') resmi menang '+drawState.prizeName+'.';
-  drawState=null;
-  renderPeserta(); renderHadiah(); updateHadiahSelect(); renderRekap();
+function confirmWin(){
+  if(!pending)return;
+  var pr=S.prizes[day][pick], p=S.people.find(function(x){return x.no===pending.no});
+  pr.left--; if(p.won.indexOf(day)<0)p.won.push(day);
+  S.wins.push({d:day,no:p.no,nm:p.nm,p:pr.n,t:now()});
+  save();toast(p.nm+" sah menang "+pr.n);pending=null;renderAll();
 }
-function undiUlangTidakHadir(){
-  if(!drawState) return;
-  var p=peserta.find(function(x){ return x.no===drawState.winnerNo; });
-  var h=hadiah[drawState.day][drawState.idx];
-  if(p){
-    hangus.push({waktu:new Date().toLocaleString('id-ID'), hari:drawState.day, no:p.no, nama:p.nama, hadiah:h.nama});
-    p.hadir[drawState.day-1]=false;
-  }
-  saveAll();
-  document.getElementById('hasilAksi').style.display='none';
-  renderPeserta(); renderRekap();
-  drawState=null;
-  mulaiUndi();
+function redraw(){
+  if(!pending)return;
+  var p=S.people.find(function(x){return x.no===pending.no});
+  S.void.push({d:day,no:p.no,nm:p.nm,p:S.prizes[day][pick].n,t:now()});
+  p.in[day-1]=false;save();pending=null;toast("Nomor "+p.no+" hangus, diundi ulang");renderAll();setTimeout(draw,400);
 }
-function burstConfetti(){
-  var colors=['#b8872b','#2e8b57','#c0392b','#1f2430','#d9c48a'];
-  for(var i=0;i<60;i++){
-    (function(){
-      var el=document.createElement('div');
-      el.className='confetti-piece';
-      el.style.left=(Math.random()*100)+'vw';
-      el.style.background=colors[Math.floor(Math.random()*colors.length)];
-      el.style.transform='rotate('+(Math.random()*360)+'deg)';
-      document.body.appendChild(el);
-      var dur=1800+Math.random()*1200;
-      el.animate([
-        {transform:el.style.transform+' translateY(0)', opacity:1},
-        {transform:'rotate('+(Math.random()*720)+'deg) translateY(100vh)', opacity:0.9}
-      ], {duration:dur, easing:'ease-in'});
-      setTimeout(function(){ el.remove(); }, dur+50);
-    })();
-  }
+function sparkle(){
+  var st=$("stage"),w=st.clientWidth;
+  for(var i=0;i<36;i++){(function(){
+    var s=document.createElement("i");s.className="spark";s.style.left=Math.random()*w+"px";s.style.opacity=.5+Math.random()*.5;st.appendChild(s);
+    var d=1400+Math.random()*1200;
+    s.animate([{transform:"translateY(0) rotate(0)"},{transform:"translateY("+(st.clientHeight+30)+"px) rotate("+(Math.random()*540-270)+"deg)"}],{duration:d,easing:"cubic-bezier(.3,.6,.6,1)",delay:Math.random()*300});
+    setTimeout(function(){s.remove()},d+400);
+  })()}
 }
-function toggleFullscreen(){
-  if(!document.fullscreenElement){
-    document.documentElement.requestFullscreen().catch(function(){ alert('Layar penuh tidak didukung di browser ini.'); });
-  } else {
-    document.exitFullscreen();
-  }
-}
-document.addEventListener('fullscreenchange', function(){
-  document.body.classList.toggle('fs-mode', !!document.fullscreenElement);
+$("btnUndi").onclick=draw;$("btnSah").onclick=confirmWin;$("btnUlang").onclick=redraw;
+$("optLagi").onchange=function(){S.lagi=this.checked;save();renderDraw()};
+$("btnProj").onclick=function(){document.body.classList.add("proj");if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(function(){})};
+document.addEventListener("fullscreenchange",function(){if(!document.fullscreenElement)document.body.classList.remove("proj")});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){document.body.classList.remove("proj");closeCard()}
+  if(e.code==="Space"&&document.body.classList.contains("proj")){e.preventDefault();pending?null:draw()}
 });
 
-/* ===== Rekap ===== */
-function renderRekap(){
-  var day=Number(document.getElementById('rekapHari').value);
-  var list=pemenang.filter(function(x){ return day===0 || x.hari===day; }).slice().reverse();
-  var tb=document.getElementById('tbodyRekap'); tb.innerHTML='';
-  document.getElementById('rekapEmpty').style.display= list.length? 'none':'block';
-  list.forEach(function(x){
-    var tr=document.createElement('tr');
-    tr.innerHTML='<td>'+x.waktu+'</td><td>Hari '+x.hari+'</td><td>'+x.no+'</td><td>'+escapeHtml(x.nama)+'</td><td>'+escapeHtml(x.hadiah)+'</td>';
-    tb.appendChild(tr);
-  });
-  var hl=hangus.slice().reverse();
-  var tbh=document.getElementById('tbodyHangus'); tbh.innerHTML='';
-  document.getElementById('hangusEmpty').style.display= hl.length? 'none':'block';
-  hl.forEach(function(x){
-    var tr=document.createElement('tr');
-    tr.innerHTML='<td>'+x.waktu+'</td><td>Hari '+x.hari+'</td><td>'+x.no+'</td><td>'+escapeHtml(x.nama)+'</td><td>'+escapeHtml(x.hadiah)+'</td>';
-    tbh.appendChild(tr);
-  });
+/* check-in */
+function matches(p,q){return !q||p.nm.toLowerCase().indexOf(q)>-1||p.no.indexOf(q)>-1}
+function renderCheckin(){
+  var q=$("ciSearch").value.trim().toLowerCase(), list=S.people.filter(function(p){return matches(p,q)});
+  var n=S.people.filter(function(p){return p.in[day-1]}).length;
+  $("ciEyebrow").textContent="Hari "+day+" · "+DAYS[day-1].full;
+  $("ciCount").textContent=n;$("ciOf").textContent="dari "+S.people.length+" hadir";
+  $("ciBar").style.width=(S.people.length?n/S.people.length*100:0)+"%";
+  var shown=list.slice(0,ciLimit);
+  $("ciList").innerHTML=shown.length?shown.map(function(p){
+    var y=p.in[day-1];
+    return '<li><span class="no">'+p.no+'</span><span><span class="nm">'+esc(p.nm)+'</span><span class="ct">'+esc(p.hp||"-")+'</span></span><span class="act"><button class="chk'+(y?' y':'')+'" data-no="'+p.no+'">'+(y?'Hadir':'Tandai hadir')+'</button></span></li>';
+  }).join(""):'<li class="empty" style="display:block">Tidak ada peserta yang cocok.</li>';
+  $("ciMore").innerHTML=list.length>ciLimit?'<button class="link" style="text-decoration:none;color:var(--ink)" onclick="ciLimit+=50;renderCheckin()">Tampilkan '+(list.length-ciLimit)+' lainnya</button>':"";
+  $("ciMore").style.display=list.length>ciLimit?"":"none";
+  document.querySelectorAll("#ciList .chk").forEach(function(b){b.onclick=function(){
+    var p=S.people.find(function(x){return x.no===b.dataset.no});p.in[day-1]=!p.in[day-1];save();renderCheckin();renderDraw();renderPeople();
+  }});
 }
-function exportCSV(){
-  var day=Number(document.getElementById('rekapHari').value);
-  var list=pemenang.filter(function(x){ return day===0 || x.hari===day; });
-  var rows=[['Waktu','Hari','No','Nama','Hadiah']];
-  list.forEach(function(x){ rows.push([x.waktu,'Hari '+x.hari,x.no,x.nama,x.hadiah]); });
-  var csv=rows.map(function(r){ return r.map(function(c){ return '"'+String(c).replace(/"/g,'""')+'"'; }).join(','); }).join('\r\n');
-  var blob=new Blob(["﻿"+csv], {type:'text/csv;charset=utf-8;'});
-  var a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download='pemenang-doorprize-hari-'+(day===0?'semua':day)+'.csv';
-  document.body.appendChild(a); a.click(); a.remove();
+var ciLimit=LIMIT;
+$("ciSearch").oninput=function(){ciLimit=LIMIT;renderCheckin()};
+$("ciSearch").onkeydown=function(e){
+  if(e.key!=="Enter")return;
+  var v=this.value.trim(); if(!/^\d+$/.test(v))return;
+  var p=S.people.find(function(x){return x.no===pad(+v)});
+  if(!p){toast("Nomor "+v+" tidak terdaftar");return}
+  p.in[day-1]=true;save();this.value="";toast(p.nm+" (No. "+p.no+") hadir");renderAll();
+};
+
+/* participants */
+var pLimit=LIMIT;
+function renderPeople(){
+  var q=$("pSearch").value.trim().toLowerCase(), list=S.people.filter(function(p){return matches(p,q)});
+  $("pTotal").textContent=S.people.length;
+  var shown=list.slice(0,pLimit);
+  $("pList").innerHTML=shown.length?shown.map(function(p){
+    var dots=[1,2,3].map(function(d){return '<i class="'+(p.in[d-1]?'y':'')+'" title="Hari '+d+(p.in[d-1]?' hadir':' belum hadir')+'">'+d+'</i>'}).join("");
+    var tag=p.won.length?' <span class="tag">Menang hari '+p.won.join(" & ")+'</span>':"";
+    return '<li><span class="no">'+p.no+'</span><span><span class="nm">'+esc(p.nm)+'</span>'+tag+'<span class="ct">'+esc(p.hp||"-")+'</span></span><span class="act"><span class="dots" aria-label="Kehadiran">'+dots+'</span><button class="btn line sm" data-card="'+p.no+'">Kartu QR</button><button class="link no-print" data-del="'+p.no+'">Hapus</button></span></li>';
+  }).join(""):'<li class="empty" style="display:block">Tidak ada peserta yang cocok.</li>';
+  $("pMore").innerHTML=list.length>pLimit?'<button class="link" style="text-decoration:none;color:var(--ink)" onclick="pLimit+=50;renderPeople()">Tampilkan '+(list.length-pLimit)+' lainnya</button>':"";
+  $("pMore").style.display=list.length>pLimit?"":"none";
+  document.querySelectorAll("[data-card]").forEach(function(b){b.onclick=function(){openCard(b.dataset.card)}});
+  document.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){
+    var p=S.people.find(function(x){return x.no===b.dataset.del});
+    if(!confirm("Hapus "+p.nm+" (No. "+p.no+")?"))return;
+    S.people=S.people.filter(function(x){return x!==p});save();renderAll();toast("Peserta dihapus");
+  }});
+}
+$("pSearch").oninput=function(){pLimit=LIMIT;renderPeople()};
+function addPerson(nm,hp){S.people.push({no:pad(S.next++),nm:nm,hp:hp||"",in:[false,false,false],won:[]})}
+$("btnTambah").onclick=function(){
+  var nm=$("fNama").value.trim(); if(!nm){$("fNama").focus();toast("Isi nama peserta dulu");return}
+  addPerson(nm,$("fKontak").value.trim());save();
+  $("fNama").value="";$("fKontak").value="";toast(nm+" terdaftar dengan No. "+pad(S.next-1));renderAll();
+};
+function importText(t){
+  var n=0;t.split(/\r?\n/).forEach(function(l){var c=l.split(/[,;\t]/).map(function(x){return x.trim()});if(c[0]&&!/^nama$/i.test(c[0])){addPerson(c[0],c[1]);n++}});
+  if(!n){toast("Tidak ada baris yang bisa dibaca");return}
+  save();renderAll();toast(n+" peserta berhasil diimpor");
+}
+$("btnImport").onclick=function(){importText($("fImport").value);$("fImport").value=""};
+$("fCsv").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){importText(e.target.result)};r.readAsText(f);this.value=""};
+
+/* card */
+function openCard(no){
+  var p=S.people.find(function(x){return x.no===no});
+  $("cName").textContent=p.nm;$("cNo").textContent="No. "+p.no;$("cQr").innerHTML="";
+  if(window.QRCode){new QRCode($("cQr"),{text:p.no,width:170,height:170,colorDark:"#0E2240",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M})}
+  $("modal").classList.add("on");
+}
+function closeCard(){$("modal").classList.remove("on")}
+$("cClose").onclick=closeCard;$("modal").onclick=function(e){if(e.target===this)closeCard()};
+$("cPrint").onclick=function(){
+  var w=window.open("","_blank");if(!w)return;
+  w.document.write('<html><head><title>Kartu peserta</title></head><body style="font-family:Georgia,serif;text-align:center;padding:40px">'+$("modal").querySelector(".card").innerHTML.replace(/<button[\s\S]*?<\/button>/g,"")+'</body></html>');
+  w.document.close();w.focus();w.print();
+};
+
+/* prizes */
+function renderPrizes(){
+  $("hCols").innerHTML=[1,2,3].map(function(d){
+    var l=S.prizes[d];
+    return '<div class="col"><span class="eyebrow">Hari '+d+'</span><h3>'+DAYS[d-1].full+'</h3><ul class="plist">'+
+      (l.length?l.map(function(p,i){return '<li><b style="font-weight:600">'+esc(p.n)+'</b><span>'+p.left+' / '+p.q+' <button class="link" data-hd="'+d+'" data-hi="'+i+'" style="margin-left:8px">Hapus</button></span></li>'}).join(""):'<li class="muted">Belum ada hadiah</li>')+
+      '</ul><div class="addp"><input placeholder="Nama hadiah" id="hn'+d+'"><input type="number" min="1" value="1" id="hq'+d+'" aria-label="Jumlah"><button class="btn sm line" data-add="'+d+'">Tambah hadiah</button></div></div>';
+  }).join("");
+  document.querySelectorAll("[data-add]").forEach(function(b){b.onclick=function(){
+    var d=b.dataset.add,n=$("hn"+d).value.trim(),q=+$("hq"+d).value;
+    if(!n||q<1){toast("Isi nama dan jumlah hadiah");return}
+    S.prizes[d].push({n:n,q:q,left:q});save();renderAll();toast("Hadiah ditambahkan ke hari "+d);
+  }});
+  document.querySelectorAll("[data-hd]").forEach(function(b){b.onclick=function(){
+    if(!confirm("Hapus hadiah ini?"))return;S.prizes[b.dataset.hd].splice(+b.dataset.hi,1);save();renderAll();
+  }});
 }
 
-/* ===== Init ===== */
-function renderAll(){
-  renderPeserta(); renderCheckin(); renderHadiah(); updateUndiSelect(); renderRekap();
-  document.getElementById('bolehMenangLagi').checked=bolehMenangLagi;
+/* recap */
+function renderRecap(){
+  $("rSum").textContent=S.wins.length?S.wins.length+" pemenang tercatat"+(S.void.length?", "+S.void.length+" undian hangus karena pemenang tidak hadir.":"."):"Belum ada pemenang. Hasil undian yang disahkan akan muncul di sini.";
+  $("rBody").innerHTML=[1,2,3].map(function(d){
+    var w=S.wins.filter(function(x){return x.d===d});
+    return '<h3>Hari '+d+' · '+DAYS[d-1].full+'</h3><div class="panel"><ul class="rows">'+
+      (w.length?w.map(function(x){return '<li><span class="no">'+x.no+'</span><span><span class="nm">'+esc(x.nm)+'</span><span class="ct">'+esc(x.p)+'</span></span><span class="muted" style="font-size:13px">'+x.t+'</span></li>'}).join(""):'<li class="empty" style="display:block">Belum ada pemenang.</li>')+
+      '</ul></div>';
+  }).join("")+(S.void.length?'<h3>Hangus</h3><div class="panel"><ul class="rows">'+S.void.map(function(x){return '<li><span class="no">'+x.no+'</span><span><span class="nm">'+esc(x.nm)+'</span><span class="ct">Hari '+x.d+' · '+esc(x.p)+'</span></span><span class="muted" style="font-size:13px">'+x.t+'</span></li>'}).join("")+'</ul></div>':"");
 }
-loadAll();
-renderAll();
-setCheckinDay(1);
-showTab('peserta');
+$("btnCsv").onclick=function(){
+  var rows=[["Hari","Tanggal","Jam","No","Nama","Hadiah"]].concat(S.wins.map(function(w){return ["Hari "+w.d,DAYS[w.d-1].full,w.t,w.no,w.nm,w.p]}));
+  var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(",")}).join("\r\n");
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv;charset=utf-8"}));a.download="pemenang-doorprize.csv";a.click();
+};
+$("btnReset").onclick=function(){if(!confirm("Kembalikan semua data ke contoh awal?"))return;seed();day=1;pick=null;pending=null;renderAll();toast("Data contoh dipulihkan")};
+
+function renderAll(){renderDays();renderDraw();renderCheckin();renderPeople();renderPrizes();renderRecap()}
+load();renderAll();
 </script>
 </body>
 </html>
