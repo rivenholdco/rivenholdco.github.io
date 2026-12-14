@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin - Absen Sinar (DEMO)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="demo-strip">Demo oleh Rivenhold &middot; nama perusahaan dan data fiktif</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="none" stroke="#2458A4" stroke-width="1.4"/><text x="18" y="23.5" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="14" fill="#0E2240">A</text></svg>
+      <span><b>Absen Sinar</b><small>Absensi Karyawan</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="admin.html" class="active">Admin</a>
+      <a href="panduan.html">Panduan</a>
+    </nav>
+    <span class="role-chip" id="roleChip"></span>
+    <a href="index.html#akun" class="btn sm line">Ganti Akun</a>
+  </div>
+</header>
+
+<main class="wrap app-main" id="guardedMain">
+  <div class="app-head">
+    <div>
+      <h1 style="font-size:28px">Kehadiran Hari Ini</h1>
+      <p id="tglHariIni"></p>
+    </div>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat"><div class="n" id="stTepat">0</div><div class="l">Tepat Waktu</div></div>
+    <div class="stat"><div class="n" id="stTerlambat">0</div><div class="l">Terlambat</div></div>
+    <div class="stat"><div class="n" id="stBelum">0</div><div class="l">Belum Absen</div></div>
+    <div class="stat"><div class="n" id="stIzin">0</div><div class="l">Izin / Cuti</div></div>
+  </div>
+
+  <div class="table-wrap" style="margin-top:20px">
+    <table class="table">
+      <thead><tr><th>Nama</th><th>Jabatan</th><th>Jam Masuk</th><th>Jam Pulang</th><th>Jarak</th><th>Status</th></tr></thead>
+      <tbody id="hadirBody"></tbody>
+    </table>
+  </div>
+
+  <div class="block" style="margin-top:56px">
+    <h2 style="font-size:22px">Pengajuan Izin &amp; Cuti Menunggu</h2>
+    <div class="izin-list" id="izinPendingList"></div>
+  </div>
+
+  <div class="block" style="margin-top:48px">
+    <h2 style="font-size:22px">Riwayat Pengajuan</h2>
+    <div class="izin-list" id="izinRiwayatList"></div>
+  </div>
+
+  <div class="block" style="margin-top:56px">
+    <div class="app-head">
+      <div>
+        <h2 style="font-size:22px">Rekap Kehadiran Bulanan</h2>
+        <p id="rekapBulanLabel">Per karyawan</p>
+      </div>
+      <button class="btn line sm" id="btnUnduhExcel">Unduh Excel</button>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>Nama</th><th>Jabatan</th><th>Hadir</th><th>Terlambat</th><th>Izin/Cuti</th><th>Alpa</th><th>% Kehadiran</th></tr></thead>
+        <tbody id="rekapBody"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">Demo dibuat oleh Rivenhold</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

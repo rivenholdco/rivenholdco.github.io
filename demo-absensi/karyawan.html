@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karyawan - Absen Sinar (DEMO)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="demo-strip">Demo oleh Rivenhold &middot; nama perusahaan dan data fiktif</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="none" stroke="#2458A4" stroke-width="1.4"/><text x="18" y="23.5" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="14" fill="#0E2240">A</text></svg>
+      <span><b>Absen Sinar</b><small>Absensi Karyawan</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="karyawan.html">Absen Saya</a>
+      <a href="panduan.html">Panduan</a>
+    </nav>
+    <span class="role-chip" id="roleChip"></span>
+    <a href="index.html#akun" class="btn sm line">Ganti Akun</a>
+  </div>
+</header>
+
+<main class="wrap app-main" id="guardedMain">
+  <div class="app-head">
+    <div>
+      <h1 style="font-size:28px" id="empTitle">Absen Saya</h1>
+      <p id="empSub">Toko Sinar Jaya</p>
+    </div>
+  </div>
+
+  <div id="leaveBanner" style="display:none" class="leave-banner reveal"></div>
+
+  <div id="statusCard" class="status-card reveal"></div>
+
+  <div class="block reveal" style="margin-top:48px">
+    <h2 style="font-size:22px">Riwayat Absen (14 Hari Terakhir)</h2>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>Tanggal</th><th>Jam Masuk</th><th>Jam Pulang</th><th>Jarak Masuk</th><th>Status</th></tr></thead>
+        <tbody id="riwayatBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="block reveal" style="margin-top:48px">
+    <h2 style="font-size:22px">Ajukan Izin / Cuti</h2>
+    <div class="form-card" style="margin-top:20px">
+      <div class="grid2">
+        <div class="field"><label>Jenis</label><select id="izJenis"><option>Izin</option><option>Sakit</option><option>Cuti</option></select></div>
+        <div></div>
+        <div class="field"><label>Tanggal Mulai</label><input type="date" id="izMulai"></div>
+        <div class="field"><label>Tanggal Selesai</label><input type="date" id="izSelesai"></div>
+      </div>
+      <div class="field"><label>Alasan</label><textarea id="izAlasan" placeholder="Contoh: Demam, perlu istirahat di rumah"></textarea></div>
+      <button class="btn" id="btnAjukanIzin" style="margin-top:18px">Ajukan</button>
+    </div>
+
+    <div class="izin-list" id="izinList"></div>
+  </div>
+</main>
+
+<!-- Modal absen -->
+<div class="modal-bg" id="absenModal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 id="modalTitle">Absen Masuk</h3><button class="modal-close" id="closeAbsen">Tutup</button></div>
+    <p class="sub" style="color:var(--muted);font-size:14px;margin-top:4px">Ambil foto dan pastikan lokasi dekat toko.</p>
+
+    <div class="cam-box" id="camBox">
+      <div class="cam-empty" id="camEmpty">Mengaktifkan kamera&hellip;</div>
+      <video id="camVideo" autoplay playsinline muted style="display:none"></video>
+      <img id="camPhoto" style="display:none" alt="Foto absen">
+    </div>
+    <canvas id="camCanvas" width="320" height="240" style="display:none"></canvas>
+    <input type="file" accept="image/*" capture="user" id="camFallback" style="display:none">
+    <div class="cam-actions">
+      <button class="btn line sm" id="btnAmbilFoto">Ambil Foto</button>
+      <button class="btn line sm" id="btnUlangFoto" style="display:none">Ambil Ulang</button>
+      <button class="btn line sm" id="btnPilihFoto" style="display:none">Pilih dari Galeri</button>
+    </div>
+
+    <div class="loc-box" id="locBox">
+      <div class="row"><span id="locText">Mengambil lokasi&hellip;</span><span id="locBadge"></span></div>
+      <button class="btn line sm" id="btnSimulasiLokasi" style="margin-top:10px;display:none">Simulasikan di Lokasi Toko</button>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn block" id="btnKonfirmasiAbsen" disabled>Konfirmasi Absen</button>
+    </div>
+  </div>
+</div>
+
+<footer class="site-foot">
+  <div class="wrap">Demo dibuat oleh Rivenhold</div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="karyawan.js"></script>
+</body>
+</html>
