@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Varna - Booking Barbershop &amp; Salon (DEMO)</title>
+<meta name="description" content="Contoh sistem booking barbershop dan salon kecantikan: pilih layanan, pilih kapster/terapis, pilih jam kosong, lalu dapat nomor antrian.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="demo-strip">Demo oleh Rivenhold &middot; nama usaha dan data fiktif</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="none" stroke="#A8562C" stroke-width="1.4"/><text x="18" y="23.5" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="14" fill="#0E2240">V</text></svg>
+      <span><b>Varna</b><small>Barbershop &amp; Salon</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" class="active">Booking</a>
+      <a href="antrian.html">Layar Antrian</a>
+      <a href="admin.html">Admin</a>
+      <a href="panduan.html">Panduan</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <img class="bg" src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1600&q=70&auto=format" alt="Interior barbershop" fetchpriority="high">
+    <div class="wrap">
+      <span class="eyebrow">Booking Online</span>
+      <h1>Booking sendiri dari HP, antri jadi rapi</h1>
+      <p>Varna bantu barbershop dan salon kecantikan kecil atur jadwal kapster/terapis, kasih nomor antrian otomatis, dan konfirmasi langsung ke WhatsApp.</p>
+      <div class="actions">
+        <a href="#booking" class="btn">Booking Sekarang<span class="arrow">&rarr;</span></a>
+        <a href="antrian.html" class="btn ghost">Lihat Layar Antrian</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="facts">
+    <div class="wrap">
+      <div class="fact"><span>Layanan</span><b>7 layanan</b></div>
+      <div class="fact"><span>Kapster &amp; Terapis</span><b>4 orang</b></div>
+      <div class="fact"><span>Jam Operasional</span><b>09.00 - 19.00</b></div>
+      <div class="fact"><span>Konfirmasi</span><b>Otomatis ke WhatsApp</b></div>
+    </div>
+  </div>
+
+  <section class="section reveal">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Buat Pelanggan</span>
+        <h2>Pilih layanan, orangnya, lalu jam kosong, selesai</h2>
+        <ul class="ticks">
+          <li>Slot yang sudah dibooking otomatis terkunci, nggak akan bentrok</li>
+          <li>Langsung dapat nomor antrian begitu booking dikonfirmasi</li>
+          <li>Detail booking dikirim sendiri lewat WhatsApp, nggak perlu telepon</li>
+        </ul>
+      </div>
+      <div class="photo"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=900&q=70&auto=format" alt="Kapster memotong rambut pelanggan"></div>
+    </div>
+  </section>
+
+  <section class="section white reveal">
+    <div class="wrap split">
+      <div class="photo"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=900&q=70&auto=format" alt="Terapis salon merawat wajah pelanggan"></div>
+      <div>
+        <span class="eyebrow">Buat Toko</span>
+        <h2>Layar antrian besar di depan, panel admin di belakang</h2>
+        <ul class="ticks">
+          <li>Layar TV/tablet di toko tampilkan nomor yang sedang dilayani tiap kapster</li>
+          <li>Admin tandai pelanggan datang, selesai, atau batal dengan satu tombol</li>
+          <li>Rekap pendapatan harian langsung kebagi per kapster/terapis</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" id="booking">
+    <div class="wrap">
+      <span class="eyebrow">Booking</span>
+      <h2>Booking Layanan</h2>
+      <p class="lead">Ikuti 4 langkah ini, nomor antrian langsung keluar di akhir.</p>
+
+      <div class="wizard-nav" id="wizardNav"></div>
+
+      <div class="wizard-step" data-step="1">
+        <div id="svcGroups"></div>
+      </div>
+
+      <div class="wizard-step" data-step="2">
+        <div class="group-label" id="staffLabel">Pilih Kapster / Terapis</div>
+        <div class="staff-grid" id="staffGrid"></div>
+        <div class="wizard-foot"><button class="btn line" data-back>&larr; Kembali</button><span></span></div>
+      </div>
+
+      <div class="wizard-step" data-step="3">
+        <div class="group-label">Pilih Jam Hari Ini</div>
+        <div class="slot-grid" id="slotGrid"></div>
+        <div class="wizard-foot"><button class="btn line" data-back>&larr; Kembali</button><span></span></div>
+      </div>
+
+      <div class="wizard-step" data-step="4">
+        <div class="confirm-card">
+          <div id="confirmSummary"></div>
+          <div class="field"><label for="iNama">Nama</label><input type="text" id="iNama" placeholder="Nama kamu"></div>
+          <div class="field"><label for="iTelp">Nomor WhatsApp</label><input type="tel" id="iTelp" placeholder="08xxxxxxxxxx"></div>
+        </div>
+        <div class="wizard-foot"><button class="btn line" data-back>&larr; Kembali</button><button class="btn" id="btnConfirm">Konfirmasi Booking</button></div>
+      </div>
+
+      <div class="wizard-step" data-step="5">
+        <div class="success-card">
+          <div class="eyebrow" style="text-align:center">Booking Berhasil</div>
+          <div>Nomor antrian kamu</div>
+          <div class="no" id="noAntrian">A-00</div>
+          <div class="sub" id="successDetail"></div>
+          <div class="actions">
+            <a class="btn" id="btnWa" href="#" target="_blank" rel="noopener">Konfirmasi ke WhatsApp</a>
+            <button class="btn line" id="btnReset">Booking Lagi</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Toko kamu juga bisa serapi ini</h2>
+      <a href="panduan.html" class="btn ghost">Lihat Cara Pakainya</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">Demo dibuat oleh Rivenhold</div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="booking.js"></script>
+</body>
+</html>
