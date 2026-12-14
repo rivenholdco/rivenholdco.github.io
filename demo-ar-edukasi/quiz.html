@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uji Pemahaman - Lensa Belajar (Demo Rivenhold)</title>
+<meta name="description" content="Pre-test dan post-test 5 soal pilihan ganda materi Sistem Tata Surya, nilai keluar otomatis.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<div class="demo-strip">Demo oleh Rivenhold &middot; nama materi &amp; data responden fiktif</div>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Lensa Belajar, beranda">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#8C1D2C"/><circle cx="17" cy="17" r="7" fill="none" stroke="#E9D9B4" stroke-width="1.4"/><ellipse cx="17" cy="17" rx="15" ry="5.2" fill="none" stroke="#E9D9B4" stroke-width="1.2" transform="rotate(-18 17 17)"/></svg>
+      <span><b>Lensa Belajar</b><small>Website penelitian + AR</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Menu">
+      <a href="ar.html">Materi AR</a><a href="quiz.html?type=pre" class="active">Uji Pemahaman</a><a href="data.html">Data Penelitian</a>
+    </nav>
+    <a class="btn sm" href="ar.html">Materi AR <span class="arrow" aria-hidden="true">&rarr;</span></a>
+  </div>
+</header>
+
+<section class="section tight">
+  <div class="wrap" style="max-width:720px;">
+    <div class="quiz-top">
+      <span class="eyebrow" id="quiz-label">Pre-test</span>
+      <h1>Sistem Tata Surya</h1>
+      <p class="quiz-progress" id="quiz-progress">5 soal pilihan ganda &middot; nilai keluar otomatis</p>
+    </div>
+
+    <form id="quiz-form">
+      <div class="field quiz-name">
+        <label for="f-nama">Nama responden (boleh dikosongkan)</label>
+        <input type="text" id="f-nama" placeholder="Contoh: Dimas Alfarizi">
+      </div>
+      <div class="quiz-list" id="quiz-list"></div>
+      <div class="stage-actions">
+        <button class="btn" type="submit">Lihat Nilai <span class="arrow" aria-hidden="true">&rarr;</span></button>
+      </div>
+    </form>
+
+    <div class="score-box" id="score-box">
+      <div class="n" id="score-n">0</div>
+      <div class="l">Nilai <span id="score-label">Pre-test</span></div>
+      <p class="msg" id="score-msg"></p>
+      <div class="actions" id="score-actions"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="fine">
+      <span>Lensa Belajar adalah demo, dibuat oleh Rivenhold. Nama materi dan data responden bersifat contoh.</span>
+      <span>&copy; 2026 Rivenhold</span>
+    </div>
+  </div>
+</footer>
+<script src="app.js"></script>
+<script>
+(function () {
+  const params = new URLSearchParams(location.search);
+  const type = params.get("type") === "post" ? "post" : "pre";
+  const jenis = type === "post" ? "Post-test" : "Pre-test";
+  document.getElementById("quiz-label").textContent = jenis;
+  document.getElementById("score-label").textContent = jenis;
+  document.title = jenis + " - Lensa Belajar (Demo Rivenhold)";
+  document.querySelectorAll(".nav-links a").forEach(a => a.classList.remove("active"));
+  document.querySelector('.nav-links a[href^="quiz.html"]').classList.add("active");
+
+  const list = document.getElementById("quiz-list");
+  list.innerHTML = RH_SOAL.map((s, i) => `
+    <div class="q-card">
+      <span class="q-num">Soal ${i + 1} dari ${RH_SOAL.length}</span>
+      <h3>${rhEsc(s.q)}</h3>
+      <ul class="q-opts">
+        ${s.opt.map((o, j) => `<li><label data-i="${i}" data-j="${j}"><input type="radio" name="q${i}" value="${j}" required> ${rhEsc(o)}</label></li>`).join("")}
+      </ul>
+    </div>`).join("");
+
+  document.getElementById("quiz-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    let benar = 0;
+    RH_SOAL.forEach((s, i) => {
+      const chosen = document.querySelector(`input[name="q${i}"]:checked`);
+      const j = chosen ? Number(chosen.value) : -1;
+      document.querySelectorAll(`label[data-i="${i}"]`).forEach((lab) => {
+        const lj = Number(lab.dataset.j);
+        if (lj === s.jawaban) lab.classList.add("correct");
+        else if (lj === j) lab.classList.add("wrong");
+      });
+      if (j === s.jawaban) benar++;
+    });
+    const skor = Math.round((benar / RH_SOAL.length) * 100);
+    const nama = document.getElementById("f-nama").value.trim() || "Responden Tanpa Nama";
+    rhAdd({ nama, jenis, skor, waktu: new Date().toISOString() });
+
+    document.getElementById("score-n").textContent = skor;
+    const msg = document.getElementById("score-msg");
+    const actions = document.getElementById("score-actions");
+    if (type === "pre") {
+      msg.textContent = "Nilai pre-test tersimpan. Sekarang lihat materinya di halaman AR, lalu kerjakan post-test.";
+      actions.innerHTML = `<a class="btn" href="ar.html">Lanjut ke Materi AR <span class="arrow" aria-hidden="true">&rarr;</span></a>`;
+    } else {
+      msg.textContent = "Nilai post-test tersimpan. Hasilnya sudah masuk ke halaman data penelitian.";
+      actions.innerHTML = `<a class="btn" href="data.html">Lihat Data Penelitian <span class="arrow" aria-hidden="true">&rarr;</span></a> <a class="btn line" href="index.html">Kembali ke Beranda</a>`;
+    }
+    document.getElementById("score-box").classList.add("show");
+    document.getElementById("quiz-form").style.display = "none";
+    document.getElementById("score-box").scrollIntoView({ behavior: "smooth", block: "start" });
+    showToast("Nilai " + jenis + " tersimpan: " + skor);
+  });
+})();
+</script>
+</body>
+</html>

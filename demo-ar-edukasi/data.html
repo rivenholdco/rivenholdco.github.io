@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Penelitian - Lensa Belajar (Demo Rivenhold)</title>
+<meta name="description" content="Rekap hasil pre-test dan post-test responden untuk keperluan penelitian, lengkap dengan unduhan CSV.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<div class="demo-strip">Demo oleh Rivenhold &middot; nama materi &amp; data responden fiktif</div>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Lensa Belajar, beranda">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#8C1D2C"/><circle cx="17" cy="17" r="7" fill="none" stroke="#E9D9B4" stroke-width="1.4"/><ellipse cx="17" cy="17" rx="15" ry="5.2" fill="none" stroke="#E9D9B4" stroke-width="1.2" transform="rotate(-18 17 17)"/></svg>
+      <span><b>Lensa Belajar</b><small>Website penelitian + AR</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Menu">
+      <a href="ar.html">Materi AR</a><a href="quiz.html?type=pre">Uji Pemahaman</a><a href="data.html" class="active">Data Penelitian</a>
+    </nav>
+    <a class="btn sm" href="quiz.html?type=pre">Mulai Belajar <span class="arrow" aria-hidden="true">&rarr;</span></a>
+  </div>
+</header>
+
+<section class="pagehead">
+  <div class="wrap">
+    <span class="eyebrow">Untuk peneliti</span>
+    <h1>Data Penelitian</h1>
+    <p>Rekap seluruh hasil pre-test dan post-test responden yang pernah mengerjakan uji pemahaman di demo ini. Data contoh ini tersimpan di browser Anda sendiri (localStorage); di proyek sungguhan, data bisa disimpan ke database agar bisa diakses dari perangkat mana pun.</p>
+  </div>
+</section>
+
+<section class="admin-wrap">
+  <div class="wrap">
+    <div class="sumrow" id="sumrow"></div>
+
+    <div class="block">
+      <div class="toolbar">
+        <h2 style="font-size:1.4rem;">Rekap Responden</h2>
+        <div class="spacer"></div>
+        <button class="btn sm" id="btn-csv" type="button">Unduh CSV</button>
+      </div>
+      <div class="table-wrap">
+        <table class="table stack">
+          <thead><tr><th>Nama</th><th>Jenis</th><th class="num">Nilai</th><th>Waktu</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <p class="empty-note" id="empty-note" style="display:none;">Belum ada data. Kerjakan pre-test dan post-test di halaman Uji Pemahaman untuk mengisi rekap ini.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="fine">
+      <span>Lensa Belajar adalah demo, dibuat oleh Rivenhold. Nama materi dan data responden bersifat contoh.</span>
+      <span>&copy; 2026 Rivenhold</span>
+    </div>
+  </div>
+</footer>
+<script src="app.js"></script>
+<script>
+(function () {
+  const data = rhLoad().slice().sort((a, b) => new Date(b.waktu) - new Date(a.waktu));
+  const pre = data.filter(d => d.jenis === "Pre-test");
+  const post = data.filter(d => d.jenis === "Post-test");
+  const avg = (arr) => arr.length ? Math.round(arr.reduce((s, d) => s + d.skor, 0) / arr.length) : 0;
+  const avgPre = avg(pre), avgPost = avg(post);
+
+  document.getElementById("sumrow").innerHTML = `
+    <div class="stat"><div class="n">${data.length}</div><div class="l">Total Pengerjaan</div></div>
+    <div class="stat"><div class="n">${avgPre}</div><div class="l">Rata-rata Pre-test</div></div>
+    <div class="stat"><div class="n">${avgPost}</div><div class="l">Rata-rata Post-test</div></div>`;
+
+  const tbody = document.getElementById("tbody");
+  if (!data.length) {
+    document.getElementById("empty-note").style.display = "block";
+  } else {
+    tbody.innerHTML = data.map(d => `<tr>
+      <td>${rhEsc(d.nama)}</td>
+      <td>${rhEsc(d.jenis)}</td>
+      <td class="num">${d.skor}</td>
+      <td>${rhTanggal(d.waktu)}</td>
+    </tr>`).join("");
+  }
+
+  document.getElementById("btn-csv").addEventListener("click", () => {
+    const rows = [["Nama", "Jenis", "Nilai", "Waktu"]];
+    data.forEach(d => rows.push([d.nama, d.jenis, d.skor, rhTanggal(d.waktu)]));
+    const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+    const blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "data-penelitian-lensa-belajar-demo.csv";
+    a.click();
+    showToast("CSV diunduh");
+  });
+})();
+</script>
+</body>
+</html>

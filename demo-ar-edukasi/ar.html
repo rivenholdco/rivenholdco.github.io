@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materi AR - Lensa Belajar (Demo Rivenhold)</title>
+<meta name="description" content="Model 3D interaktif Sistem Tata Surya, bisa diputar, diperbesar, dan dilihat dalam AR langsung dari browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<div class="demo-strip">Demo oleh Rivenhold &middot; nama materi &amp; data responden fiktif</div>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Lensa Belajar, beranda">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#8C1D2C"/><circle cx="17" cy="17" r="7" fill="none" stroke="#E9D9B4" stroke-width="1.4"/><ellipse cx="17" cy="17" rx="15" ry="5.2" fill="none" stroke="#E9D9B4" stroke-width="1.2" transform="rotate(-18 17 17)"/></svg>
+      <span><b>Lensa Belajar</b><small>Website penelitian + AR</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Menu">
+      <a href="ar.html" class="active">Materi AR</a><a href="quiz.html?type=pre">Uji Pemahaman</a><a href="data.html">Data Penelitian</a>
+    </nav>
+    <a class="btn sm" href="quiz.html?type=post">Post-test <span class="arrow" aria-hidden="true">&rarr;</span></a>
+  </div>
+</header>
+
+<section class="stage">
+  <div class="wrap">
+    <div class="stage-head">
+      <span class="eyebrow">Materi contoh &middot; Sistem Tata Surya</span>
+      <h1>Putar, perbesar, dan amati modelnya dari segala sisi.</h1>
+      <p>Model di bawah adalah contoh model 3D (astronot) untuk menunjukkan kemampuan AR ini. Di proyek penelitian sungguhan, model diganti sesuai materi Anda, misalnya planet, sel tubuh, atau organ.</p>
+    </div>
+    <div class="viewer-box reveal">
+      <model-viewer
+        src="https://modelviewer.dev/shared-assets/models/Astronaut.glb"
+        alt="Model 3D contoh: astronot, untuk mendemonstrasikan tampilan AR"
+        camera-controls auto-rotate
+        ar ar-modes="webxr scene-viewer quick-look"
+        shadow-intensity="1"
+        camera-orbit="0deg 75deg 105%"
+        style="background:#091730;">
+        <button slot="ar-button" class="btn ar-only" id="btn-ar">Lihat di Ruangan (AR) <span class="arrow" aria-hidden="true">&rarr;</span></button>
+      </model-viewer>
+      <div class="viewer-foot">
+        <p class="hint">Seret untuk memutar, cubit atau scroll untuk zoom.</p>
+        <button class="btn ghost" id="btn-ar-ghost" type="button">Lihat di Ruangan (AR)</button>
+      </div>
+    </div>
+    <div class="stage-actions">
+      <a class="btn line ghost" href="quiz.html?type=pre">Ulangi Pre-test</a>
+      <a class="btn" href="quiz.html?type=post">Lanjut ke Post-test <span class="arrow" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="fine">
+      <span>Lensa Belajar adalah demo, dibuat oleh Rivenhold. Nama materi dan data responden bersifat contoh.</span>
+      <span>&copy; 2026 Rivenhold</span>
+    </div>
+  </div>
+</footer>
+<script src="app.js"></script>
+<script>
+  const mv = document.querySelector("model-viewer");
+  function openAR() {
+    if (mv.canActivateAR) { mv.activateAR(); }
+    else { showToast("AR belum didukung di perangkat/browser ini. Coba buka di HP dengan Chrome atau Safari."); }
+  }
+  document.getElementById("btn-ar-ghost").addEventListener("click", openAR);
+  mv.addEventListener("ar-status", (e) => { if (e.detail.status === "failed") showToast("AR gagal dibuka di perangkat ini."); });
+</script>
+</body>
+</html>
