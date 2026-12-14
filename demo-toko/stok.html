@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stok - Loka (DEMO)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="demo-strip">Demo oleh Rivenhold &middot; nama toko dan data fiktif</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="none" stroke="#1F6E4A" stroke-width="1.4"/><text x="18" y="23.5" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="14" fill="#0E2240">L</text></svg>
+      <span><b>Loka</b><small>Kasir &amp; Stok Toko</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="kasir.html">Kasir</a>
+      <a href="stok.html">Stok</a>
+      <a href="rekap.html">Rekap</a>
+      <a href="panduan.html">Panduan</a>
+    </nav>
+    <span class="role-chip" id="roleChip"></span>
+    <a href="index.html#akun" class="btn sm line">Ganti Akun</a>
+  </div>
+</header>
+
+<main class="wrap app-main" id="guardedMain">
+  <div class="app-head">
+    <div>
+      <h1 style="font-size:28px">Stok Barang</h1>
+      <p>Pantau stok tiap barang dan catat barang masuk dari supplier.</p>
+    </div>
+    <button class="btn" id="btnBarangMasuk">+ Barang Masuk</button>
+  </div>
+
+  <div class="toolbar">
+    <input type="search" id="search" placeholder="Cari barang..." style="min-height:46px;padding:0 14px;border:1px solid #CFC8B8;border-radius:4px;flex:1;min-width:160px">
+    <select id="filterCat" style="min-height:46px;padding:0 12px;border:1px solid #CFC8B8;border-radius:4px"><option value="">Semua kategori</option></select>
+    <span class="spacer"></span>
+    <label style="font-size:14px;color:var(--muted);display:flex;align-items:center;gap:8px"><input type="checkbox" id="onlyLow"> Hanya stok menipis</label>
+  </div>
+
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Barang</th><th>Kategori</th><th>Stok</th><th>Satuan</th><th>Harga Beli</th><th>Harga Jual</th><th>Status</th></tr></thead>
+      <tbody id="stokBody"></tbody>
+    </table>
+  </div>
+
+  <div class="block" style="margin-top:48px">
+    <h2 style="font-size:22px">Riwayat Mutasi</h2>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>Tanggal</th><th>Jenis</th><th>Barang</th><th>Jumlah</th><th>Keterangan</th></tr></thead>
+        <tbody id="mutasiBody"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<div class="modal-bg" id="masukModal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3>Barang Masuk</h3><button class="modal-close" id="closeMasuk">Tutup</button></div>
+    <div class="field"><label>Barang</label><select id="mProduct"></select></div>
+    <div class="field"><label>Jumlah Masuk</label><input type="number" id="mQty" min="1" placeholder="Contoh: 10"></div>
+    <div class="field"><label>Dari Supplier</label><select id="mSupplier"></select></div>
+    <button class="btn block" id="btnSimpanMasuk" style="margin-top:20px">Simpan</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="stok.js"></script>
+</body>
+</html>
