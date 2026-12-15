@@ -75,6 +75,21 @@ function addManualItem(m) {
   renderBill();
 }
 
+// Kurangi/tambah/batalkan item di tagihan; item 0 dihapus, pesanan kosong ikut dihapus
+function changeQty(orderId, item, delta) {
+  const orders = getOrders();
+  const o = orders.find(x => x.id === orderId);
+  if (!o) return;
+  const line = o.items.find(x => x.menuId === item.menuId && x.size === item.size && x.note === item.note);
+  if (!line) return;
+  line.qty += delta;
+  if (line.qty <= 0) { o.items.splice(o.items.indexOf(line), 1); showToast(item.name + " dibatalkan"); }
+  const kept = o.items.length ? orders : orders.filter(x => x.id !== orderId);
+  if (!o.items.length && orderId === manualOrderId) manualOrderId = null;
+  setOrders(kept);
+  renderBill();
+}
+
 function billOrders() { return getOrders().filter(o => o.meja === selectedMeja && !o.paid); }
 
 function calcTotals() {
@@ -96,7 +111,12 @@ function renderBill() {
       const row = document.createElement("div");
       row.className = "cart-row";
       row.innerHTML = `<span class="nm">${it.name}${it.size ? " (" + it.size + ")" : ""}</span><span class="sub">${rupiah(it.qty * it.price)}</span>
-        <span class="pr">x${it.qty} ${o.fromKasir ? "" : "&middot; " + (o.status === "baru" ? "Baru" : o.status === "dimasak" ? "Dimasak" : "Siap")}</span>`;
+        <span class="pr">x${it.qty} ${o.fromKasir ? "" : "&middot; " + (o.status === "baru" ? "Baru" : o.status === "dimasak" ? "Dimasak" : "Siap")}</span>
+        <span class="qty"><button class="qbtn" aria-label="Kurangi">&minus;</button><b>${it.qty}</b><button class="qbtn" aria-label="Tambah">+</button><button class="link-batal">Batalkan</button></span>`;
+      const [minus, plus, batal] = row.querySelectorAll("button");
+      minus.addEventListener("click", () => changeQty(o.id, it, -1));
+      plus.addEventListener("click", () => changeQty(o.id, it, 1));
+      batal.addEventListener("click", () => changeQty(o.id, it, -it.qty));
       box.appendChild(row);
     });
   });

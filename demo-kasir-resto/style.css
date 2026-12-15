@@ -141,6 +141,7 @@ footer.site-foot { border-top: 1px solid var(--line); padding: 20px 0 40px; font
 .cart-row .pr { font-size: 13px; color: var(--muted); }
 .cart-row .qty { display: flex; align-items: center; gap: 8px; margin-top: 6px; grid-column: 1 / -1; }
 .qbtn { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper); font: 600 15px/1 var(--sans); cursor: pointer; }
+.link-batal { margin-left: auto; background: none; border: 0; color: var(--accent, #b4462a); font: 600 13px var(--sans); cursor: pointer; text-decoration: underline; }
 .cart-row .sub { font: 600 15px var(--sans); white-space: nowrap; }
 .cart-empty { color: var(--muted); font-size: 14.5px; text-align: center; padding: 32px 10px; }
 .cart-totals { border-top: 1px solid var(--ink); padding-top: 14px; }
