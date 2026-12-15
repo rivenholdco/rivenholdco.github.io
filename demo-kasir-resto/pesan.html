@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pesan Menu - Mara (DEMO)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="demo-strip">Demo oleh Rivenhold &middot; halaman ini dibuka tamu lewat scan QR di meja</div>
+
+<div class="pesan-head">
+  <div class="wrap">
+    <span style="font:600 16px var(--serif)">Mara</span>
+    <span class="meja-badge" id="mejaBadge">Meja -</span>
+  </div>
+</div>
+
+<main class="wrap pesan-shell" style="padding:24px 24px 120px">
+  <div id="menuView">
+    <div class="cat-tabs" id="catTabs"></div>
+    <div class="menu-list" id="menuList"></div>
+  </div>
+
+  <div id="successView" class="pesan-success" style="display:none">
+    <div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+    <h2>Pesanan Terkirim</h2>
+    <p class="lead" style="margin:10px auto 0">Pesanan untuk <b id="successMeja"></b> sudah masuk ke dapur dan kasir. Tunggu sebentar ya.</p>
+    <button class="btn" id="btnPesanLagi" style="margin-top:24px">Pesan Lagi</button>
+  </div>
+</main>
+
+<button class="pesan-cart-bar" id="cartBar" style="display:none">
+  <span id="cartBarLabel">0 item</span>
+  <span>Lihat Pesanan &rarr;</span>
+</button>
+
+<div class="modal-bg" id="itemModal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 id="imName">Menu</h3><button class="modal-close" id="closeItem">Tutup</button></div>
+    <p class="lead" style="margin-top:4px" id="imPrice"></p>
+    <div class="field" id="imSizeField" style="display:none">
+      <label>Pilih porsi</label>
+      <div class="size-tabs">
+        <button class="on" data-size="Sedang" id="imSedang">Sedang</button>
+        <button data-size="Kecil" id="imKecil">Kecil</button>
+      </div>
+    </div>
+    <div class="field">
+      <label>Jumlah</label>
+      <div class="qty" style="display:flex;align-items:center;gap:14px">
+        <button class="qbtn" id="imMin">-</button><span id="imQty" style="font:600 18px var(--serif);min-width:24px;text-align:center">1</span><button class="qbtn" id="imPlus">+</button>
+      </div>
+    </div>
+    <div class="field">
+      <label>Catatan (opsional)</label>
+      <textarea id="imNote" placeholder="Contoh: pedas sedang, tidak pakai bawang"></textarea>
+    </div>
+    <button class="btn block" id="imAdd" style="margin-top:20px">Tambah ke Pesanan</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="cartModal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3>Pesanan Kamu</h3><button class="modal-close" id="closeCart">Tutup</button></div>
+    <div id="cmItems" style="margin-top:12px"></div>
+    <div class="cart-totals" style="margin-top:6px">
+      <div class="row total"><span>Total</span><span id="cmTotal">Rp0</span></div>
+    </div>
+    <button class="btn block" id="btnKirim" style="margin-top:18px">Kirim Pesanan</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="pesan.js"></script>
+</body>
+</html>

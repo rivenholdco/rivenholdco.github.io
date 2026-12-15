@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dapur - Mara (DEMO)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="demo-strip">Demo oleh Rivenhold &middot; nama resto dan data fiktif</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="none" stroke="#B5472B" stroke-width="1.4"/><text x="18" y="23.5" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="14" fill="#0E2240">M</text></svg>
+      <span><b>Mara</b><small>Sistem Kasir Resto</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Denah Meja</a>
+      <a href="kasir.html">Kasir</a>
+      <a href="dapur.html">Dapur</a>
+      <a href="laporan.html">Laporan</a>
+      <a href="qr.html">QR Meja</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap app-main">
+  <div class="app-head">
+    <div>
+      <h1 style="font-size:28px">Dapur</h1>
+      <p>Antrian pesanan masuk. Layar ini perbarui sendiri tiap beberapa detik.</p>
+    </div>
+  </div>
+
+  <div class="dapur-cols">
+    <div class="dapur-col">
+      <h3>Baru <span class="cnt" id="cntBaru">0</span></h3>
+      <div id="colBaru"></div>
+    </div>
+    <div class="dapur-col">
+      <h3>Dimasak <span class="cnt" id="cntDimasak">0</span></h3>
+      <div id="colDimasak"></div>
+    </div>
+    <div class="dapur-col">
+      <h3>Siap <span class="cnt" id="cntSiap">0</span></h3>
+      <div id="colSiap"></div>
+    </div>
+  </div>
+</main>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="dapur.js"></script>
+</body>
+</html>

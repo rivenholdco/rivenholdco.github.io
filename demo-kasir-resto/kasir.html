@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kasir - Mara (DEMO)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="demo-strip">Demo oleh Rivenhold &middot; nama resto dan data fiktif</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="none" stroke="#B5472B" stroke-width="1.4"/><text x="18" y="23.5" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="14" fill="#0E2240">M</text></svg>
+      <span><b>Mara</b><small>Sistem Kasir Resto</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Denah Meja</a>
+      <a href="kasir.html">Kasir</a>
+      <a href="dapur.html">Dapur</a>
+      <a href="laporan.html">Laporan</a>
+      <a href="qr.html">QR Meja</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap app-main">
+  <div class="app-head">
+    <div>
+      <h1 style="font-size:28px">Kasir</h1>
+      <p>Pilih meja atau Bawa Pulang untuk mulai bikin tagihan.</p>
+    </div>
+  </div>
+
+  <div class="toolbar" style="margin-top:0">
+    <button class="btn sm line" id="btnTakeAway">Bawa Pulang / Take Away</button>
+    <span class="spacer"></span>
+  </div>
+  <div class="meja-pick-grid" id="mejaPick"></div>
+
+  <div id="kasirArea" style="display:none;margin-top:28px">
+    <div class="app-head">
+      <div><h2 id="billTitle" style="font-size:22px">Tagihan</h2></div>
+      <button class="btn sm line" id="btnTutupTagihan">Tutup, Pilih Meja Lain</button>
+    </div>
+
+    <div class="kasir-wrap">
+      <div>
+        <div class="cat-tabs" id="catTabs"></div>
+        <div class="prod-grid" id="prodGrid"></div>
+      </div>
+
+      <aside class="cart-panel" id="cartPanel">
+        <h3>Isi Tagihan</h3>
+        <div class="cart-items" id="billItems"></div>
+        <div class="cart-totals">
+          <div class="disc-row">
+            <select id="discType"><option value="rp">Rp</option><option value="pct">%</option></select>
+            <input type="number" id="discVal" placeholder="Diskon" min="0">
+          </div>
+          <div class="split-row">
+            Split bagi <input type="number" id="splitN" min="1" value="1"> orang
+            <span id="splitShow"></span>
+          </div>
+          <div class="row"><span>Subtotal</span><span id="subTotal">Rp0</span></div>
+          <div class="row"><span>Diskon</span><span id="discShow">-Rp0</span></div>
+          <div class="row total"><span>Total</span><span id="grandTotal">Rp0</span></div>
+          <button class="btn block" id="btnBayar" style="margin-top:14px" disabled>Bayar</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<div class="modal-bg" id="payModal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3>Bayar</h3><button class="modal-close" id="closePay">Tutup</button></div>
+    <p style="color:var(--muted);font-size:14.5px;margin-top:4px">Total: <b id="payTotal" style="color:var(--ink)"></b></p>
+    <div class="pay-tabs">
+      <button class="on" id="tabTunai">Tunai</button>
+      <button id="tabQris">QRIS</button>
+    </div>
+    <div class="pay-pane" id="paneTunai">
+      <label class="flabel">Uang diterima</label>
+      <input type="number" id="uangDiterima" placeholder="Contoh: 150000">
+      <div class="change-box" id="changeBox" style="display:none"></div>
+    </div>
+    <div class="pay-pane" id="paneQris" style="display:none;text-align:center">
+      <div class="qr-box"></div>
+      <p style="color:var(--muted);font-size:13.5px;margin-top:10px">Di sini tampil QRIS dari rekening Mara sendiri (demo: tidak perlu scan)</p>
+    </div>
+    <button class="btn block" id="btnKonfirmasiBayar" style="margin-top:20px" disabled>Konfirmasi Bayar</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="notaModal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3>Transaksi Berhasil</h3><button class="modal-close" id="closeNota">Tutup</button></div>
+    <div class="nota" id="notaBody" style="margin-top:14px"></div>
+    <div style="display:flex;gap:10px;margin-top:20px">
+      <button class="btn block" id="btnCetak">Cetak Struk</button>
+      <button class="btn block line" id="btnSelesai">Transaksi Baru</button>
+    </div>
+  </div>
+</div>
+
+<div class="struk" id="strukPrint"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="kasir.js"></script>
+</body>
+</html>
