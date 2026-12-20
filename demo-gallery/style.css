@@ -78,6 +78,13 @@ h1, h2, .logo { font-family: Georgia, "Times New Roman", serif; }
   object-fit: cover;
 }
 
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,.72), rgba(0,0,0,.45) 55%, rgba(0,0,0,.05));
+}
+
 .hero-text {
   position: absolute;
   left: 6vw;
@@ -86,6 +93,9 @@ h1, h2, .logo { font-family: Georgia, "Times New Roman", serif; }
   max-width: 540px;
   text-shadow: 0 2px 20px rgba(0,0,0,.35);
 }
+
+.hero-text p:first-child { color: rgba(255,255,255,.85); }
+.hero-text .btn { background: var(--paper); color: var(--ink); }
 
 .hero-text h1 {
   font-size: 3.2rem;
