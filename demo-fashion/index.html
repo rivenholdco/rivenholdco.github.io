@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo toko fashion</title>
+<meta name="description" content="Demo website brand fashion: video pembuka, teks berjalan, katalog, diskon, dan pesan lewat WhatsApp.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="kepala" id="kepala"></header>
+<section class="pembuka" id="pembuka"></section>
+<main class="isi">
+  <section class="look" id="look" aria-labelledby="lj">
+    <h2 id="lj">New Collection</h2>
+    <p class="lj" aria-live="polite"></p><p class="lh"></p>
+    <div class="pentas"></div>
+    <div class="geser"><button data-g="-1" aria-label="Look sebelumnya">&larr;</button><span></span><button data-g="1" aria-label="Look berikutnya">&rarr;</button></div>
+    <div class="dl"><b>Di look ini</b><span class="redup"></span></div><div class="isilook"></div>
+  </section>
+  <div class="bar" id="koleksi"><h2 id="judulKat">Koleksi terbaru</h2><div class="saring" id="saring" role="group" aria-label="Saring kategori"></div></div>
+  <div class="grid" id="grid"></div>
+  <div class="belah">
+    <a href="?k=Atasan#koleksi" data-kat="Atasan"><img src="https://images.unsplash.com/photo-1764069414793-c255766e3e9c?w=1100&q=75&auto=format" alt="" loading="lazy"><span>Lihat Atasan</span></a>
+    <a href="?k=Luaran#koleksi" data-kat="Luaran"><img src="https://images.unsplash.com/photo-1612373198398-db706d67de84?w=1100&q=75&auto=format" alt="" loading="lazy"><span>Lihat Luaran</span></a>
+  </div>
+  <section class="cara" id="cara">
+    <h2>Pesan langsung lewat WhatsApp</h2>
+    <div><h3>1. Pilih produk</h3><p>Buka produknya, lihat semua foto, lalu pilih ukuran.</p></div>
+    <div><h3>2. Kirim pesan</h3><p>Nama produk, ukuran, dan harga sudah tertulis di pesannya.</p></div>
+    <div><h3>3. Bayar dan dikirim</h3><p>Toko membalas dengan ongkir dan cara bayar, lalu pesanan dikirim.</p></div>
+  </section>
+  <footer><span id="kaki"></span><span>Demo dengan data contoh, dibuat oleh <a href="https://rivenhold.com" target="_blank" rel="noopener">Rivenhold</a></span></footer>
+</main>
+<dialog id="panel" aria-labelledby="pj"></dialog>
+<a class="demo" href="admin.html">Coba halaman admin</a>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+let kat = new URLSearchParams(location.search).get("k") || "";
+if (kat !== "Sale" && !KAT.includes(kat)) kat = "";
+
+// Nama toko selalu selebar layar. +10: jarak huruf negatif membuat lebar yang terukur terlalu kecil.
+function pasJudul() {
+  const el = $("#pembuka"), h = el.querySelector("h1");
+  h.style.fontSize = "100px";
+  h.style.fontSize = Math.min(100 * (el.clientWidth - 36) / (h.offsetWidth + 10), el.clientHeight * .5) + "px";
+}
+function pembuka() {
+  const t = D.toko, el = $("#pembuka"), kunci = JSON.stringify([t.nama, t.koleksi, t.musim, t.banner, t.bannerHp]);
+  if (el.dataset.k === kunci) return; // jangan mengulang video kalau yang berubah hanya produk
+  el.dataset.k = kunci;
+  const media = t.banner || t.bannerHp
+    ? `<picture>${t.bannerHp ? `<source media="(max-width:760px)" srcset="${aman(t.bannerHp)}">` : ""}<img src="${aman(t.banner || t.bannerHp)}" alt=""></picture>`
+    : `<video src="${aman(t.video)}" poster="https://images.pexels.com/videos/8346467/pexels-photo-8346467.jpeg?auto=compress&w=1366" autoplay muted loop playsinline></video>`;
+  el.innerHTML = `${media}<div class="judul"><h1>${aman(t.nama)}</h1><p><span>${aman(t.koleksi)}</span><span>${aman(t.musim)}</span></p></div>`;
+  const v = el.querySelector("video");
+  if (v) { v.muted = true; if (matchMedia("(prefers-reduced-motion:reduce)").matches) v.pause(); }
+  pasJudul();
+}
+function katalog() {
+  const t = D.toko;
+  const isi = D.produk.filter(p => !kat || (kat === "Sale" ? potongan(p, t) > 0 : p.kategori === kat));
+  $("#judulKat").textContent = kat || "Koleksi terbaru";
+  $("#saring").innerHTML = ["", ...KAT, "Sale"].map(k => `<button data-kat="${k}" aria-pressed="${k === kat}">${k || "Semua"}</button>`).join("");
+  const k = isi.map(kartu);
+  if (!kat && k.length > 7) k.splice(4, 0, `<div class="besar"><img src="https://images.unsplash.com/photo-1764069415093-4e4a80e326e5?w=1200&q=75&auto=format" alt="" loading="lazy"></div>`);
+  $("#grid").innerHTML = k.join("") || `<p class="kosong">Belum ada produk di bagian ini.</p>`;
+}
+let ke = 1;
+const isiLook = l => l.titik.map(([id, x, y]) => ({ p: D.produk.find(p => p.id === id), x, y })).filter(i => i.p);
+function look(pindah = 0) {
+  const n = LOOK.length, L = $("#look"), pentas = L.querySelector(".pentas"), t = D.toko;
+  ke = (ke + pindah + n) % n;
+  if (!pentas.children.length) pentas.innerHTML = LOOK.map((l, i) => `<figure data-l="${i}"><img src="${gambar(l.foto, 640, 900)}" alt="${l.judul}" draggable="false"><div></div></figure>`).join("");
+  const isi = isiLook(LOOK[ke]);
+  [...pentas.children].forEach((f, i) => {
+    let o = (i - ke + n) % n; if (o > n / 2) o -= n;
+    f.style.setProperty("--o", o); f.dataset.jauh = Math.abs(o);
+    f.lastElementChild.innerHTML = o ? "" : isi.map((x, j) => `<button class="titik" data-p="${aman(x.p.id)}" style="left:${x.x}%;top:${x.y}%" aria-label="${aman(x.p.nama)}">${j + 1}</button>`).join("");
+  });
+  L.querySelector(".lj").textContent = LOOK[ke].judul;
+  L.querySelector(".lh").innerHTML = `<span class="harga">${rp(isi.reduce((a, x) => a + hargaAkhir(x.p, t), 0))}</span>`;
+  L.querySelector(".geser span").textContent = `${ke + 1} / ${n}`;
+  L.querySelector(".dl span").textContent = `${isi.length} produk`;
+  L.querySelector(".isilook").innerHTML = isi.map((x, j) => `<button data-p="${aman(x.p.id)}"><i>${j + 1}</i><img src="${gambar(x.p.foto[0], 120, 150)}" alt=""><span>${aman(x.p.nama)}<small>${rp(hargaAkhir(x.p, t))}</small></span><b aria-hidden="true">+</b></button>`).join("");
+}
+function panel(p) {
+  const d = $("#panel");
+  d.innerHTML = `<div class="pa"><img src="${gambar(p.foto[0], 120, 150)}" alt=""><div><h2 id="pj">${aman(p.nama)}</h2>${hargaHtml(p, D.toko)}</div><button class="tutup" aria-label="Tutup">&times;</button></div>
+    <p class="redup">Warna: ${aman(p.warna)}</p><p style="margin:14px 0 8px;font-weight:600">Ukuran</p>${beliHtml(p)}<a class="lihat" href="produk.html?id=${encodeURIComponent(p.id)}">Lihat detail produk</a>`;
+  pasangBeli(d, p); d.querySelector(".tutup").onclick = () => d.close(); d.onclick = e => { if (e.target === d) d.close(); };
+  d.showModal();
+}
+{
+  const L = $("#look"), P = L.querySelector(".pentas"); let x0 = null, geser = false;
+  L.addEventListener("click", e => {
+    const g = e.target.closest("[data-g]"), p = e.target.closest("[data-p]"), f = e.target.closest("[data-l]");
+    if (geser) { geser = false; return; }
+    if (g) look(+g.dataset.g); else if (p) panel(D.produk.find(x => x.id === p.dataset.p)); else if (f) look(+f.dataset.l - ke);
+  });
+  P.addEventListener("pointerdown", e => { x0 = e.clientX; geser = false; });
+  addEventListener("pointerup", e => { if (x0 === null) return; const d = e.clientX - x0; x0 = null; if (Math.abs(d) > 40) { look(d < 0 ? 1 : -1); geser = true; setTimeout(() => geser = false, 60); } });
+  addEventListener("pointercancel", () => x0 = null);
+}
+function gambarUlang() {
+  kepala(); pembuka(); look(); katalog();
+  $("#kaki").textContent = `© 2026 ${D.toko.nama}`;
+  document.title = `${D.toko.nama} | Demo toko fashion`;
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-kat]"); if (!a) return;
+  e.preventDefault(); kat = a.dataset.kat;
+  history.replaceState(null, "", kat ? "?k=" + kat : location.pathname);
+  const dariSaring = a.closest(".saring");
+  $("#kepala").classList.remove("buka"); kepala(); katalog();
+  if (dariSaring) $(`.saring [data-kat="${kat}"]`).focus(); else $("#koleksi").scrollIntoView();
+});
+addEventListener("resize", pasJudul);
+document.fonts.ready.then(pasJudul);
+gambarUlang();
+if (location.hash === "#koleksi" || location.hash === "#cara") $(location.hash).scrollIntoView();
+</script>
+</body>
+</html>

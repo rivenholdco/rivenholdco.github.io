@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produk | Demo toko fashion</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="hal">
+<header class="kepala" id="kepala"></header>
+<main class="produk" id="produk"></main>
+<section class="lain"><div class="bar"><h2>Produk lain</h2></div><div class="grid" id="lain"></div></section>
+<dialog id="ukur" aria-labelledby="uj">
+  <h2 id="uj">Panduan ukuran</h2>
+  <table>
+    <tr><th>Ukuran</th><th>Lebar dada</th><th>Panjang</th></tr>
+    <tr><td>S</td><td>54 cm</td><td>68 cm</td></tr>
+    <tr><td>M</td><td>57 cm</td><td>70 cm</td></tr>
+    <tr><td>L</td><td>60 cm</td><td>72 cm</td></tr>
+    <tr><td>XL</td><td>63 cm</td><td>74 cm</td></tr>
+  </table>
+  <p class="redup" style="margin-top:12px">Angka contoh. Nanti diisi sesuai ukuran produk aslinya.</p>
+  <div class="aksi"><button class="tombol" onclick="this.closest('dialog').close()">Tutup</button></div>
+</dialog>
+<a class="demo" href="admin.html">Coba halaman admin</a>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+const id = new URLSearchParams(location.search).get("id");
+
+function gambarUlang() {
+  kepala();
+  const t = D.toko, p = D.produk.find(x => x.id === id);
+  if (p) halaman(p, t);
+  else $("#produk").innerHTML = `<div style="grid-column:1/-1;padding:120px 16px 60px;text-align:center"><h1>Produk tidak ditemukan</h1><p class="redup" style="margin:8px 0 18px">Mungkin sudah dihapus dari halaman admin.</p><a class="tombol" href="index.html#koleksi">Lihat semua produk</a></div>`;
+  $("#lain").innerHTML = D.produk.filter(x => x.id !== id && !x.habis)
+    .sort((a, b) => (b.kategori === p?.kategori) - (a.kategori === p?.kategori)).slice(0, 4).map(kartu).join("");
+}
+function halaman(p, t) {
+  document.title = `${p.nama} | ${t.nama}`;
+  $("#produk").innerHTML = `
+    <div class="kiri"><a class="redup" href="index.html#koleksi">&larr; Semua produk</a>
+      <h1>${aman(p.nama)}</h1><p class="redup">${aman(p.warna)}</p><p class="desk">${aman(p.ket)}</p>
+      ${p.foto.length > 1 ? `<div class="thumb">${p.foto.map((f, i) => `<button data-i="${i}" aria-label="Lihat foto ${i + 1}"><img src="${gambar(f, 140, 175)}" alt=""></button>`).join("")}</div>` : ""}</div>
+    <div class="foto">${p.foto.map(f => `<img src="${gambar(f, 1100)}" alt="${aman(p.nama)} ${aman(p.warna)}">`).join("")}</div>
+    <div class="kanan"><p class="hrg">${hargaHtml(p, t)}</p>
+      <div class="lbl"><span>Ukuran</span><button class="pil" id="pu">Panduan ukuran</button></div>${beliHtml(p)}</div>`;
+  $("#pu").onclick = () => $("#ukur").showModal();
+  const foto = $(".foto").children;
+  document.querySelectorAll("[data-i]").forEach(b => b.onclick = () => foto[b.dataset.i].scrollIntoView({ block: "center" }));
+  pasangBeli($(".kanan"), p);
+}
+gambarUlang();
+</script>
+</body>
+</html>

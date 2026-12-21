@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin | Demo toko fashion</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="adm">
+<header class="atas"><b>Admin toko</b><a class="tombol t" href="index.html">Lihat toko</a></header>
+<main>
+  <div>
+    <section class="kotak">
+      <h2>Diskon semua produk</h2>
+      <p>Pilih sekali, semua harga di toko ikut berubah. Pilih 0% untuk kembali ke harga biasa.</p>
+      <div class="persen" id="persen" role="group" aria-label="Diskon semua produk"></div>
+    </section>
+
+    <section class="kotak">
+      <h2>Tampilan toko</h2>
+      <p>Setiap perubahan langsung tersimpan dan tampil di toko.</p>
+      <div class="kol" id="tampilan">
+        <label class="i">Nama brand<input data-t="nama" maxlength="18"><small>Coba isi dengan nama brand kakak.</small></label>
+        <label class="i">Nama koleksi<input data-t="koleksi" maxlength="40"></label>
+        <label class="i penuh">Teks berjalan di paling atas<input data-t="teks" maxlength="140"></label>
+        <label class="cek penuh"><input type="checkbox" data-t="teksAktif"> Tampilkan teks berjalan</label>
+        <div class="i">Banner untuk laptop<div class="unggah" id="banner"></div><small>Ukuran 1920 x 900. Kalau kosong, yang tampil video pembuka.</small></div>
+        <div class="i">Banner untuk HP<div class="unggah" id="bannerHp"></div><small>Ukuran 1080 x 1350.</small></div>
+      </div>
+    </section>
+
+    <section class="kotak">
+      <div class="lbl"><h2>Produk <span id="jml" class="redup"></span></h2><button class="tombol" id="tambah">Tambah produk</button></div>
+      <div id="daftar"></div>
+    </section>
+    <button class="tombol t" id="ulang">Kembalikan data contoh</button>
+  </div>
+  <aside class="hp"><p>Tampilan di HP, ikut berubah langsung</p><div><iframe src="index.html" title="Tampilan toko di HP"></iframe></div></aside>
+</main>
+
+<dialog id="form" aria-labelledby="fj"><form novalidate>
+  <h2 id="fj"></h2>
+  <div class="kol">
+    <label class="i">Nama produk<input name="nama" maxlength="40"></label>
+    <label class="i">Warna<input name="warna" maxlength="24"></label>
+    <label class="i">Harga (Rp)<input name="harga" inputmode="numeric" maxlength="12"></label>
+    <label class="i">Diskon produk ini (%)<input name="diskon" inputmode="numeric" maxlength="2"></label>
+    <label class="i">Kategori<select name="kategori"><option>Atasan</option><option>Luaran</option><option>Bawahan</option></select></label>
+    <label class="i">Ukuran<input name="ukuran" maxlength="60"><small>Pisahkan dengan koma.</small></label>
+    <label class="i penuh">Keterangan<textarea name="ket" rows="3" maxlength="400"></textarea></label>
+    <div class="i penuh">Foto<div class="unggah"><div class="fotos" id="fotos"></div><label class="tombol t">Pilih foto<input type="file" accept="image/*" multiple id="unggahFoto"></label></div><small>Foto pertama jadi foto utama. Paling banyak 5.</small></div>
+    <label class="cek penuh"><input type="checkbox" name="baru"> Beri tanda "Baru"</label>
+  </div>
+  <p class="salah" role="alert"></p>
+  <div class="aksi"><button type="button" class="tombol t" id="batal">Batal</button><button class="tombol">Simpan produk</button></div>
+</form></dialog>
+<div class="toast" role="status"><span></span><button hidden>Batalkan</button></div>
+
+<script src="data.js"></script>
+<script>
+let D = muat(), sunting = null, fotos = [], jam;
+const $ = s => document.querySelector(s), F = $("#form"), I = $("#form form").elements;
+const salin = o => JSON.parse(JSON.stringify(o));
+const angka = s => Number(String(s).replace(/\D/g, ""));
+
+function toast(teks, batal) {
+  const t = $(".toast"), b = t.querySelector("button");
+  t.querySelector("span").textContent = teks;
+  b.hidden = !batal; b.onclick = () => batal();
+  t.classList.add("on"); clearTimeout(jam);
+  jam = setTimeout(() => t.classList.remove("on"), batal ? 7000 : 2600);
+}
+// Kalau penyimpanan browser penuh, kembali ke data terakhir yang tersimpan.
+function rekam(teks, batal) {
+  const ok = simpan(D);
+  if (!ok) D = muat();
+  tampil();
+  ok ? toast(teks, batal) : toast("Fotonya terlalu banyak untuk demo ini. Hapus beberapa foto dulu.");
+  return ok;
+}
+// Foto dikecilkan di browser supaya toko tetap ringan.
+async function kecilkan(file, maks) {
+  const b = await createImageBitmap(file), s = Math.min(1, maks / Math.max(b.width, b.height));
+  const c = document.createElement("canvas"), x = c.getContext("2d");
+  c.width = Math.round(b.width * s); c.height = Math.round(b.height * s);
+  x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(b, 0, 0, c.width, c.height);
+  return c.toDataURL("image/jpeg", .8);
+}
+function tampil() {
+  const t = D.toko;
+  $("#persen").innerHTML = [0, 10, 15, 20, 30, 50].map(n => `<button data-n="${n}" aria-pressed="${n === Number(t.diskon)}">${n}%</button>`).join("");
+  document.querySelectorAll("[data-t]").forEach(i => {
+    if (i.type === "checkbox") i.checked = t[i.dataset.t];
+    else if (i !== document.activeElement) i.value = t[i.dataset.t];
+  });
+  for (const k of ["banner", "bannerHp"])
+    $("#" + k).innerHTML = `${t[k] ? `<img src="${aman(t[k])}" alt="">` : ""}<label class="tombol t">${t[k] ? "Ganti" : "Pilih foto"}<input type="file" accept="image/*" data-b="${k}"></label>${t[k] ? `<button class="hapus" data-hb="${k}">Hapus</button>` : ""}`;
+  $("#jml").textContent = D.produk.length;
+  $("#daftar").innerHTML = D.produk.map(p => `<div class="brs" data-id="${aman(p.id)}"><img src="${gambar(p.foto[0], 112, 140)}" alt="" loading="lazy">
+    <div>${aman(p.nama)}<small>${aman(p.warna)} · ${aman(p.kategori)}</small>${hargaHtml(p, t)}</div>
+    <button class="st" aria-pressed="${!!p.habis}" title="Ketuk untuk mengubah">${p.habis ? "Habis" : "Tersedia"}</button>
+    <div class="ed"><button data-a="ubah">Ubah</button><button data-a="hapus">Hapus</button></div></div>`).join("") || `<p class="kosong">Belum ada produk.</p>`;
+}
+
+$("#persen").onclick = e => {
+  const b = e.target.closest("[data-n]"); if (!b) return;
+  D.toko.diskon = +b.dataset.n;
+  rekam(D.toko.diskon ? `Diskon ${D.toko.diskon}% aktif untuk semua produk` : "Harga kembali seperti biasa");
+};
+$("#tampilan").addEventListener("input", e => {
+  const k = e.target.dataset.t; if (!k) return;
+  if (k === "nama" && !e.target.value.trim()) return; // nama kosong tidak disimpan
+  D.toko[k] = e.target.type === "checkbox" ? e.target.checked : e.target.value;
+  rekam("Tersimpan");
+});
+$("#tampilan").addEventListener("change", async e => {
+  if (e.target.dataset.t === "nama" && !e.target.value.trim()) { e.target.value = D.toko.nama; return toast("Nama brand tidak boleh kosong"); }
+  const k = e.target.dataset.b, f = e.target.files?.[0]; if (!k || !f) return;
+  try { D.toko[k] = await kecilkan(f, 1600); } catch { return toast("File ini bukan foto yang bisa dibaca"); }
+  rekam("Banner tersimpan");
+});
+$("#tampilan").addEventListener("click", e => {
+  const k = e.target.dataset.hb; if (!k) return;
+  const lama = D.toko[k]; D.toko[k] = "";
+  rekam("Banner dihapus", () => { D.toko[k] = lama; rekam("Banner dikembalikan"); });
+});
+$("#daftar").onclick = e => {
+  const r = e.target.closest(".brs"); if (!r) return;
+  const i = D.produk.findIndex(p => p.id === r.dataset.id), p = D.produk[i];
+  if (e.target.matches(".st")) { p.habis = !p.habis; rekam(`${p.nama} ditandai ${p.habis ? "habis" : "tersedia"}`); }
+  if (e.target.dataset.a === "ubah") buka(p);
+  if (e.target.dataset.a === "hapus") { D.produk.splice(i, 1); rekam(`${p.nama} dihapus`, () => { D.produk.splice(i, 0, p); rekam("Produk dikembalikan"); }); }
+};
+
+function gambarFoto() {
+  $("#fotos").innerHTML = fotos.map((f, i) => `<div><img src="${gambar(f, 144, 180)}" alt="Foto ${i + 1}"><button type="button" data-x="${i}" aria-label="Hapus foto ${i + 1}">&times;</button></div>`).join("");
+}
+function buka(p) {
+  sunting = p ? p.id : null; fotos = p ? [...p.foto] : [];
+  $("#fj").textContent = p ? "Ubah produk" : "Tambah produk"; $("#form .salah").textContent = "";
+  I.nama.value = p?.nama || ""; I.warna.value = p?.warna || ""; I.harga.value = p ? p.harga.toLocaleString("id-ID") : "";
+  I.diskon.value = p?.diskon || ""; I.kategori.value = p?.kategori || "Atasan"; I.ukuran.value = (p?.ukuran || ["S", "M", "L", "XL"]).join(", ");
+  I.ket.value = p?.ket || ""; I.baru.checked = p ? !!p.baru : true;
+  gambarFoto(); F.showModal();
+}
+I.harga.oninput = () => { const n = angka(I.harga.value); I.harga.value = n ? n.toLocaleString("id-ID") : ""; };
+$("#tambah").onclick = () => buka();
+$("#batal").onclick = () => F.close();
+$("#fotos").onclick = e => { if (e.target.dataset.x) { fotos.splice(+e.target.dataset.x, 1); gambarFoto(); } };
+$("#unggahFoto").onchange = async e => {
+  const s = $("#form .salah"); s.textContent = e.target.files.length > 5 - fotos.length ? "Paling banyak 5 foto, sisanya dilewati." : "";
+  for (const f of [...e.target.files].slice(0, 5 - fotos.length))
+    try { fotos.push(await kecilkan(f, 900)); } catch { s.textContent = "Ada file yang bukan foto, jadi dilewati."; }
+  e.target.value = ""; gambarFoto();
+};
+$("#form form").onsubmit = e => {
+  e.preventDefault();
+  const n = {
+    nama: I.nama.value.trim(), warna: I.warna.value.trim(), harga: angka(I.harga.value), diskon: Math.min(90, angka(I.diskon.value)),
+    kategori: I.kategori.value, ukuran: [...new Set(I.ukuran.value.split(",").map(s => s.trim().toUpperCase()).filter(Boolean))],
+    ket: I.ket.value.trim(), baru: I.baru.checked, foto: fotos
+  };
+  const salah = !n.nama ? "Isi nama produknya dulu." : !n.harga ? "Isi harganya dulu." : !n.ukuran.length ? "Isi minimal satu ukuran." : !fotos.length ? "Tambahkan minimal satu foto." : "";
+  $("#form .salah").textContent = salah; if (salah) return;
+  if (sunting) Object.assign(D.produk.find(p => p.id === sunting), n);
+  else D.produk.unshift({ id: "p" + Date.now(), habis: false, ...n });
+  if (rekam(sunting ? "Perubahan tersimpan" : "Produk ditambahkan")) F.close();
+};
+$("#ulang").onclick = () => {
+  const lama = salin(D); D = salin(AWAL);
+  rekam("Data contoh dikembalikan", () => { D = lama; rekam("Dibatalkan"); });
+};
+addEventListener("storage", e => { if (e.key === KUNCI) { D = muat(); tampil(); } });
+tampil();
+</script>
+</body>
+</html>
